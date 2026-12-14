@@ -425,6 +425,13 @@ dialog form{padding:32px}
 .cp-topics li{display:flex;gap:14px;align-items:flex-start;padding:13px 18px;border-top:1px solid var(--hairline);font-size:.95rem;line-height:1.5;color:#3c4f46}
 .cp-topics li:first-child{border-top:0}
 .cp-n{flex:none;font:700 .72rem Fraunces,serif;color:var(--green);padding-top:2px}
+/* note files attached to a lecture row on a course page */
+.cp-files{display:block;margin-top:5px}
+.cp-files a{display:inline-block;margin:3px 6px 0 0;padding:3px 10px;border-radius:999px;background:var(--green,#1b6b3a);color:#fff;font-size:.74rem;font-weight:600;text-decoration:none;line-height:1.45}
+.cp-files a:hover{filter:brightness(1.12)}
+.cp-files a::before{content:"\2193  ";font-weight:400}
+.cp-topics li{flex-wrap:wrap}
+.cp-topics li>span.cp-files{flex-basis:100%}
 .cp-note{margin:26px 0 0;font-size:.9rem;color:var(--muted);line-height:1.6;border-left:3px solid var(--lime);padding-left:12px}
 .cp-note a{color:var(--green);font-weight:600}
 .cp-footer{border-top:1px solid var(--line);padding:26px max(5vw,22px);text-align:center;font-size:.82rem;color:var(--muted)}

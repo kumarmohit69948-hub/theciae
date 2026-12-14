@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference='Stop'
-$root='E:\theciae'
+$root = Split-Path -Parent $PSScriptRoot
 $out=Join-Path $root 'course'
 if(Test-Path $out){ Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Force $out | Out-Null
@@ -17,6 +17,34 @@ $all=@()
 foreach($sec in $bt){ foreach($c in $sec.courses){ $all += [pscustomobject]@{code=$c.code;title=$c.title;section=$sec.section;prog='btech';lectures=$c.lectures} } }
 foreach($sec in $mt){ foreach($c in $sec.courses){ $all += [pscustomobject]@{code=$c.code;title=$c.title;section=$sec.section;prog='mtech';lectures=$c.lectures} } }
 
+# ---- notes index: lecture folders under courses/ that actually hold files ----
+# Course pages were identical whether a course had 12 notes or none, because
+# nothing here ever looked at courses/. This makes the notes visible to readers
+# and to search engines on our own pages.
+$REPO='kumarmohit69948-hub/theciae'
+$NOTES=@{}
+$coursesRoot = Join-Path $root 'courses'
+if(Test-Path $coursesRoot){
+  Get-ChildItem $coursesRoot -Recurse -File |
+    Where-Object { $_.Name -ne '.gitkeep' -and $_.Name -ne 'README.md' } |
+    ForEach-Object {
+      $rel = $_.FullName.Substring($root.Length).TrimStart('\','/').Replace('\','/')
+      $seg = $rel -split '/'
+      if($seg.Count -ge 5){
+        # seg: 0=courses 1=section 2=course 3=lecture 4=file
+        $code = ($seg[2] -split ' - ')[0].Trim()
+        $num = 0
+        if([int]::TryParse((($seg[3] -split ' - ')[0]).Trim(), [ref]$num)){
+          $key = "$code|$num"
+          $enc = (($seg | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/')
+          if(-not $NOTES.ContainsKey($key)){ $NOTES[$key] = New-Object System.Collections.ArrayList }
+          [void]$NOTES[$key].Add([pscustomobject]@{ name=$_.BaseName; url="https://cdn.jsdelivr.net/gh/$REPO@main/$enc" })
+        }
+      }
+    }
+}
+"Indexed $($NOTES.Keys.Count) lecture folders holding notes"
+
 function PageHtml($c){
   $code=$c.code; $title=$c.title; $dept=Dept $code
   $progLabel = if($c.prog -eq 'mtech'){'M.Tech / ICAR-NET'}else{'B.Tech. Agricultural Engineering'}
@@ -24,11 +52,22 @@ function PageHtml($c){
   $word = if($c.prog -eq 'mtech'){'topic'}else{'lecture'}
   $topics = @($c.lectures)
   $topicText = ($topics | ForEach-Object { $_.t }) -join '; '
-  $desc = "$code $title — syllabus $($word)s, notes and quick revision for $progLabel students. Topics: $topicText"
+  $notePhrase = if($noteCount -gt 0){ "$noteCount note file$(if($noteCount -ne 1){'s'}) available. " } else { '' }
+  $desc = "$code $title — syllabus $($word)s, notes and quick revision for $progLabel students. $notePhrase" + "Topics: $topicText"
   if($desc.Length -gt 300){ $desc = $desc.Substring(0,297)+'...' }
   $descAttr = Esc($desc)
-  $li = ($topics | ForEach-Object { "<li><span class=""cp-n"">$('{0:d2}' -f [int]$_.n)</span>$(Esc($_.t))</li>" }) -join "`n        "
-  $topicsBlock = if($topics.Count -gt 0){ "<h2>Syllabus $word plan</h2>`n      <ol class=""cp-topics"">`n        $li`n      </ol>" } else { "<p class=""cp-note"">Detailed $word plan for this course is being added.</p>" }
+  $noteCount = 0
+  foreach($t in $topics){ $k = "$code|$([int]$t.n)"; if($NOTES.ContainsKey($k)){ $noteCount += $NOTES[$k].Count } }
+  $li = ($topics | ForEach-Object {
+      $k = "$code|$([int]$_.n)"
+      $fileLinks = ''
+      if($NOTES.ContainsKey($k)){
+        $fileLinks = ' <span class="cp-files">' + ((($NOTES[$k]) | ForEach-Object { "<a href=""$($_.url)"" rel=""noopener"">$(Esc($_.name))</a>" }) -join '') + '</span>'
+      }
+      "<li><span class=""cp-n"">$('{0:d2}' -f [int]$_.n)</span>$(Esc($_.t))$fileLinks</li>"
+    }) -join "`n        "
+  $notesLine = if($noteCount -gt 0){ "<p class=""cp-note""><strong>$noteCount note file$(if($noteCount -ne 1){'s'})</strong> uploaded for this course so far - open any $word below to download it.</p>`n      " } else { '' }
+  $topicsBlock = if($topics.Count -gt 0){ "<h2>Syllabus $word plan</h2>`n      $notesLine<ol class=""cp-topics"">`n        $li`n      </ol>" } else { "<p class=""cp-note"">Detailed $word plan for this course is being added.</p>" }
   $itemList = ($topics | ForEach-Object { '{"@type":"ListItem","position":' + [int]$_.n + ',"name":' + (($_.t | ConvertTo-Json)) + '}' }) -join ','
   $ld = '{"@context":"https://schema.org","@type":"Course","name":' + (("$code $title" | ConvertTo-Json)) + ',"description":' + (($desc | ConvertTo-Json)) + ',"provider":{"@type":"Organization","name":"theciae.com","url":"https://theciae.com"},"about":' + (($dept | ConvertTo-Json)) + ',"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}'
 @"
@@ -150,6 +189,8 @@ $sitemap = '<?xml version="1.0" encoding="UTF-8"?>' + "`n" + '<urlset xmlns="htt
 [System.IO.File]::WriteAllText((Join-Path $root 'sitemap.xml'), $sitemap, (New-Object System.Text.UTF8Encoding($false)))
 
 "Generated $n course pages + syllabus.html + sitemap ($($all.Count+5) urls)"
+
+
 
 
 

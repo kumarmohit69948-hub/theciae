@@ -24,5 +24,17 @@
   ["Below the critical depth, a mole plough", ["cracks the soil upward", "compacts the soil sideways", "has no effect", "creates surface ridges"], 1],
   ["Vertical drainage controls the water table by", ["open ditches", "pumping from wells", "trees", "mole channels"], 1],
   ["Before leaching a non-saline alkali soil you must", ["add gypsum or another amendment", "add nitrogen", "irrigate with saline water", "plant eucalyptus"], 0],
-  ["Drainage wells work best in", ["heavy clay with a hard pan", "deep, highly permeable sandy soils", "peat over rock", "shallow saline crusts"], 1]
+  ["Drainage wells work best in", ["heavy clay with a hard pan", "deep, highly permeable sandy soils", "peat over rock", "shallow saline crusts"], 1],
+  ["Agronomy is best defined as the branch of agriculture dealing with", ["livestock breeding", "field-crop production and soil management", "fruit and vegetable growing", "farm accounts"], 1],
+  ["The word agriculture comes from the Latin words ager and cultura, meaning", ["field and cultivation", "soil and water", "seed and harvest", "crop and market"], 0],
+  ["In Indian course material, agronomy is explained from the Greek agros and nomos, meaning", ["seed and growth", "field and management", "soil and water", "plant and protection"], 1],
+  ["Cropping intensity is calculated as", ["NSA ÷ GCA × 100", "GCA ÷ NSA × 100", "net irrigated ÷ NSA × 100", "GCA − NSA"], 1],
+  ["A farm with 5 ha net sown area and 11 ha gross cropped area has a cropping intensity of", ["55%", "110%", "220%", "160%"], 2],
+  ["India's cropping intensity in 2023-24 (provisional) was about", ["111%", "130%", "157%", "200%"], 2],
+  ["The earliest known farming site in South Asia, with barley and wheat from about 7000 BC, is", ["Harappa", "Mehrgarh", "Lothal", "Kalibangan"], 1],
+  ["Krishi-Parashara is", ["an ICAR institute", "a Sanskrit text on agriculture", "a wheat variety", "a seed drill"], 1],
+  ["Jethro Tull is known for the horse-drawn", ["seed drill (1701)", "combine harvester", "steel plough", "tractor"], 0],
+  ["ICAR was established on", ["15 August 1947", "16 July 1929", "26 January 1950", "1 April 1905"], 1],
+  ["Which is NOT one of FAO's three principles of conservation agriculture?", ["minimum soil disturbance", "permanent soil cover", "diversification of plant species", "deep ploughing every season"], 3],
+  ["Since 1950-51, most of the growth in India's foodgrain production has come from", ["more area under foodgrains", "higher yield per hectare", "imports", "fewer crop seasons"], 1]
 ]

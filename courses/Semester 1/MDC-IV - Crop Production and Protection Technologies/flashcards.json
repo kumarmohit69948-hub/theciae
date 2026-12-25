@@ -26,5 +26,13 @@
   ["Gross cropped area", "Net area sown + area sown more than once; a field cropped twice is counted twice."],
   ["Nine-fold land-use classification", "Forests, non-agricultural uses, barren land, pastures, tree crops, culturable waste, other fallows, current fallows, net area sown."],
   ["Green Revolution", "1966–1985 rise in cereal yields from high-yielding varieties, irrigation and fertilisers; brought water, soil and chemical-use problems."],
-  ["Conservation agriculture", "FAO: minimum soil disturbance, permanent soil cover, diversification of plant species."]
+  ["Conservation agriculture", "FAO: minimum soil disturbance, permanent soil cover, diversification of plant species."],
+  ["Bases of crop classification", "Agronomic use, season, life span, botany, physiology (photoperiod, C3/C4, temperature) and special purpose."],
+  ["Pulses vs oilseeds", "Pulses are legumes harvested for dry grain; legumes used mainly for oil (soybean, groundnut) are oilseeds."],
+  ["Crop seasons of India", "Agricultural year July–June: kharif July–October, rabi October–March, summer (zaid) March–June."],
+  ["Major and minor millets", "Major: sorghum, pearl millet, finger millet. Minor: foxtail, kodo, little, proso, barnyard millet."],
+  ["Annual, biennial, perennial", "Life cycle in one season; in two seasons (sugarbeet for seed); more than two years (napier, lucerne, tea)."],
+  ["Photoperiod classes", "Short-day: rice, soybean. Long-day: wheat, barley, mustard. Day-neutral: many maize, sunflower, cotton varieties."],
+  ["C4 crops", "Maize, sorghum, pearl millet, sugarcane; efficient at high light and temperature, higher water-use efficiency than C3."],
+  ["Catch, trap and smother crops", "Catch: short crop between two main crops. Trap: draws a pest from the main crop. Smother: dense crop that suppresses weeds."]
 ]

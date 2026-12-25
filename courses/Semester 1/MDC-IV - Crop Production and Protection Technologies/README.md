@@ -5,6 +5,7 @@ B.Tech. Agricultural Engineering (ICAR 6th Deans' Committee syllabus).
 ## Lecture plan
 
 - **Lecture 1:** Introduction and scope of agronomy
+- **Lecture 2:** Classification of crops
 - **Lecture 3:** Effect of different weather parameters on crop growth and development
 - **Lecture 4:** Principles of tillage, tilth and its characteristics; Crop seasons
 - **Lecture 5:** Time and method of sowing of major field crops, seed rate for important 2 crops

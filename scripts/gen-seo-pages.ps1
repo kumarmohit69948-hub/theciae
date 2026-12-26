@@ -52,12 +52,12 @@ function PageHtml($c){
   $word = if($c.prog -eq 'mtech'){'topic'}else{'lecture'}
   $topics = @($c.lectures)
   $topicText = ($topics | ForEach-Object { $_.t }) -join '; '
+  $noteCount = 0
+  foreach($t in $topics){ $k = "$code|$([int]$t.n)"; if($NOTES.ContainsKey($k)){ $noteCount += $NOTES[$k].Count } }
   $notePhrase = if($noteCount -gt 0){ "$noteCount note file$(if($noteCount -ne 1){'s'}) available. " } else { '' }
   $desc = "$code $title — syllabus $($word)s, notes and quick revision for $progLabel students. $notePhrase" + "Topics: $topicText"
   if($desc.Length -gt 300){ $desc = $desc.Substring(0,297)+'...' }
   $descAttr = Esc($desc)
-  $noteCount = 0
-  foreach($t in $topics){ $k = "$code|$([int]$t.n)"; if($NOTES.ContainsKey($k)){ $noteCount += $NOTES[$k].Count } }
   $li = ($topics | ForEach-Object {
       $k = "$code|$([int]$_.n)"
       $fileLinks = ''

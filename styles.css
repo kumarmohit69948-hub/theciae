@@ -442,3 +442,6 @@ dialog form{padding:32px}
 .cp-dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .cp-dir a{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);text-decoration:none;color:var(--ink);font-size:.88rem;line-height:1.35;transition:all .15s var(--ease)}
 .cp-dir a:hover{border-color:var(--green);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+
+/* homepage link into the 3D classroom */
+.intro-class{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 26px;color:var(--muted);font-size:.92rem}

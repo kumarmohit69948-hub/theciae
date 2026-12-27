@@ -40,6 +40,12 @@ notes / syllabus / notifications hub, grow Google traffic, and eventually moneti
   **Featured notices** section (from `notices.json`, with deadline status) appears only when something is posted.
 - `app.html` — PWA-style study app (streaks, quizzes, reels, calculators). **noindex** (kept out of search).
 - `reels.html` — study reels.
+- `classroom.html` — 3D classroom (`?course=CODE&l=N`). `classroom.js` (courses, board, class flow), `classroom-3d.js`
+  (WebGL2 room, no library), `classroom-labs.js` (practicals), `classroom-guests.js` (scientists as guest teachers), `classroom.css`. New uploads and new "CODE - Title" course
+  folders appear by themselves. A class runs: register, recall, notes page by page with questions from the course's
+  `quiz.json`, a matching practical, exit quiz. To add a practical, add one object to `LABS` in `classroom-labs.js`.
+  `classroom-teach.js` holds the teacher's phrases, turns PDF text into spoken steps, writes hints and matches typed doubts to lines in the notes. It never adds facts of its own.
+  Attendance, notebook and progress stay in the student's browser (localStorage).
 - **Data:** `courses.json` (B.Tech), `mtech.json` (5 M.Tech disciplines: FMPE, ASPE, SWCE, IDE, REE),
   `notices.json`, per-course `quiz.json` / `flashcards.json`.
 - **Generator:** `scripts/gen-seo-pages.ps1` rebuilds course pages + `syllabus.html` + `sitemap.xml`.

@@ -113,7 +113,7 @@ function openLecture(i){
   updateLectureProgress(c);
   const sp=specialsIdx[c.code];
   document.querySelector('#lecBody').innerHTML=
-    `<div class="practice-row"><a class="button button-primary" href="reels.html?course=${encodeURIComponent(c.code)}">▶ Study reels</a>${sp&&sp.quiz?`<button class="button button-plain" data-practice="quiz">❓ Practice quiz</button>`:''}${sp&&sp.flash?`<button class="button button-plain" data-practice="flash">🃏 Flashcards</button>`:''}</div>`+
+    `<div class="practice-row"><a class="button button-primary" href="classroom.html?course=${encodeURIComponent(c.code)}">Enter classroom</a><a class="button button-plain" href="reels.html?course=${encodeURIComponent(c.code)}">▶ Study reels</a>${sp&&sp.quiz?`<button class="button button-plain" data-practice="quiz">❓ Practice quiz</button>`:''}${sp&&sp.flash?`<button class="button button-plain" data-practice="flash">🃏 Flashcards</button>`:''}</div>`+
     (f.course.length?`<p class="syl-note"><strong>Course resources:</strong></p>${fileLinks(f.course)}`:'')+
     (c.lectures.length?`<ol class="syl-lectures">${c.lectures.map(l=>`<li class="${p[l.n]?'done':''}"><i class="lec-n">${String(l.n).padStart(2,'0')}</i>${esc(l.t)}${f.lectures[l.n]?fileLinks(f.lectures[l.n]):''}<label class="lec-check" title="Mark as completed"><input type="checkbox" data-n="${l.n}"${p[l.n]?' checked':''}></label></li>`).join('')}</ol>`:`<p class="syl-note">${c.practical?'Hands-on skill module — resources will be added directly under this course.':'Lecture-wise plan will be added soon.'}</p>`)+
     `<p class="syl-hint">Tick lectures as you complete them — your progress is saved on this device. Files uploaded to this course's folders on GitHub appear here automatically.</p>`;

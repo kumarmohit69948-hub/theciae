@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Walk into a 3D classroom for any agricultural engineering course: notes on the board, the lecture plan on the wall, flashcards and quizzes. Free, on any device." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#14503a" />
+<link rel="canonical" href="https://theciae.com/classroom.html" />
+<title>3D Classroom | theciae</title>
+<meta property="og:title" content="3D Classroom | theciae" />
+<meta property="og:description" content="Walk into a 3D classroom for any agricultural engineering course: notes on the board, lecture plan on the wall, flashcards and quizzes." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://theciae.com/classroom.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="classroom.css" />
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="theciae home">the<span>ciae</span>.com</a>
+  <div class="where"><h1 id="roomTitle">3D Classroom</h1><p id="roomSub">Choose a course to enter its room</p></div>
+  <button type="button" class="btn lime" data-open="courses">All courses</button>
+</header>
+
+<main id="stage">
+  <canvas id="gl" tabindex="0" aria-label="3D classroom. Use the arrow keys to walk, or the buttons below to move around the room."></canvas>
+  <div id="flat"></div>
+  <p id="hint" class="hint" hidden></p>
+  <p id="status" class="sr" role="status"></p>
+  <div id="dock" class="dock" hidden>
+    <div class="pager">
+      <button type="button" class="btn" id="prev" aria-label="Previous page">←</button>
+      <span id="pageInfo" aria-live="polite"></span>
+      <button type="button" class="btn" id="next" aria-label="Next page">→</button>
+      <button type="button" class="btn lime" id="play">Start class</button>
+      <button type="button" class="btn" id="read">Read<span class="wide"> full size</span></button>
+    </div>
+    <nav class="places" aria-label="Places in the classroom">
+      <button type="button" data-go="seat">Back row</button>
+      <button type="button" data-go="board">Board</button>
+      <button type="button" data-go="model" id="goModel">Model</button>
+      <button type="button" data-open="guest" id="goGuest" hidden>Scientist</button>
+      <button type="button" data-open="plan">Lectures</button>
+      <button type="button" data-open="cards">Flashcards</button>
+      <button type="button" data-open="lab">Practical</button>
+      <button type="button" data-open="quiz">Quiz</button>
+      <button type="button" data-open="book">Notebook</button>
+    </nav>
+  </div>
+  <section id="card" class="ask" aria-live="polite" hidden></section>
+  <div id="classbar" class="dock" hidden>
+    <span id="stageInfo" aria-live="polite"></span>
+    <button type="button" class="btn lime" id="hand">Raise hand</button>
+    <button type="button" class="btn" id="skip">Next page</button>
+    <button type="button" class="btn" id="voice" aria-pressed="true">Voice on</button>
+    <button type="button" class="btn" id="leave">Leave<span class="wide"> class</span></button>
+  </div>
+</main>
+
+<aside id="sheet" aria-labelledby="sheetH" hidden>
+  <div class="sheet-top"><h2 id="sheetH" tabindex="-1"></h2><button type="button" class="btn" id="sheetX" aria-label="Close panel">✕</button></div>
+  <div id="sheetB"></div>
+</aside>
+
+<dialog id="reader" aria-label="Notes reader">
+  <button type="button" class="btn lime" id="readerX">Back to classroom</button>
+  <iframe id="readerF" title="Notes"></iframe>
+</dialog>
+<noscript><p class="nojs">The classroom needs JavaScript. You can still <a href="syllabus.html">browse every course</a>.</p></noscript>
+<script type="module" src="classroom.js"></script>
+</body>
+</html>

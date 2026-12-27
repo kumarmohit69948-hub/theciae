@@ -8,13 +8,21 @@ const BRANCH = 'main';
 const SKIP = /(\.gitkeep|README\.md)$/;
 const MAX_FRESH = 6;
 
-function github(path) {
+// an expired or revoked token must not hide the notes: the repo is public, so ask again without it
+let rejected = false;
+
+async function github(path, bare) {
+  const token = !bare && !rejected && process.env.GITHUB_TOKEN;
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'theciae-website-files' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  return fetch(`https://api.github.com/repos/${REPO}${path}`, { headers }).then(r => {
-    if (!r.ok) throw new Error('GitHub returned ' + r.status);
-    return r.json();
-  });
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { headers });
+  if (token && (r.status === 401 || r.status === 403)) {
+    console.error(r.status === 401 ? 'GITHUB_TOKEN was rejected (401). Replace it in Vercel; uploads need it too.' : 'GITHUB_TOKEN was refused (403): a limit or a missing permission.');
+    if (r.status === 401) rejected = true;   // a 403 can be a passing limit
+    return github(path, true);
+  }
+  if (!r.ok) throw new Error('GitHub returned ' + r.status);
+  return r.json();
 }
 
 // newest notes added under courses/ (skips quiz/flashcard JSON and files deleted since)
@@ -44,9 +52,12 @@ module.exports = async (req, res) => {
     const dirs = tree.filter(e => e.type === 'tree' && e.path.startsWith('courses/')).map(e => e.path);
     let fresh = [];
     try { fresh = await recent(new Set(files)); } catch (e) {}
-    res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=86400');
+    // without a token GitHub allows 60 requests an hour, so keep the answer longer
+    const keep = rejected || !process.env.GITHUB_TOKEN ? 1800 : 600;
+    res.setHeader('Cache-Control', `s-maxage=${keep}, stale-while-revalidate=86400`);
     return res.status(200).json({ branch: BRANCH, updated: new Date().toISOString(), files, dirs, fresh });
   } catch (e) {
+    console.error('File list failed:', e.message);
     res.setHeader('Cache-Control', 's-maxage=60');
     return res.status(502).json({ error: 'File list unavailable' });
   }

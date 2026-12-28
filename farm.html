@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instructional farm | theciae</title>
+    <meta name="description" content="Farm practicals for agricultural engineering students: seed drill calibration, implement draft, season planning, wheel slip and infiltration." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#14503a" />
+    <link rel="canonical" href="https://theciae.com/farm.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <style>
+      :root{--bench-top:64px}
+      @media(max-width:750px){:root{--bench-top:58px}}
+      .st{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start}
+      .st-side{position:sticky;top:84px}
+      .st-side ul{list-style:none;margin:0;padding:0}
+      .st-side a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-left:3px solid var(--line);color:var(--ink);font-weight:600;font-size:.94rem;line-height:1.3;text-decoration:none}
+      .st-side a:hover{border-color:var(--green);color:var(--green)}
+      .st-side a[aria-current]{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
+      .st-pick{display:none;margin:0 0 22px}
+      .st-pick label{display:block;margin-bottom:6px;font-weight:600}
+      .st-pick select{width:100%;font-size:1rem}
+      #stTop{scroll-margin-top:84px}
+      #station>h3{margin:0 0 6px;font-size:1.05rem}
+      .st-how{margin:0 0 30px;padding-left:22px;max-width:72ch;font-size:1rem;line-height:1.6}
+      .st-how li{padding:4px 0}
+      #station>.st-src{margin:32px 0 4px;padding-top:24px;border-top:1px solid var(--line)}
+      .st-sources{margin:0;padding:0;list-style:none}
+      .st-sources a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
+      .st-more{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+      .st-more>p{margin:0 0 14px;max-width:70ch;line-height:1.6}
+      .fm-links{list-style:none;margin:0;padding:0;max-width:820px}
+      .fm-links a{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 20px;align-items:center;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.45}
+      .fm-links b{color:var(--green)}
+      .fm-links a:hover b{text-decoration:underline;text-underline-offset:3px}
+      @media(max-width:600px){.fm-links a{grid-template-columns:minmax(0,1fr)}}
+      @media(max-width:1000px){.st{grid-template-columns:minmax(0,1fr)}.st-side{display:none}.st-pick{display:block}}
+    </style>
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+    <main id="main">
+      <section class="cg-head">
+        <p class="cg-crumb"><a href="index.html">Campus</a> › Instructional farm</p>
+        <h1>Instructional farm</h1>
+        <p>Read how the job is done in the field, then try it on the bench with your own numbers. The results come from published equations and typical values, so measure on a real farm before you act on them.</p>
+      </section>
+      <section class="cg">
+        <div class="st">
+          <nav class="st-side" aria-label="Stations"><h2>Stations</h2><ul id="stList"></ul></nav>
+          <div>
+            <div id="stTop"></div>
+            <p class="st-pick"><label for="stPick">Choose a station</label><select class="cg-select" id="stPick"></select></p>
+            <p class="cg-vh" id="stSay" role="status"></p>
+            <div id="station"><p class="cg-note">Setting up the station…</p></div>
+            <noscript><p>The stations need JavaScript. Turn it on and reload this page.</p></noscript>
+          </div>
+        </div>
+        <section class="st-more" aria-labelledby="moreH">
+          <h2 id="moreH">More farm practicals in the laboratories</h2>
+          <ul class="fm-links">
+            <li><a href="laboratories.html#lab=plough"><b>Pull a plough</b><span>Draft, power and work rate of a tractor and plough.</span></a></li>
+            <li><a href="laboratories.html#lab=sprayer"><b>Calibrate a boom sprayer</b><span>Nozzle flow and speed for the right litres per hectare.</span></a></li>
+            <li><a href="laboratories.html#lab=pump"><b>Run a centrifugal pump</b><span>Motor size and irrigation time.</span></a></li>
+            <li><a href="laboratories.html#lab=level"><b>Take levels with a dumpy level</b><span>Staff readings and the level of a new point.</span></a></li>
+          </ul>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
+        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
+        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+    </footer>
+    <script type="module" src="farm.js"></script>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 // ---- Study Reels: a swipeable feed of bite-sized revision cards ----
 const REPO='kumarmohit69948-hub/theciae';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+// saved data of the wrong kind counts as nothing saved
+const load=(k,d)=>{const z=JSON.parse(d);try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(z)?v:z}catch(e){return z}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const feed=document.querySelector('#feed');
@@ -48,8 +49,7 @@ function renderScore(){
 function toast(msg){const t=document.querySelector('#toast');t.textContent=msg;t.hidden=false;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.hidden=true,300)},2600)}
 
 async function loadFiles(){
-  const cached=sessionStorage.getItem('theciae-files-v3');
-  if(cached)return JSON.parse(cached);
+  try{const c=JSON.parse(sessionStorage.getItem('theciae-files-v3'));if(c&&Array.isArray(c.files))return c}catch(e){}
   // cached list from /api/files first; the direct GitHub API allows only 60 calls an hour per IP
   try{
     const r=await fetch('/api/files');
@@ -66,7 +66,7 @@ async function loadFiles(){
     return out;
   }catch(e){return{files:[]}}
 }
-const courseCodeOf=p=>{const seg=p.split('/');return (seg[2]||'').split(' - ')[0].trim()};
+const courseCodeOf=p=>{const seg=p.split('/');return (seg[seg[2]==='Electives'?3:2]||'').split(' - ')[0].trim()};
 
 async function buildDeck(){
   const [bt,mt,tree]=await Promise.all([

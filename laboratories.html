@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratories | theciae</title>
+    <meta name="description" content="Nine practicals in agricultural engineering you can work in the browser: plough draft, sprayer, pump, channel flow, runoff, levelling, wind, biogas and grain drying." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#14503a" />
+    <link rel="canonical" href="https://theciae.com/laboratories.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <style>
+      :root{--bench-top:64px}
+      @media(max-width:750px){:root{--bench-top:58px}}
+      .lb{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start}
+      .lb-side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;padding:2px 4px 2px 2px}
+      .lb-side h3{margin:16px 0 2px;font-size:.9rem;color:var(--muted)}
+      .lb-side h2+div h3:first-child{margin-top:0}
+      .lb-side ul{list-style:none;margin:0;padding:0}
+      .lb-side p{margin:0;padding:8px 0;font-size:.88rem;color:var(--muted)}
+      .lb-side a{display:flex;align-items:center;min-height:44px;padding:6px 12px;border-left:3px solid var(--line);color:var(--ink);font-weight:600;font-size:.94rem;line-height:1.3;text-decoration:none}
+      .lb-side a:hover{border-color:var(--green);color:var(--green)}
+      .lb-side a[aria-current]{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
+      .lb-pick{display:none}
+      .lb-pick label{display:block;margin-bottom:6px;font-weight:600}
+      .lb-pick select{width:100%;font-size:1rem}
+      .lb-how{margin:0 0 20px;max-width:80ch;font-size:.95rem;line-height:1.6}
+      .lb-miss{margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--paper)}
+      #labTop{scroll-margin-top:84px}
+      .lb-sup{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+      .lb-courses{list-style:none;margin:0 0 18px;padding:0}
+      .lb-courses li{padding:12px 0;border-bottom:1px solid var(--line)}
+      .lb-courses a{display:block;color:var(--green);text-decoration:none}
+      .lb-courses a:hover b{text-decoration:underline;text-underline-offset:3px}
+      .lb-courses span{display:block;margin-top:2px;color:var(--ink);font-size:.95rem;line-height:1.45}
+      .lb-courses p{margin:4px 0 0;color:var(--muted);font-size:.86rem}
+      @media(max-width:1000px){.lb{grid-template-columns:minmax(0,1fr)}.lb-side{display:none}.lb-pick{display:block}}
+    </style>
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html" aria-current="page">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+    <main id="main">
+      <section class="cg-head">
+        <p class="cg-crumb"><a href="index.html">Campus</a> › Laboratories</p>
+        <h1>Laboratories</h1>
+        <p>Work a practical, record your readings, see the graph and print your lab record. Results come from textbook equations, not real machines.</p>
+      </section>
+      <section class="cg">
+        <p class="lb-how"><strong>How to do it:</strong> read the aim, change one thing at a time, record, read the graph, then explain its shape.</p>
+        <div class="lb">
+          <nav class="lb-side" aria-label="Practicals"><h2>Practicals</h2><div id="labList"></div></nav>
+          <div>
+            <div id="labTop"></div>
+            <p class="lb-miss" id="labMiss" role="status" hidden></p>
+            <p class="lb-pick" style="margin:0 0 20px"><label for="labPick">Choose a practical</label><select class="cg-select" id="labPick"></select></p>
+            <p class="cg-vh" id="labSay" role="status"></p>
+            <div id="bench"><p class="cg-note">Setting up the bench…</p></div>
+            <noscript><p>The practicals need JavaScript. Turn it on and reload this page.</p></noscript>
+            <section class="lb-sup" aria-labelledby="supH"><h2 id="supH">Lectures this practical supports</h2><div id="supports"></div></section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
+        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
+        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+    </footer>
+    <script type="module" src="laboratories.js"></script>
+  </body>
+</html>

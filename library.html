@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library: agricultural engineering notes in PDF | theciae</title>
+    <meta name="description" content="Search the PDF notes for B.Tech and M.Tech / ICAR-NET agricultural engineering by topic, course or code, and keep the ones you need on your own shelf." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#14503a" />
+    <link rel="canonical" href="https://theciae.com/library.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <style>
+      .lb-tabs{display:flex;gap:8px;margin:0 0 16px}
+      .campus .lb-tabs .pill{min-height:44px;font-size:.88rem}
+      #bar{scroll-margin-top:80px;margin-bottom:14px}
+      #bar .search{flex:1 1 320px;max-width:none}
+      #bar .search input{height:46px;font-size:1rem;min-width:0}
+      #bar .cg-select{flex:0 1 auto;min-width:0}
+      #fCourse{width:280px}
+      #status{margin:0 0 20px;font-size:.95rem;color:var(--muted)}
+      #status:focus{outline:0}
+      .cg #results>h2{margin:34px 0 10px}
+      .cg #results>h2:first-child{margin-top:0}
+      .lb-group{margin:0 0 28px}
+      .lb-group header p{margin:3px 0 10px;font-size:.84rem;color:var(--muted)}
+      .cg .lb-group h3{font-size:1.1rem}
+      .lb-group h3 a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px;display:inline-block;padding:12px 0 6px}
+      .lb-group h3 a:hover{color:var(--green)}
+      .lb-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+      .lb-row{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}
+      .lb-main{position:relative;flex:1;min-width:0}
+      .lb-main>a::after{content:"";position:absolute;inset:0}
+      .lb-main a{display:block;padding:8px 0 3px;color:var(--green-deep);font-weight:600;font-size:1rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+      .lb-main a:hover{text-decoration:underline;text-underline-offset:3px}
+      .lb-main p{margin:0 0 6px;font-size:.86rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .lb-main p b{font-weight:600;color:var(--ink)}
+      .lb-save{flex:none;min-width:74px;min-height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:600 .86rem "DM Sans";cursor:pointer}
+      .lb-save:hover{border-color:var(--green)}
+      .lb-save[aria-pressed=true]{background:var(--green-soft);border-color:var(--green);color:var(--green-deep)}
+      .lb-tag{flex:none;font-size:.84rem;color:var(--muted)}
+      .lb-course{margin:0 0 28px}
+      .cg .lb-course h2{margin:0 0 6px}
+      .lb-course p{margin:0 0 8px;line-height:1.6;max-width:70ch}
+      .lb-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+      .lb-acts .button{min-height:44px}
+      .lb-more{display:flex;flex-wrap:wrap;align-items:center;gap:14px;color:var(--muted);font-size:.9rem}
+      @media(max-width:750px){#bar .search{flex-basis:100%}#bar .cg-select{flex:1 1 40%;padding:0 4px 0 9px;font-size:.84rem;text-overflow:ellipsis}#fCourse.cg-select{flex-basis:100%;width:100%}.lb-row{gap:12px}}
+    </style>
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html" aria-current="page">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+    <main id="main">
+      <section class="cg-head">
+        <p class="cg-crumb"><a href="index.html">Campus</a> › Library</p>
+        <h1>Library</h1>
+        <p>Search every PDF note by topic, course or code. Save the ones you need and they stay on your shelf in this browser.</p>
+      </section>
+      <section class="cg">
+        <div class="lb-tabs" role="group" aria-label="What to show">
+          <button type="button" class="pill active" id="tabAll" aria-pressed="true">All notes</button>
+          <button type="button" class="pill" id="tabShelf" aria-pressed="false">My shelf</button>
+        </div>
+        <form class="cg-bar" id="bar" role="search">
+          <label class="search"><span aria-hidden="true">⌕</span><span class="cg-vh">Search the notes</span><input id="q" type="search" placeholder="Topic, course or code" autocomplete="off" enterkeyhint="search" /></label>
+          <select class="cg-select" id="fDept" aria-label="Department"><option value="">All departments</option></select>
+          <select class="cg-select" id="fProg" aria-label="Programme"><option value="">All programmes</option><option value="btech">B.Tech</option><option value="mtech">M.Tech / ICAR-NET</option></select>
+          <select class="cg-select" id="fCourse" aria-label="Course"><option value="">All courses</option></select>
+        </form>
+        <p id="shelfWarn" class="cg-note" role="alert" hidden>This browser is not letting the page store anything, so your shelf will be lost when you close it.</p>
+        <p id="status" role="status" tabindex="-1"></p>
+        <div id="results"></div>
+        <noscript><p>Searching the library needs JavaScript. Without it you can still read the <a class="cg-link" href="syllabus.html">syllabus of every course</a>.</p></noscript>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
+        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
+        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+    </footer>
+    <script type="module" src="library.js"></script>
+  </body>
+</html>

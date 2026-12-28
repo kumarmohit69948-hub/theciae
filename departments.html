@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Departments of agricultural engineering | theciae</title>
+    <meta name="description" content="Six departments of agricultural engineering: what each one covers, its B.Tech and M.Tech / ICAR-NET courses, which of them have notes, and its laboratories." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#14503a" />
+    <link rel="canonical" href="https://theciae.com/departments.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <style>
+      .dp-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+      #deptNav{position:sticky;top:88px}
+      #deptNav ul{list-style:none;margin:0;padding:0}
+      #deptNav a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted);font-weight:600;font-size:.95rem;line-height:1.35;text-decoration:none}
+      #deptNav a:hover{color:var(--green)}
+      #deptNav a[aria-current]{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
+      .dept{scroll-margin-top:88px;margin-bottom:44px}
+      .cg .dept h2{font-size:1.8rem}
+      .dept-about{margin:0 0 22px;max-width:70ch;line-height:1.7}
+      .cg .dept-data h3{margin:30px 0 8px;font-size:1.1rem}
+      .dp-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;font-weight:600;font-size:.95rem;cursor:pointer}
+      .dp-switch input{width:22px;height:22px;accent-color:var(--green);margin:0}
+      .dp-sum{margin:0;font-weight:600;line-height:1.6}
+      .dp-notice p{margin:0;line-height:1.6;max-width:70ch}
+      .dp-notice .button{margin-top:14px}
+      .dp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+      .dp-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+      .dp-row .cr-code{font-size:.82rem}
+      .dp-main a,.dp-lab a{display:block;padding:8px 0 2px;color:var(--ink);font-weight:600;line-height:1.4;text-decoration:none}
+      .dp-main,.dp-lab{position:relative}
+      .dp-main a::after,.dp-lab a::after{content:"";position:absolute;inset:0}
+      .dp-main a:hover,.dp-lab a:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+      .dp-main p,.dp-lab p{margin:0 0 6px;font-size:.86rem;line-height:1.5;color:var(--muted)}
+      .dp-lab{padding:6px 0;border-bottom:1px solid var(--line)}
+      .dp-acts{display:flex;gap:4px 18px}
+      .dp-acts a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600;font-size:.9rem;text-underline-offset:3px;white-space:nowrap}
+      @media(max-width:900px){.dp-grid{grid-template-columns:minmax(0,1fr)}#deptNav{position:static}#deptNav a{min-height:44px;padding:6px 12px}
+        .dp-row{grid-template-columns:minmax(0,1fr)}.dp-row .cr-code{margin-top:6px}.dp-main a{padding-top:4px}}
+    </style>
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="departments.html" aria-current="page">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+    <main id="main">
+      <section class="cg-head">
+        <p class="cg-crumb"><a href="index.html">Campus</a> › Departments</p>
+        <h1>Departments</h1>
+        <p>Six branches of agricultural engineering. Pick one to see what it covers, its courses, which of them have notes, and its laboratories.</p>
+      </section>
+      <section class="cg dp-grid">
+        <nav id="deptNav" aria-label="Departments">
+          <ul>
+            <li><a href="#fmpe">Farm Machinery and Power Engineering</a></li>
+            <li><a href="#swce">Soil and Water Conservation Engineering</a></li>
+            <li><a href="#ide">Irrigation and Drainage Engineering</a></li>
+            <li><a href="#pfe">Processing and Food Engineering</a></li>
+            <li><a href="#ree">Renewable Energy Engineering</a></li>
+            <li><a href="#bss">Basic and Supporting Sciences</a></li>
+          </ul>
+        </nav>
+        <div id="deptMain">
+          <label class="dp-switch" id="onlyWrap" hidden><input type="checkbox" id="onlyNotes" /> Show only courses that have notes</label>
+            <section class="dept" id="fmpe" aria-labelledby="fmpe-h">
+              <h2 id="fmpe-h">Farm Machinery and Power Engineering</h2>
+              <p class="dept-about">This department covers the machines that work a field and the engines and tractors that drive them: tillage, sowing, spraying, harvesting and threshing. Students learn how to calculate the pull and power a machine needs, how to design and test its parts, and how to make it safe and comfortable to operate. Engineers in this field design, test, select and maintain farm machines, and increasingly work with sensors and precision equipment.</p>
+              <div class="dept-data"></div>
+            </section>
+            <section class="dept" id="swce" aria-labelledby="swce-h">
+              <h2 id="swce-h">Soil and Water Conservation Engineering</h2>
+              <p class="dept-about">This department is about keeping soil on the land and making good use of rain. It covers surveying, hydrology, erosion, bunds and terraces, gully control structures and planning for a whole watershed. Engineers in this field measure land and runoff, design structures such as check dams and farm ponds, and plan how a watershed can be protected.</p>
+              <div class="dept-data"></div>
+            </section>
+            <section class="dept" id="ide" aria-labelledby="ide-h">
+              <h2 id="ide-h">Irrigation and Drainage Engineering</h2>
+              <p class="dept-about">This department covers how water reaches a crop and how the extra water leaves the field. It takes in fluid flow, canals and field channels, wells and pumps, sprinkler and drip systems, and surface and subsurface drains. Engineers in this field work out how much water a crop needs, design the system that delivers it, and check how evenly and efficiently it does so.</p>
+              <div class="dept-data"></div>
+            </section>
+            <section class="dept" id="pfe" aria-labelledby="pfe-h">
+              <h2 id="pfe-h">Processing and Food Engineering</h2>
+              <p class="dept-about">This department follows the crop after harvest: cleaning, drying, storage, milling, cooling, packaging and turning produce into food. It rests on heat and mass transfer and on the physical properties of grain, fruit, vegetables and milk. Engineers in this field design dryers, stores and processing equipment, and work to reduce losses and keep food safe.</p>
+              <div class="dept-data"></div>
+            </section>
+            <section class="dept" id="ree" aria-labelledby="ree-h">
+              <h2 id="ree-h">Renewable Energy Engineering</h2>
+              <p class="dept-about">This department covers energy from the sun, wind, crop residues and animal waste, and how a farm can use it. Students learn how solar panels, wind turbines, biogas plants and gasifiers work, and how to size them for a real load. Engineers in this field design and check such systems, audit how energy is used, and find uses for farm waste.</p>
+              <div class="dept-data"></div>
+            </section>
+            <section class="dept" id="bss" aria-labelledby="bss-h">
+              <h2 id="bss-h">Basic and Supporting Sciences</h2>
+              <p class="dept-about">These courses give the other departments their tools: mathematics, physics, chemistry, statistics and computing. The group also holds the general courses, such as introductory agricultural engineering, crop production, communication and environmental studies. Every branch of agricultural engineering uses this groundwork, from solving a flow equation to reading data from a field trial.</p>
+              <div class="dept-data"></div>
+            </section>
+          <noscript><p>The course lists need JavaScript. Without it you can read the <a class="cg-link" href="syllabus.html">syllabus of every course</a>.</p></noscript>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
+        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
+        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+    </footer>
+    <script type="module" src="departments.js"></script>
+  </body>
+</html>

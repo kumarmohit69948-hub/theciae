@@ -49,6 +49,13 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 - **Campus map:** `campus-data.js` holds the buildings, streets and walking routes (a new building is one object in `PLACES`),
   `campus-draw.js` draws them, `campus-map.js` runs the map, search, floors, rooms and directions. The address says where the visitor
   is: `index.html#at=swce&floor=2&room=SWCE4.5`. The course directory stays below the map, so old links and search results still work.
+- **3D campus:** `campus3d.html`, opened by "Enter in 3D" on the map. It is an extra way in; the flat map stays the front page and reaches
+  every place without 3D. Built from the same `campus-data.js` (1 map unit = 0.25 m). `campus3d.js` is the start sheet and fetches the rest
+  only on the button. `campus3d-kit.js` holds the shapes and the one shared material (each surface is a number in `K`), `campus3d-world.js`
+  the buildings, props and vehicles, `campus3d-move.js` walking, driving, bumping and route finding, `campus3d-game.js` light, camera,
+  small map, doors and controls. A new building needs its line in `PLACES` and one in `LOOK`. Three.js 0.185.1 (MIT) is vendored in
+  `vendor/three/`. All shapes are made by code: no downloaded models, and nothing from any commercial game. No weapons or crime.
+  Keep it under about 100 draw calls; `campus3d.html?test` puts `c3` on the page for checking.
 - **Hands-on practicals:** `handson.js` is the bench and the checking; the top of the file explains how to write a new one.
   Each is one object in `handson-labs.js` plus one line in `HANDS` in `college.js`, and opens at `laboratories.html#do=ID`.
   The true values stay hidden. Readings are checked against the instrument, calculations against the student's own readings.

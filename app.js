@@ -9,7 +9,8 @@ const mtechShort=s=>s.split('—').pop().trim().replace('Farm Machinery & Power'
 const grid=document.querySelector('#courseGrid'), search=document.querySelector('#searchInput'), pillBox=document.querySelector('#semPills'), emptyState=document.querySelector('#emptyState');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const dept=code=>DEPTS[code.replace(/[^A-Z].*$/,'')]||'Agricultural Engineering';
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+// saved data of the wrong kind counts as nothing saved
+const load=(k,d)=>{const z=JSON.parse(d);try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(z)?v:z}catch(e){return z}};
 let courses=[], activePill='all', activeProg='btech', activeDisc='', filesIdx={}, specialsIdx={};
 let progress=load('theciae-progress','{}'), stars=new Set(load('theciae-stars','[]'));
 const doneCount=c=>{const p=progress[c.code]||{};return c.lectures.filter(l=>p[l.n]).length};
@@ -22,8 +23,7 @@ const REPO='kumarmohit69948-hub/theciae', BRANCHES=['main','feat/syllabus-course
 // notes are served from this site's own copy of the repo; raw GitHub is the fallback for brand-new uploads
 const site=p=>'/'+p.split('/').map(encodeURIComponent).join('/');
 async function loadFiles(){
-  const cached=sessionStorage.getItem(FILES_KEY);
-  if(cached)return JSON.parse(cached);
+  try{const c=JSON.parse(sessionStorage.getItem(FILES_KEY));if(c&&Array.isArray(c.files)&&Array.isArray(c.dirs))return c}catch(e){}
   if(!sessionStorage.getItem('theciae-direct')){
     try{
       const r=await fetch('/api/files');
@@ -42,24 +42,26 @@ async function loadFiles(){
   }
   return {branch:'main',files:[],dirs:[]};
 }
+// electives sit one folder deeper: courses/Semester 8/Electives/CODE - Title/…
+const courseAt=seg=>seg[2]==='Electives'?3:2;
 function indexFiles({branch,files}){
   const idx={};
   files.forEach(path=>{
     const seg=path.split('/');if(seg.length<4||/(\.gitkeep|README\.md)$/.test(path))return;
-    const code=seg[2].split(' - ')[0].trim();
+    const at=courseAt(seg), code=seg[at].split(' - ')[0].trim();
     idx[code]=idx[code]||{course:[],lectures:{}};
     const name=seg[seg.length-1];
     const enc=seg.map(encodeURIComponent).join('/');
     // fallbacks for files not deployed yet: jsDelivr, then raw GitHub (blocked on some Indian networks)
     const f={name,url:site(path),cdn:`https://cdn.jsdelivr.net/gh/${REPO}@${branch}/${enc}`,raw:`https://raw.githubusercontent.com/${REPO}/${branch}/${enc}`,path};
     // quiz.json / flashcards.json in a course folder power the practice features
-    if(seg.length===4&&/^(quiz|flashcards)\.json$/i.test(name)){
+    if(seg.length===at+2&&/^(quiz|flashcards)\.json$/i.test(name)){
       specialsIdx[code]=specialsIdx[code]||{};
       specialsIdx[code][name.toLowerCase().startsWith('quiz')?'quiz':'flash']=f;
       return;
     }
-    if(seg.length===4){idx[code].course.push(f)}
-    else{const n=parseInt(seg[3],10);if(isNaN(n)){idx[code].course.push(f)}else{(idx[code].lectures[n]=idx[code].lectures[n]||[]).push(f)}}
+    if(seg.length===at+2){idx[code].course.push(f)}
+    else{const n=parseInt(seg[at+1],10);if(isNaN(n)){idx[code].course.push(f)}else{(idx[code].lectures[n]=idx[code].lectures[n]||[]).push(f)}}
   });
   return idx;
 }
@@ -150,6 +152,7 @@ function renderDiscTabs(){
 Promise.all([fetch('courses.json').then(r=>r.json()),fetch('mtech.json').then(r=>r.json()).catch(()=>[]),loadFiles().catch(()=>({branch:'main',files:[],dirs:[]}))]).then(([sections,msections,tree])=>{
   filesIdx=indexFiles(tree);
   populateUploadPickers(tree.dirs||[]);
+  window.theciaeReady=true;document.dispatchEvent(new Event('theciae-ready')); // home.js reuses this file list
   let i=0;
   sections.forEach(sec=>sec.courses.forEach(c=>{courses.push({...c,prog:'btech',section:sec.section,i:i++,text:(c.code+' '+c.title+' '+c.lectures.map(l=>l.t).join(' ')).toLowerCase()})}));
   MTECH_SECTIONS=msections.map(s=>s.section);
@@ -249,7 +252,7 @@ async function loadFresh(tree){
       if(days<1)return 'today';if(days===1)return 'yesterday';if(days<7)return days+' days ago';
       const w=Math.floor(days/7);return w<5?w+' week'+(w>1?'s':'')+' ago':Math.floor(days/30)+' month(s) ago'};
     list.innerHTML=items.slice(0,4).map(it=>{
-      const seg=it.path.split('/'), name=seg[seg.length-1], code=seg[2].split(' - ')[0].trim();
+      const seg=it.path.split('/'), name=seg[seg.length-1], code=seg[courseAt(seg)].split(' - ')[0].trim();
       const pdf=/\.pdf$/i.test(name), base=name.replace(/\.[a-z0-9]+$/i,'');
       // "FMPE-U2 T11a - Construction of …" → title "Construction of …", meta "FMPE-U2 · T11a"
       const m=base.match(/^(\S+)\s+(\S+)\s+-\s+(.+)$/), title=m&&m[1]===code?m[3]:base, part=m&&m[1]===code?' · '+m[2]:'';
@@ -319,7 +322,7 @@ const NATIVE_PDF=navigator.pdfViewerEnabled===true&&!/Android|iPhone|iPad|iPod|M
 async function openPdf(path){
   const seg=path.split('/'), name=seg[seg.length-1], url=site(path), reader='view.html?f='+encodeURIComponent(path);
   document.querySelector('#pdfName').textContent=name.replace(/\.pdf$/i,'');
-  document.querySelector('#pdfCode').textContent=(seg[2]||'').split(' - ')[0].trim();
+  document.querySelector('#pdfCode').textContent=(seg[courseAt(seg)]||'').split(' - ')[0].trim();
   const dl=document.querySelector('#pdfDownload');dl.href=url;dl.setAttribute('download',name);
   const tab=document.querySelector('#pdfNewTab');tab.href=url;
   pdfFrame.src='about:blank';

@@ -135,7 +135,7 @@ body.nogl #flat canvas{width:min(900px,100%);height:auto;background:#fff}
   .ask{bottom:116px;max-height:calc(100% - 128px)}
   #classbar .btn{font-size:.84rem;padding:0 6px}
   .pager{width:100%;justify-content:space-between}
-  #pageInfo{flex:1;min-width:0;white-space:nowrap}
+  #pageInfo{flex:1;min-width:0;line-height:1.2}
   .places{width:100%;padding:0;border:0;overflow-x:auto;scrollbar-width:none}
   .places button{flex:1 0 auto;min-height:44px}
   .pager .btn{min-height:44px;min-width:44px}

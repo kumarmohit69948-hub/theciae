@@ -21,7 +21,7 @@ const word = c => c.net ? 'Topic' : 'Lecture';
 // ---------- courses ----------
 let courses = [], course = null, lec = null, file = null;
 async function fileList() {
-  try { const c = JSON.parse(sessionStorage.getItem(FILES_KEY)); if (c && c.files) return c; } catch (e) {}
+  try { const c = JSON.parse(sessionStorage.getItem(FILES_KEY)); if (c && Array.isArray(c.files)) return c; } catch (e) {}
   const keep = o => { try { sessionStorage.setItem(FILES_KEY, JSON.stringify(o)); } catch (e) {} return o; };
   try { const r = await fetch('/api/files'); if (r.ok) { const o = await r.json(); if (o.files && o.files.length) return keep(o); } } catch (e) {}
   try {
@@ -724,7 +724,7 @@ function enter(code, n) {
   if (room) { const m = room.setModel(kindOf(c)); $('#goModel').title = m.name; cam.pos = [0, 1.62, 5.4]; cam.yaw = 0; cam.pitch = -.03; cam.lift = 0; go('seat'); }
   drawPosters(); const l = c.lectures.find(x => x.n === n), first = playlist()[0];
   attend(l || (first ? first.l : c.lectures[0] || null), l ? undefined : first ? first.f : null);
-  if (!room) open('plan'); else { say('Press Start class to begin, or drag to look around and tap the floor to walk.', 6000); setTimeout(() => { if (course === c && place === 'seat' && !mode && !K) go('board'); }, 2600); }
+  if (!room) open('plan'); else { say(file ? 'Press Start class to begin, or drag to look around and tap the floor to walk.' : playlist().length ? 'There are no notes for this lecture yet. Choose another from the lecture plan, or look around the room.' : 'This course has no notes yet, only its syllabus. Press All courses to choose another.', 6000); setTimeout(() => { if (course === c && place === 'seat' && !mode && !K) go('board'); }, 2600); }
   return true;
 }
 

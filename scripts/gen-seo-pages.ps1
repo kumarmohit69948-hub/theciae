@@ -8,6 +8,10 @@ $DEPTS=@{FMPE='Farm Machinery & Power Engineering';ASPE='Agricultural Structures
 function Dept($code){ $p=($code -replace '[^A-Z].*$',''); if($DEPTS.ContainsKey($p)){$DEPTS[$p]}else{'Agricultural Engineering'} }
 function Esc($s){ [System.Web.HttpUtility]::HtmlEncode($s) }
 Add-Type -AssemblyName System.Web
+# menu and footer, shared with the hand-written pages (scripts/apply-menu.py writes them)
+$HEAD = Get-Content (Join-Path $PSScriptRoot 'frame/header.html') -Raw -Encoding UTF8
+$FOOT = Get-Content (Join-Path $PSScriptRoot 'frame/footer.html') -Raw -Encoding UTF8
+function Up($h){ [regex]::Replace($h, 'href="(?!https?:|mailto:|#)', 'href="../') }
 function ShortSec($s){ ($s -split '—')[-1].Trim().Replace('Farm Machinery & Power','FMPE').Replace('Agricultural Structures & Process Engineering','ASPE').Replace('Soil and Water Conservation Engineering','SWCE').Replace('Soil & Water Conservation Engineering','SWCE').Replace('Irrigation & Drainage Engineering','IDE').Replace('Irrigation and Drainage Engineering','IDE').Replace('Renewable Energy Engineering','REE') }
 
 $bt = Get-Content (Join-Path $root 'courses.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -23,6 +27,7 @@ foreach($sec in $mt){ foreach($c in $sec.courses){ $all += [pscustomobject]@{cod
 # and to search engines on our own pages.
 $REPO='kumarmohit69948-hub/theciae'
 $NOTES=@{}
+$HASPDF=@{}
 $coursesRoot = Join-Path $root 'courses'
 if(Test-Path $coursesRoot){
   Get-ChildItem $coursesRoot -Recurse -File |
@@ -30,15 +35,17 @@ if(Test-Path $coursesRoot){
     ForEach-Object {
       $rel = $_.FullName.Substring($root.Length).TrimStart('\','/').Replace('\','/')
       $seg = $rel -split '/'
-      if($seg.Count -ge 5){
-        # seg: 0=courses 1=section 2=course 3=lecture 4=file
-        $code = ($seg[2] -split ' - ')[0].Trim()
+      # seg: 0=courses 1=section 2=course 3=lecture 4=file; electives sit one folder deeper
+      $at = if($seg[2] -eq 'Electives'){3}else{2}
+      if($seg.Count -ge ($at + 3)){
+        $code = ($seg[$at] -split ' - ')[0].Trim()
+        if($_.Extension -eq '.pdf'){ $HASPDF[$code] = $true }
         $num = 0
-        if([int]::TryParse((($seg[3] -split ' - ')[0]).Trim(), [ref]$num)){
+        if([int]::TryParse((($seg[$at + 1] -split ' - ')[0]).Trim(), [ref]$num)){
           $key = "$code|$num"
           $enc = (($seg | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/')
           if(-not $NOTES.ContainsKey($key)){ $NOTES[$key] = New-Object System.Collections.ArrayList }
-          [void]$NOTES[$key].Add([pscustomobject]@{ name=$_.BaseName; url="https://cdn.jsdelivr.net/gh/$REPO@main/$enc" })
+          [void]$NOTES[$key].Add([pscustomobject]@{ name=$_.BaseName; url="/$enc" })
         }
       }
     }
@@ -55,7 +62,8 @@ function PageHtml($c){
   $noteCount = 0
   foreach($t in $topics){ $k = "$code|$([int]$t.n)"; if($NOTES.ContainsKey($k)){ $noteCount += $NOTES[$k].Count } }
   $notePhrase = if($noteCount -gt 0){ "$noteCount note file$(if($noteCount -ne 1){'s'}) available. " } else { '' }
-  $desc = "$code $title — syllabus $($word)s, notes and quick revision for $progLabel students. $notePhrase" + "Topics: $topicText"
+  $desc = "$code $title — $(if($HASPDF[$code]){"syllabus $($word)s, notes and quick revision"}else{'syllabus'}) for $progLabel students. $notePhrase" + $(if($topics.Count){"Topics: $topicText"}else{''})
+  $desc = $desc.Trim()
   if($desc.Length -gt 300){ $desc = $desc.Substring(0,297)+'...' }
   $descAttr = Esc($desc)
   $li = ($topics | ForEach-Object {
@@ -66,10 +74,12 @@ function PageHtml($c){
       }
       "<li><span class=""cp-n"">$('{0:d2}' -f [int]$_.n)</span>$(Esc($_.t))$fileLinks</li>"
     }) -join "`n        "
-  $notesLine = if($noteCount -gt 0){ "<p class=""cp-note""><strong>$noteCount note file$(if($noteCount -ne 1){'s'})</strong> uploaded for this course so far - open any $word below to download it.</p>`n      " } else { '' }
+  $notesLine = if($noteCount -gt 0){ "<p class=""cp-note""><strong>$noteCount note file$(if($noteCount -ne 1){'s'})</strong> uploaded for this course so far - open any $word below to read it.</p>`n      " } else { '' }
   $topicsBlock = if($topics.Count -gt 0){ "<h2>Syllabus $word plan</h2>`n      $notesLine<ol class=""cp-topics"">`n        $li`n      </ol>" } else { "<p class=""cp-note"">Detailed $word plan for this course is being added.</p>" }
+  $openLabel = if($HASPDF[$code]){ 'Open notes &amp; files →' } else { 'See this course in the directory →' }
+  $noNotes = if($HASPDF[$code]){ '' } else { "<p class=""cp-note"">No notes yet for this course.</p>`n  " }
   $itemList = ($topics | ForEach-Object { '{"@type":"ListItem","position":' + [int]$_.n + ',"name":' + (($_.t | ConvertTo-Json)) + '}' }) -join ','
-  $ld = '{"@context":"https://schema.org","@type":"Course","name":' + (("$code $title" | ConvertTo-Json)) + ',"description":' + (($desc | ConvertTo-Json)) + ',"provider":{"@type":"Organization","name":"theciae.com","url":"https://theciae.com"},"about":' + (($dept | ConvertTo-Json)) + ',"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online"}}'
+  $ld = '{"@context":"https://schema.org","@type":"LearningResource","name":' + (("$code $title" | ConvertTo-Json)) + ',"description":' + (($desc | ConvertTo-Json)) + ',"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"theciae.com","url":"https://theciae.com"},"about":' + (($dept | ConvertTo-Json)) + '}'
 @"
 <!doctype html>
 <html lang="en">
@@ -87,32 +97,26 @@ function PageHtml($c){
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="../styles.css" /><link rel="stylesheet" href="../college.css" />
 <script type="application/ld+json">$ld</script>
 </head>
-<body class="cp-body">
-<header class="cp-header">
-  <a class="brand" href="../index.html"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-  <a class="cp-back" href="../syllabus.html">All courses →</a>
-</header>
+<body class="cp-body campus">
+$(Up $HEAD)
 <main class="cp">
   <nav class="cp-crumb"><a href="../index.html">Home</a> › <a href="../syllabus.html">Syllabus</a> › <span>$(Esc($code))</span></nav>
   <p class="cp-eyebrow">$(Esc($progLabel)) · $(Esc($secLabel))</p>
   <h1>$(Esc($title))</h1>
   <p class="cp-meta"><span class="cp-code">$(Esc($code))</span> $(Esc($dept))</p>
   <div class="cp-actions">
-    <a class="button button-primary" href="../index.html#course=$code">Open notes &amp; files in the library →</a>
+    <a class="button button-primary" href="../index.html#course=$code">$openLabel</a>
     <a class="button button-plain" href="../classroom.html?course=$code">Enter 3D classroom</a>
     <a class="button button-plain" href="../reels.html?course=$code">▶ Study reels</a>
   </div>
-  $topicsBlock
-  <p class="cp-note">Part of the $(Esc($progLabel)) curriculum (ICAR recommendations). Upload or find notes, previous-year papers and quick-revision reels for each $word on <a href="../index.html#course=$code">theciae</a>.</p>
+  $noNotes$topicsBlock
+  <p class="cp-note">Follows the published ICAR syllabus; theciae is not affiliated with ICAR. Find this course's files on the <a href="../index.html#course=$code">course directory</a>, search the <a href="../library.html?course=$code">library</a> or see <a href="../departments.html">departments</a>.</p>
 </main>
-<footer class="cp-footer">
-  <a href="../index.html">theciae.com</a> · <a href="../syllabus.html">Full syllabus</a> · <a href="../reels.html">Study reels</a> · <a href="../app.html">Study app</a>
-  <p>© <span id="y"></span> The Concept in Agricultural Engineering — built for the agri-engineering community.</p>
-</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+$(Up $FOOT)
+<script type="module" src="../college.js"></script>
 </body>
 </html>
 "@
@@ -153,24 +157,18 @@ $syl=@"
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="college.css" />
 </head>
-<body class="cp-body">
-<header class="cp-header">
-  <a class="brand" href="index.html"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-  <a class="cp-back" href="index.html">Home →</a>
-</header>
+<body class="cp-body campus">
+$HEAD
 <main class="cp">
   <p class="cp-eyebrow">COURSE DIRECTORY</p>
   <h1>Full syllabus — every course &amp; unit</h1>
   <p class="cp-meta">B.Tech. Agricultural Engineering (ICAR 6th Deans') and M.Tech / ICAR-NET. Tap any course for its topic plan, notes and revision reels.</p>
   $($sb.ToString())
 </main>
-<footer class="cp-footer">
-  <a href="index.html">theciae.com</a> · <a href="reels.html">Study reels</a> · <a href="app.html">Study app</a>
-  <p>© <span id="y"></span> The Concept in Agricultural Engineering</p>
-</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+$FOOT
+<script type="module" src="college.js"></script>
 </body>
 </html>
 "@
@@ -185,12 +183,12 @@ function Url($loc,$pri){ "<url><loc>$loc</loc><changefreq>weekly</changefreq><pr
 [void]$urls.Append('<url><loc>https://theciae.com/links.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>')
 [void]$urls.Append('<url><loc>https://theciae.com/notices.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>')
 [void]$urls.Append((Url 'https://theciae.com/reels.html' '0.7'))
-[void]$urls.Append((Url 'https://theciae.com/classroom.html' '0.8'))
+foreach($p in 'classroom','departments','laboratories','library','exams','timetable','farm','workshop','technology'){ [void]$urls.Append((Url "https://theciae.com/$p.html" '0.8')) }
 foreach($c in $all){ [void]$urls.Append((Url "https://theciae.com/course/$($c.code).html" '0.8')) }
 $sitemap = '<?xml version="1.0" encoding="UTF-8"?>' + "`n" + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "`n" + $urls.ToString() + "`n</urlset>`n"
 [System.IO.File]::WriteAllText((Join-Path $root 'sitemap.xml'), $sitemap, (New-Object System.Text.UTF8Encoding($false)))
 
-"Generated $n course pages + syllabus.html + sitemap ($($all.Count+6) urls)"
+"Generated $n course pages + syllabus.html + sitemap ($($all.Count+14) urls)"
 
 
 

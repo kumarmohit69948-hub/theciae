@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agricultural Engineering Study Timetable | theciae</title>
+    <meta name="description" content="Make a suggested weekly timetable for any agricultural engineering semester or ICAR-NET subject, with each slot opening its class, lab or library hour." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#14503a" />
+    <link rel="canonical" href="https://theciae.com/timetable.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <style>
+      #ttMsg{margin:0 0 20px}.tt-days{display:none}
+      #week{margin-bottom:22px}
+      #week table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;margin:0 -6px}
+      #week thead th{padding:4px 6px;text-align:left;font:600 1.05rem Fraunces,serif}
+      #week thead th:first-child,#week tbody th{width:66px;font:600 .82rem "DM Sans";color:var(--muted);text-align:left;vertical-align:top;padding-top:10px}
+      #week tbody th span{display:block;font-weight:500}
+      #week td{padding:0;height:1px;vertical-align:top;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line)}
+      #week td.off{background:none;border-color:transparent}
+      #week td a{display:block;height:100%;min-height:92px;padding:10px 12px;border-radius:inherit;color:var(--ink);text-decoration:none}
+      #week td a:hover b{text-decoration:underline;text-underline-offset:3px}
+      #week td b{display:block;font-size:.88rem;line-height:1.3}
+      #week td a span{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:.81rem;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+      #week td em{display:block;margin-top:7px;font:600 .8rem "DM Sans"}#week .yes{color:var(--green)}#week .no{color:var(--muted)}
+      #week .k-lab{background:#e4eef0;border-color:#c5d9dd}#week .k-test{background:#f8ecc9;border-color:#e6d294}#week .k-study{background:var(--wash)}
+      #week td.now{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+      #week .lunch td{border:0;background:none;padding:6px 8px;color:var(--muted);font-size:.86rem}#week .lunch th{padding-top:6px}
+      @media(max-width:900px){.tt-days{display:flex;gap:6px}.tt-days .pill{flex:1;padding:8px 4px}#week thead{display:none}#week td[data-c]{display:none}#week table{table-layout:auto}#week td a{min-height:64px}#week td b{font-size:1rem}#week td a span{font-size:.9rem}
+        #week[data-day="0"] td[data-c="0"]{display:table-cell}#week[data-day="1"] td[data-c="1"]{display:table-cell}#week[data-day="2"] td[data-c="2"]{display:table-cell}#week[data-day="3"] td[data-c="3"]{display:table-cell}#week[data-day="4"] td[data-c="4"]{display:table-cell}#week[data-day="5"] td[data-c="5"]{display:table-cell}}
+      @media print{.site-header,.cg-head,.cg-bar,.site-footer,#ttMsg{display:none!important}.cg{padding:0}#week td b{font-size:9pt}#week td a span{font-size:8pt}}
+    </style>
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html" aria-current="page">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+    <main id="main">
+      <section class="cg-head">
+        <p class="cg-crumb"><a href="index.html">Campus</a> › Timetable</p>
+        <h1>Your week on campus</h1>
+        <p>Pick a semester and get a suggested week. Each slot opens that class, laboratory or paper, and moves on as you mark lectures done.</p>
+      </section>
+      <section class="cg">
+        <div class="cg-bar"><label for="group"><b>Semester or subject</b></label><select class="cg-select" id="group" disabled><option>Loading…</option></select><span id="ttTools" hidden><button type="button" class="button button-plain" id="ttPrint">Print</button></span></div>
+        <p id="ttMsg" class="cg-note" role="status">Loading courses…</p>
+        <div class="cg-bar tt-days" id="days" role="group" aria-label="Day" hidden></div>
+        <div id="week"></div>
+        <p class="cg-note">This is a study plan worked out from the syllabus. It is not a university timetable. Your choice stays on this device.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
+        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
+        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+    </footer>
+    <script type="module" src="timetable.js"></script>
+  </body>
+</html>

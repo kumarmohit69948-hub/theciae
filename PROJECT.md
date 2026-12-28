@@ -24,6 +24,31 @@ notes / syllabus / notifications hub, grow Google traffic, and eventually moneti
   The browser-side GitHub API allows only 60 calls/hour per IP, so pages read `/api/files` first.
 - **Contributions:** students email `theciaenotes@gmail.com` (the owner is the sole curator).
 
+## The campus (how the site is framed)
+The site is presented as an online agricultural engineering college. It is **not** a recognised institution: every page
+footer and the homepage say so. Never write admission, enrol, certificate, faculty or accredited, and never use
+`CollegeOrUniversity` structured data. (The AICTE prior-approval notice, Advt. 09(01)/2021, is the reason for the care.)
+
+| Facility of a real college | Here | State |
+|---|---|---|
+| Departments (6) | `departments.html` | Built. Processing & Food and Renewable Energy still have **no notes or question banks** |
+| Classrooms | `classroom.html` | Built |
+| Laboratories | `laboratories.html`, `bench.js`, `classroom-labs.js` | Built, 9 practicals |
+| Library | `library.html` | Built |
+| Examination cell | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
+| Timetable | `timetable.html` | Built (suggested study plan from the syllabus) |
+| Instructional farm | `farm.html`, `farm-labs.js` | Built |
+| Workshop | `workshop.html`, `workshop-labs.js` | Built |
+| Technology centre | `technology.html`, `tech-labs.js` | Built. Status labels are dated; recheck twice a year |
+| Placement | `notices.html` | Openings directory |
+| Drawing hall and CAD, seminar hall, student projects, machinery testing (procedures only), farmer advice | none | Not built yet |
+| Hostel, sports, canteen, health centre | none | Cannot exist online; do not show them |
+
+- `college.js` / `college.css`: shared departments, course and notes loading, timetable logic and page styles.
+- `scripts/gen-campus-map.py` draws the homepage map; a new building is one line in `BUILDINGS`.
+- `scripts/apply-menu.py` holds the one menu and footer. Run it, then `gen-seo-pages.ps1`, after changing either.
+- Elective files sit one folder deeper (`Semester 8/Electives/CODE - Title/`); every path reader must allow for it.
+
 ## Key files
 - `index.html` — homepage: brand header with a Search block; intro panel (search + "Start here" links by
   programme, semester and NET discipline) beside a live panel (news, newest notes, openings — featured

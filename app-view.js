@@ -1,7 +1,8 @@
 // theciae app view — phase 1: shell, bottom nav, Home dashboard.
 // Reuses the SAME localStorage keys as the main site so progress,
 // streaks and stars carry over both ways.
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+// saved data of the wrong kind counts as nothing saved
+const load=(k,d)=>{const z=JSON.parse(d);try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(z)?v:z}catch(e){return z}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const $=s=>document.querySelector(s);
 

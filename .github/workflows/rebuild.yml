@@ -1,0 +1,35 @@
+# After notes are added or removed on main, rebuild the course pages, syllabus and sitemap.
+# No AI and no saved password: GitHub gives the job a token that lasts only while it runs.
+name: Rebuild pages
+on:
+  push:
+    branches: [main]
+    paths: ['courses/**', courses.json, mtech.json, college.js, 'scripts/*.mjs', 'scripts/frame/**', 'course/**', syllabus.html, sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: rebuild   # one at a time; many quick uploads end in one rebuild
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Rebuild, and save only if something changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3 4 5; do
+            node scripts/build-pages.mjs
+            git add -A -- course syllabus.html sitemap.xml
+            if git diff --cached --quiet; then echo 'Pages are already up to date.'; exit 0; fi
+            git commit -qm 'Rebuild course pages after new notes'
+            if git push -q origin HEAD:main; then exit 0; fi
+            echo 'Another upload arrived first. Starting again from the newest notes.'
+            sleep $((try * 3)); git fetch -q --depth=1 origin main; git reset -q --hard FETCH_HEAD
+          done
+          echo '::error::Could not save the rebuilt pages.'; exit 1

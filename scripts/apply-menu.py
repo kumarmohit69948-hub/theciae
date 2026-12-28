@@ -1,7 +1,7 @@
 """One menu and one footer for every campus page.
 Edit NAV, NOTE or FOOT here, then run: python scripts/apply-menu.py
 It rewrites the menu and footer of the pages in PAGES and saves the same frame in scripts/frame/ for
-gen-seo-pages.ps1, which must be run afterwards to update syllabus.html and course/*.html."""
+build-pages.mjs, which must be run afterwards to update syllabus.html and course/*.html."""
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'departments.html', 'laboratories.html', 'library.html', 'exams.html', 'timetable.html', 'farm.html', 'workshop.html', 'technology.html', 'links.html', 'notices.html']

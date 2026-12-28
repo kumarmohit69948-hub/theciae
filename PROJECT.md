@@ -46,7 +46,7 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 
 - `college.js` / `college.css`: shared departments, course and notes loading, timetable logic and page styles.
 - `scripts/gen-campus-map.py` draws the homepage map; a new building is one line in `BUILDINGS`.
-- `scripts/apply-menu.py` holds the one menu and footer. Run it, then `gen-seo-pages.ps1`, after changing either.
+- `scripts/apply-menu.py` holds the one menu and footer. Run it, then `node scripts/build-pages.mjs`, after changing either.
 - Elective files sit one folder deeper (`Semester 8/Electives/CODE - Title/`); every path reader must allow for it.
 
 ## Key files
@@ -73,11 +73,16 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
   Attendance, notebook and progress stay in the student's browser (localStorage).
 - **Data:** `courses.json` (B.Tech), `mtech.json` (5 M.Tech disciplines: FMPE, ASPE, SWCE, IDE, REE),
   `notices.json`, per-course `quiz.json` / `flashcards.json`.
-- **Generator:** `scripts/gen-seo-pages.ps1` rebuilds course pages + `syllabus.html` + `sitemap.xml`.
-  ⚠️ PowerShell 5.1 corrupts em-dashes unless the script is re-saved as UTF-8 BOM first:
-  ```powershell
-  $p='E:\theciae\scripts\gen-seo-pages.ps1'; $t=Get-Content $p -Raw -Encoding UTF8; Set-Content $p -Value $t -Encoding UTF8; & $p
-  ```
+- **Page builder:** `node scripts/build-pages.mjs` rebuilds course pages + `syllabus.html` + `sitemap.xml`. It reads courses and
+  notes through `scripts/site-data.mjs`, which runs the site's own `college.js`. Never edit the built pages by hand.
+
+## What runs by itself (GitHub Actions, no AI)
+- **Rebuild pages** (`rebuild.yml`): when notes or the syllabus change on `main`, it runs the page builder and commits the result.
+  The PC task `theciae-notes-sync` only pushes notes; it no longer builds pages.
+- **Weekly gap list** (`gap-list.yml`): on Mondays at 8:00 IST, `scripts/gap-list.mjs` finds missing notes, thin or faulty question
+  files and broken links, and `post-gap-list.mjs` keeps one GitHub issue up to date. The repository is public, so the list is too.
+- Either can be started by hand from the repository's Actions tab. GitHub pauses scheduled jobs in a public repository after 60 days
+  without activity; the Actions tab has a button to turn them back on.
 
 ## Owner workflows (no coding needed)
 - **Upload notes:** `theciae.com/#upload` → fill form → admin password. Files commit to `courses/`, live in ~1 min.

@@ -1,0 +1,24 @@
+# Every Monday at 8:00 in India, list what the website is missing. It reports only: no AI, and no page is changed.
+name: Weekly gap list
+on:
+  schedule:
+    - cron: '30 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: gap-list
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/gap-list.mjs > gap-list.md
+      - run: node scripts/post-gap-list.mjs gap-list.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

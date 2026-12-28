@@ -31,10 +31,11 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 
 | Facility of a real college | Here | State |
 |---|---|---|
+| Campus | `index.html`, `campus-*.js` | Built. The front page is the campus map |
 | Departments (6) | `departments.html` | Built. Processing & Food and Renewable Energy still have **no notes or question banks** |
 | Classrooms | `classroom.html` | Built |
-| Laboratories | `laboratories.html`, `bench.js`, `classroom-labs.js` | Built, 9 practicals |
-| Library | `library.html` | Built |
+| Laboratories | `laboratories.html`, `handson.js`, `handson-labs.js`, `bench.js`, `classroom-labs.js` | Built, 4 hands-on practicals and 9 to explore with sliders. Pump test and sieve analysis would be the next hands-on ones |
+| Library | `library.html`, `books.js`, `books.json` | Built: class notes, book stacks, my desk |
 | Examination cell | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
 | Timetable | `timetable.html` | Built (suggested study plan from the syllabus) |
 | Instructional farm | `farm.html`, `farm-labs.js` | Built |
@@ -45,7 +46,15 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 | Hostel, sports, canteen, health centre | none | Cannot exist online; do not show them |
 
 - `college.js` / `college.css`: shared departments, course and notes loading, timetable logic and page styles.
-- `scripts/gen-campus-map.py` draws the homepage map; a new building is one line in `BUILDINGS`.
+- **Campus map:** `campus-data.js` holds the buildings, streets and walking routes (a new building is one object in `PLACES`),
+  `campus-draw.js` draws them, `campus-map.js` runs the map, search, floors, rooms and directions. The address says where the visitor
+  is: `index.html#at=swce&floor=2&room=SWCE4.5`. The course directory stays below the map, so old links and search results still work.
+- **Hands-on practicals:** `handson.js` is the bench and the checking; the top of the file explains how to write a new one.
+  Each is one object in `handson-labs.js` plus one line in `HANDS` in `college.js`, and opens at `laboratories.html#do=ID`.
+  The true values stay hidden. Readings are checked against the instrument, calculations against the student's own readings.
+- **Book stacks:** `books.json` lists free books and lecture courses on their publishers' sites. Link only: never copy a book, a cover
+  or a figure here, and add a title only after opening its page and reading its licence. Many are non-commercial (NC), so ads must not
+  sit on copied text. Recheck the links twice a year and change the `checked` date. There are no due dates and no "copies left".
 - `scripts/apply-menu.py` holds the one menu and footer. Run it, then `node scripts/build-pages.mjs`, after changing either.
 - Elective files sit one folder deeper (`Semester 8/Electives/CODE - Title/`); every path reader must allow for it.
 

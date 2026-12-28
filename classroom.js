@@ -1,5 +1,6 @@
 // 3D classroom. Courses come from courses.json, mtech.json and the live list of uploaded files,
 // so a new course or a new PDF gets its room without any change here.
+import { deptOf as campusDept } from './college.js';
 import { createRoom, MODELS, DESKS, W, D } from './classroom-3d.js';
 import { guestFor } from './classroom-guests.js';
 import { LABS, suited, num } from './classroom-labs.js';
@@ -240,7 +241,7 @@ async function attend(l, f, then) {
   stopClass(); lec = l; file = f === undefined ? (l && l.files.find(x => /\.pdf$/i.test(x))) || null : f; if (pdf) pdf.destroy(); else if (task) task.destroy(); pdf = task = null; pageBox = null; job++; const mine = ++opening;
   setGuest(); hidePages(); drawBoard(); drawPlan(); info(); say('');
   $('#roomTitle').textContent = `${course.code} ${course.title}`; $('#roomSub').textContent = lec ? `${word(course)} ${lec.n}: ${lec.t}` : file ? label(file) : course.group;
-  document.title = `${course.title} | 3D Classroom | theciae`;
+  document.title = `${course.title} | 3D Classroom | theciae`; $('#leaveRoom').href = `index.html#at=${campusDept(course.code)}&room=${encodeURIComponent(course.code)}`;
   history.replaceState(null, '', `?course=${encodeURIComponent(course.code)}${lec ? '&l=' + lec.n : ''}`);
   save('theciae-classroom', { code: course.code, n: lec ? lec.n : null });
   if (mode === 'plan') plan();

@@ -14,6 +14,13 @@ export const DEPTS = [
   { id: 'ree', name: 'Renewable Energy Engineering', short: 'Renewable Energy', labs: ['wind', 'biogas'], more: [['technology.html#lab=solarpump', 'Size a solar pump']] },
   { id: 'bss', name: 'Basic and Supporting Sciences', short: 'Basic & Supporting Sciences', labs: [], more: [] },
 ];
+// practicals the student performs by hand (handson-labs.js holds the work itself)
+export const HANDS = [
+  { id: 'vnotch', title: 'Measure flow with a V-notch', dept: 'ide', does: 'Set the valve, read the hook gauge, time the tank and find the discharge coefficient.', match: /notch|weir|flow measure|measurement of (irrigation )?water|orifice/i },
+  { id: 'levelling', title: 'Run a line of levels', dept: 'swce', does: 'Set up a dumpy level, centre the bubble, read the staff and close back on the bench mark.', match: /levell?ing|bench ?mark|dumpy/i },
+  { id: 'seedrate', title: 'Calibrate a real seed drill', dept: 'fmpe', does: 'Jack up the drill, turn the wheel 50 times, weigh the seed and set the lever.', match: /seed.?drill|sowing|calibration/i },
+  { id: 'moisture', title: 'Find grain moisture by oven', dept: 'pfe', does: 'Weigh, grind, dry, cool and weigh again, then work out the moisture content.', match: /moisture content|moisture (measure|determin)|equilibrium moisture/i },
+];
 const SKILL = { 1: 'fmpe', 2: 'fmpe', 3: 'fmpe', 4: 'ree', 5: 'fmpe', 6: 'fmpe', 7: 'ree', 8: 'ree', 9: 'ree', 10: 'ree', 11: 'ree', 12: 'ide', 13: 'ide', 14: 'swce', 15: 'swce', 16: 'ide', 17: 'swce', 18: 'swce', 19: 'pfe', 20: 'pfe', 21: 'pfe', 22: 'pfe', 23: 'pfe', 24: 'pfe' };
 export const deptOf = code => {
   const sec = code.match(/^SEC(\d+)$/), p = code.match(/^[A-Z]+/);

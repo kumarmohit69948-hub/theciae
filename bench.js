@@ -109,6 +109,12 @@ function setup() {
   addEventListener('afterprint', untitle);
 }
 
+// one printed sheet for any practical: the hands-on ones in handson.js use it too
+export function printRecord(html, title) {
+  setup(); unprint(); const d = document.createElement('section'); d.className = 'bench-record'; d.innerHTML = html;
+  document.body.append(d); document.documentElement.classList.add('bench-print'); untitle(); docTitle = document.title; document.title = 'Lab record, ' + title; ours = true; window.print();
+}
+
 // a quiet slate texture, painted once per size
 function slate(w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.scale(w / W, h / H);

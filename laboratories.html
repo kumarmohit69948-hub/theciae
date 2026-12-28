@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Laboratories | theciae</title>
-    <meta name="description" content="Nine practicals in agricultural engineering you can work in the browser: plough draft, sprayer, pump, channel flow, runoff, levelling, wind, biogas and grain drying." />
+    <meta name="description" content="Do agricultural engineering practicals yourself: V-notch, dumpy level, seed drill and grain moisture by oven, with real scales to read. Plus nine to explore." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#14503a" />
     <link rel="canonical" href="https://theciae.com/laboratories.html" />
@@ -29,6 +29,8 @@
       .lb-pick label{display:block;margin-bottom:6px;font-weight:600}
       .lb-pick select{width:100%;font-size:1rem}
       .lb-how{margin:0 0 20px;max-width:80ch;font-size:.95rem;line-height:1.6}
+      .lb-split{margin:22px 0 0!important;padding:16px 0 0!important;border-top:1px solid var(--line);font-weight:700;color:var(--ink)!important}
+      .lb-more{margin:22px 0 0;line-height:1.6}
       .lb-miss{margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--paper)}
       #labTop{scroll-margin-top:84px}
       .lb-sup{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
@@ -53,10 +55,10 @@
       <section class="cg-head">
         <p class="cg-crumb"><a href="index.html">Campus</a> › Laboratories</p>
         <h1>Laboratories</h1>
-        <p>Work a practical, record your readings, see the graph and print your lab record. Results come from textbook equations, not real machines.</p>
+        <p>Handle the apparatus, read the instruments with your own eyes, and work out the result. Your work is checked and you can print the lab record. This prepares you for the real laboratory. It does not replace it.</p>
       </section>
       <section class="cg">
-        <p class="lb-how"><strong>How to do it:</strong> read the aim, change one thing at a time, record, read the graph, then explain its shape.</p>
+        <p class="lb-how" id="labHow"><strong>How to do it:</strong> read the aim, change one thing at a time, record, read the graph, then explain its shape.</p>
         <div class="lb">
           <nav class="lb-side" aria-label="Practicals"><h2>Practicals</h2><div id="labList"></div></nav>
           <div>
@@ -65,6 +67,7 @@
             <p class="lb-pick" style="margin:0 0 20px"><label for="labPick">Choose a practical</label><select class="cg-select" id="labPick"></select></p>
             <p class="cg-vh" id="labSay" role="status"></p>
             <div id="bench"><p class="cg-note">Setting up the bench…</p></div>
+            <p class="lb-more" id="labMore" hidden></p>
             <noscript><p>The practicals need JavaScript. Turn it on and reload this page.</p></noscript>
             <section class="lb-sup" aria-labelledby="supH"><h2 id="supH">Lectures this practical supports</h2><div id="supports"></div></section>
           </div>

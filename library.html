@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Library: agricultural engineering notes in PDF | theciae</title>
-    <meta name="description" content="Search the PDF notes for B.Tech and M.Tech / ICAR-NET agricultural engineering by topic, course or code, and keep the ones you need on your own shelf." />
+    <title>Library: agricultural engineering notes and free books | theciae</title>
+    <meta name="description" content="Search the PDF notes for B.Tech and M.Tech / ICAR-NET agricultural engineering by topic, course or code, and read over 60 free books and lecture courses from FAO, USDA, NPTEL and open publishers." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#14503a" />
     <link rel="canonical" href="https://theciae.com/library.html" />
@@ -48,6 +48,18 @@
       .lb-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
       .lb-acts .button{min-height:44px}
       .lb-more{display:flex;flex-wrap:wrap;align-items:center;gap:14px;color:var(--muted);font-size:.9rem}
+      .bk-case{margin:0 0 34px;scroll-margin-top:90px}.cg .bk-case h2{margin:0 0 4px}.bk-case>.cg-note{margin:0 0 12px}
+      .bk-shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 3px;margin:0;padding:14px 12px 0;list-style:none;border-radius:var(--r-sm) var(--r-sm) 0 0;background:repeating-linear-gradient(#e6d5b5 0 204px,#8a6238 204px 216px,#6d4b29 216px 220px) 0 14px;border-bottom:12px solid #8a6238}
+      .bk-shelf li{height:220px;margin:0 0 -16px;padding-bottom:16px;display:flex;align-items:flex-end;flex:none}
+      .bk-spine{position:relative;width:48px;height:var(--h);padding:12px 4px 10px;border:0;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 22% 78%,rgba(0,0,0,.2)),var(--c);color:#fff;cursor:pointer;transition:transform .15s}
+      .bk-spine span{display:-webkit-box;-webkit-box-orient:vertical;writing-mode:vertical-rl;width:100%;height:100%;display:flex;align-items:center;font:600 .86rem/1.15 "DM Sans",sans-serif;text-align:left}
+      .bk-spine:has(i){padding-top:18px}.bk-spine:hover{transform:translateY(-6px)}.bk-spine[aria-expanded=true]{transform:translateY(-10px);box-shadow:0 0 0 3px var(--lime)}
+      .bk-spine i{position:absolute;top:-12px;left:17px;width:14px;height:22px;background:#dcec6a;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+      .bk-card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;margin:16px 0;padding:20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);scroll-margin:90px 0 20px}.bk-card:focus{outline:0}
+      .bk-cover{display:flex;flex-direction:column;justify-content:space-between;height:160px;padding:14px 10px 10px 16px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 7px,transparent 7px),var(--c);color:#fff;font-size:.88rem;line-height:1.25}.bk-cover span{font-size:.74rem}
+      .cg .bk-card h3,.cg .bk-card h2{margin:0 0 4px;font-size:1.2rem;line-height:1.3}.bk-card p{margin:0 0 8px;line-height:1.55}.bk-card .bk-by,.bk-card .bk-lic{color:var(--muted);font-size:.88rem}
+      @media(max-width:520px){.bk-card{grid-template-columns:minmax(0,1fr)}.bk-cover{display:none}.lb-tabs{flex-wrap:wrap}}
+      @media(prefers-reduced-motion:reduce){.bk-spine{transition:none}}
       @media(max-width:750px){#bar .search{flex-basis:100%}#bar .cg-select{flex:1 1 40%;padding:0 4px 0 9px;font-size:.84rem;text-overflow:ellipsis}#fCourse.cg-select{flex-basis:100%;width:100%}.lb-row{gap:12px}}
     </style>
   </head>
@@ -63,20 +75,21 @@
       <section class="cg-head">
         <p class="cg-crumb"><a href="index.html">Campus</a> › Library</p>
         <h1>Library</h1>
-        <p>Search every PDF note by topic, course or code. Save the ones you need and they stay on your shelf in this browser.</p>
+        <p>Find a PDF note by topic, course or code, or take a free book down from the stacks. What you save or borrow waits on your desk in this browser.</p>
       </section>
       <section class="cg">
         <div class="lb-tabs" role="group" aria-label="What to show">
-          <button type="button" class="pill active" id="tabAll" aria-pressed="true">All notes</button>
-          <button type="button" class="pill" id="tabShelf" aria-pressed="false">My shelf</button>
+          <button type="button" class="pill active" id="tabAll" aria-pressed="true">Class notes</button>
+          <button type="button" class="pill" id="tabBooks" aria-pressed="false">Book stacks</button>
+          <button type="button" class="pill" id="tabShelf" aria-pressed="false">My desk</button>
         </div>
         <form class="cg-bar" id="bar" role="search">
-          <label class="search"><span aria-hidden="true">⌕</span><span class="cg-vh">Search the notes</span><input id="q" type="search" placeholder="Topic, course or code" autocomplete="off" enterkeyhint="search" /></label>
+          <label class="search"><span aria-hidden="true">⌕</span><span class="cg-vh" id="qLabel">Search the notes</span><input id="q" type="search" placeholder="Topic, course or code" autocomplete="off" enterkeyhint="search" /></label>
           <select class="cg-select" id="fDept" aria-label="Department"><option value="">All departments</option></select>
           <select class="cg-select" id="fProg" aria-label="Programme"><option value="">All programmes</option><option value="btech">B.Tech</option><option value="mtech">M.Tech / ICAR-NET</option></select>
           <select class="cg-select" id="fCourse" aria-label="Course"><option value="">All courses</option></select>
         </form>
-        <p id="shelfWarn" class="cg-note" role="alert" hidden>This browser is not letting the page store anything, so your shelf will be lost when you close it.</p>
+        <p id="shelfWarn" class="cg-note" role="alert" hidden>This browser is not letting the page store anything, so your desk will be cleared when you close it.</p>
         <p id="status" role="status" tabindex="-1"></p>
         <div id="results"></div>
         <noscript><p>Searching the library needs JavaScript. Without it you can still read the <a class="cg-link" href="syllabus.html">syllabus of every course</a>.</p></noscript>

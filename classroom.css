@@ -143,3 +143,5 @@ body.nogl #flat canvas{width:min(900px,100%);height:auto;background:#fff}
 }
 @media (max-width:480px){.brand,.wide{display:none}.pager{gap:6px}.pager .btn{padding:0 12px}}
 @media (max-height:480px) and (min-width:600px){#dock,#classbar{flex-flow:row nowrap;width:auto}#stageInfo{flex:none}.ask{bottom:72px;max-height:calc(100% - 84px)}.places{overflow-x:auto}#sheet{height:100%;top:0}}
+
+.leave{display:inline-flex;align-items:center;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}.leave:hover:not(:disabled){background:rgba(255,255,255,.26)}@media(max-width:480px){.top .btn{min-height:44px}}

@@ -1,5 +1,5 @@
 // Departments: the text is in departments.html, the courses, notes and laboratories are filled in from the data.
-import { $, $$, esc, DEPTS, dept, loadCourses, loadLibrary, classHref } from './college.js';
+import { $, $$, esc, DEPTS, HANDS, dept, loadCourses, loadLibrary, classHref } from './college.js';
 
 const many = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
 // B.Tech by semester, then electives, skill courses and M.Tech / ICAR-NET
@@ -39,10 +39,10 @@ function start() {
       : !sum ? `<div class="cg-panel dp-notice"><p><strong>No notes yet in this department.</strong> ${list.some(c => lib.quiz[c.code]) ? '' : 'There are no practice papers either. '}You can read the syllabus of its ${list.length} courses below${d.labs.length ? ` and use its ${d.labs.length > 1 ? 'laboratories' : 'laboratory'}` : ''}. If you have notes to share, <a class="cg-link" href="mailto:theciaenotes@gmail.com?subject=${encodeURIComponent('Notes for ' + d.name)}">send them</a>.</p></div>` : `<p class="dp-sum">${sum}</p>`;
     const groups = groupCourses(only.checked ? list.filter(c => n[c.code]) : list);
     const l = d.labs.map(x => labs && labs.find(y => y.id === x)).filter(Boolean);
-    const lab = !d.labs.length ? '<p class="cg-note">This department has no laboratory here yet. The <a href="laboratories.html">laboratories</a> of the other departments are open to everyone.</p>'
+    const hands = HANDS.filter(h => h.dept === d.id), lab = !d.labs.length ? hands.length ? '' : '<p class="cg-note">This department has no laboratory here yet. The <a href="laboratories.html">laboratories</a> of the other departments are open to everyone.</p>'
       : l.length ? `<ul class="dp-list">${l.map(x => `<li class="dp-lab"><a href="laboratories.html#lab=${encodeURIComponent(x.id)}">${esc(x.title)}</a><p>${esc(x.does)}</p></li>`).join('')}</ul>` : '<p class="cg-note">The list did not load. Open the <a href="laboratories.html">laboratories</a> page instead.</p>';
     out.innerHTML = notice + (groups.length ? groups.map(g => `<h3>${esc(g.name)}</h3><ul class="dp-list">${g.courses.map(row).join('')}</ul>`).join('')
-      : `<p class="dp-sum">${failed ? 'Notes could not be checked, so there is nothing to filter.' : 'No course here has notes, so the list is empty.'} <button type="button" class="button button-plain" id="showAll">Show all courses</button></p>`) + `<h3>Laboratories</h3>${lab}` + [['farm', 'On the farm'], ['workshop', 'In the workshop'], ['technology', 'In the technology centre']].map(([k, name]) => { const m = d.more.filter(x => x[0].startsWith(k)); return m.length ? `<h3>${name}</h3><ul class="dp-list">${m.map(([h, t]) => `<li class="dp-lab"><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>` : ''; }).join('');
+      : `<p class="dp-sum">${failed ? 'Notes could not be checked, so there is nothing to filter.' : 'No course here has notes, so the list is empty.'} <button type="button" class="button button-plain" id="showAll">Show all courses</button></p>`) + `<h3>Laboratories</h3>${hands.length ? `<ul class="dp-list">${hands.map(h => `<li class="dp-lab"><a href="laboratories.html#do=${h.id}">${esc(h.title)}</a><p>Do it yourself. ${esc(h.does)}</p></li>`).join('')}</ul>` : ''}${lab}<h3>In the library</h3><ul class="dp-list"><li class="dp-lab"><a href="library.html?view=books&amp;dept=${d.id}">Free books for this department</a></li></ul>` + [['farm', 'On the farm'], ['workshop', 'In the workshop'], ['technology', 'In the technology centre']].map(([k, name]) => { const m = d.more.filter(x => x[0].startsWith(k)); return m.length ? `<h3>${name}</h3><ul class="dp-list">${m.map(([h, t]) => `<li class="dp-lab"><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>` : ''; }).join('');
   }
   async function open() {
     $$('.dept-data').forEach(x => x.innerHTML = '<p class="cg-note">Loading courses…</p>');

@@ -34,7 +34,7 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 | Campus | `index.html`, `campus-*.js` | Built. The front page is the campus map |
 | Departments (6) | `departments.html` | Built. Processing & Food and Renewable Energy still have **no notes or question banks** |
 | Classrooms | `classroom.html` | Built |
-| Laboratories | `laboratories.html`, `handson.js`, `handson-labs.js`, `bench.js`, `classroom-labs.js` | Built, 4 hands-on practicals and 9 to explore with sliders. Pump test and sieve analysis would be the next hands-on ones |
+| Laboratories | `laboratories.html`, `handson.js`, `handson-labs.js`, `handson-3d.js`, `bench.js`, `classroom-labs.js` | Built, 4 hands-on practicals and 9 to explore with sliders. Pump test and sieve analysis would be the next hands-on ones |
 | Library | `library.html`, `books.js`, `books.json` | Built: class notes, book stacks, my desk |
 | Examination cell | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
 | Timetable | `timetable.html` | Built (suggested study plan from the syllabus) |
@@ -52,13 +52,17 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 - **3D campus:** `campus3d.html`, opened by "Enter in 3D" on the map. It is an extra way in; the flat map stays the front page and reaches
   every place without 3D. Built from the same `campus-data.js` (1 map unit = 0.25 m). `campus3d.js` is the start sheet and fetches the rest
   only on the button. `campus3d-kit.js` holds the shapes and the one shared material (each surface is a number in `K`), `campus3d-world.js`
-  the buildings, props and vehicles, `campus3d-move.js` walking, driving, bumping and route finding, `campus3d-game.js` light, camera,
+  the buildings, crops and props, `campus3d-plants.js` the leaf cards for trees and crops, `real3d.js` the smooth shapes and real materials
+  (metal, paint, rubber, glass), `campus3d-machines.js` the vehicles and the nine farm machines in the machinery yard, `campus3d-move.js` walking, driving, bumping and route finding, `campus3d-game.js` light, camera,
   small map, doors and controls. A new building needs its line in `PLACES` and one in `LOOK`. Three.js 0.185.1 (MIT) is vendored in
   `vendor/three/`. All shapes are made by code: no downloaded models, and nothing from any commercial game. No weapons or crime.
-  Keep it under about 100 draw calls; `campus3d.html?test` puts `c3` on the page for checking.
+  Vehicles and machines are look-alike types with no brand names, logos or badges: keep it that way.
+  Keep it under about 145 draw calls and 430,000 triangles (250,000 on the phone setting); `campus3d.html?test` puts `c3` on the page for checking.
 - **Hands-on practicals:** `handson.js` is the bench and the checking; the top of the file explains how to write a new one.
   Each is one object in `handson-labs.js` plus one line in `HANDS` in `college.js`, and opens at `laboratories.html#do=ID`.
   The true values stay hidden. Readings are checked against the instrument, calculations against the student's own readings.
+  `handson-3d.js` draws the four benches in 3D under see-through touch areas with the same `data-do`, `data-drag` and `data-drop` names.
+  Each practical's `scene()` drawing must stay: it shows first, and stays for devices without 3D, data saver, or "Show a simple drawing".
 - **Book stacks:** `books.json` lists free books and lecture courses on their publishers' sites. Link only: never copy a book, a cover
   or a figure here, and add a title only after opening its page and reading its licence. Many are non-commercial (NC), so ads must not
   sit on copied text. Recheck the links twice a year and change the `checked` date. There are no due dates and no "copies left".

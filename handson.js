@@ -30,6 +30,8 @@ const CSS = `
 .hn-scene{border-radius:var(--r-md);overflow:hidden;background:#e9eee4;box-shadow:var(--shadow-md);touch-action:pan-y}
 .hn-scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 .hn-scene [data-do],.hn-scene [data-drag]{cursor:pointer}.hn-scene [data-drag]{cursor:grab;touch-action:none}.hn-scene .held{filter:drop-shadow(0 0 5px #1e6b4e) drop-shadow(0 0 2px #1e6b4e)}
+.hn-scene.real{position:relative;cursor:grab}.hn-scene.real canvas{display:block;width:100%;height:auto}.hn-lay,.hn-lay svg{position:absolute;inset:0;width:100%;height:100%}.hn-hit{fill:transparent}.hn-scene .hn-hit[data-do]:hover,.hn-scene .hn-hit[data-drag]:hover{stroke:#dcec6a;stroke-width:2}.hn-scene .hn-hit.held{fill:rgba(220,236,106,.22);stroke:#1e6b4e;stroke-width:3;filter:none}.hn-tag{paint-order:stroke;stroke:rgba(255,254,246,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.hn-view[hidden]{display:none}.hn-view:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:8px;font-size:.86rem;color:var(--muted)}
 .hn-scene text,.hn-eyes text{font-family:"DM Sans",sans-serif;font-weight:600}
 .hn-say{min-height:3.1em;margin:10px 0!important;padding:10px 14px;border-left:4px solid var(--green);background:var(--green-soft);font-weight:500}
 .hn-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
@@ -63,17 +65,23 @@ export function mountHands(el, lab) {
   el.innerHTML = `<div class="hands">
     <div class="hn-top"><div><h2 tabindex="-1">${esc(lab.title)}</h2><p>${esc(lab.aim)}</p></div><button type="button" class="hn-btn" data-new>Start again with a new sample</button></div>
     <details class="hn-proc" open><summary>Procedure</summary><div><p><b>Apparatus:</b> ${esc(lab.apparatus.join(', '))}.</p><ol>${lab.procedure.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>
-    <div class="hn-scene" aria-hidden="true"></div><p class="hn-say" role="status">${esc(s.msg || lab.hello || 'The bench is ready. Tap the apparatus, drag it, or use the buttons below.')}</p>
+    <div class="hn-scene" aria-hidden="true"></div><div class="hn-view"><span></span><button type="button" class="hn-btn" data-flat></button></div><p class="hn-say" role="status">${esc(s.msg || lab.hello || 'The bench is ready. Tap the apparatus, drag it, or use the buttons below.')}</p>
     <div class="hn-work"><div><h3>Handle the apparatus</h3><div class="hn-tools"></div></div><div><h3>Read the instruments</h3><div class="hn-eyes"></div></div></div>
     <section class="hn-sheet"><h3>Your observations and working</h3><p class="cg-note">Write what you read, then press Enter or tap away. A reading is checked against the instrument as it stands at that moment. A calculation is checked against your own readings.</p><div class="hn-groups"></div>
       <div class="hn-end"><button type="button" class="button button-primary" data-judge>Hand in my work</button><p class="cg-note hn-left" role="status"></p><div class="hn-result"></div></div></section>
     <div class="hn-src"><p>${esc(lab.note)}</p><p style="margin-top:12px"><b>Sources</b></p><ul>${lab.sources.map(([n, u]) => `<li><a class="cg-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></div></div>`;
   const tell = m => { if (m) { s.msg = m; $('.hn-say').textContent = m; } };
 
+  // ---- the bench in 3D, once it has arrived; the plain drawing until then, or for good if the device cannot show it ----
+  let stage = null, asked = 0; const FLAT = 'theciae-flat-bench', gone = () => ac.signal.aborted, isFlat = () => load(FLAT, !!navigator.connection?.saveData);
+  function view() { const flat = isFlat(), t = $('.hn-view'); t.firstChild.textContent = stage ? 'Drag an empty part of the picture to look round.' : ''; t.lastChild.textContent = flat ? 'Show the bench in 3D' : 'Show a simple drawing'; t.hidden = !flat && !stage; }
+  async function solid() { const me = ++asked; if (isFlat()) { stage?.close(); stage = null; $('.hn-scene').classList.remove('real'); view(); return look(); } view(); try { const m = await import('./handson-3d.js'); if (gone() || me !== asked) return; await document.fonts?.ready; if (gone() || me !== asked) return; stage = m.open(lab.id, lab); if (!stage) return; stage.el.addEventListener('webglcontextlost', () => { stage = null; $('.hn-scene').classList.remove('real'); drag = null; look(); view(); }, { signal: ac.signal }); const b = $('.hn-scene'); b.classList.add('real'); b.innerHTML = '<div class="hn-lay"></div>'; b.prepend(stage.el); look(); view(); } catch (e) { stage = null; $('.hn-scene').classList.remove('real'); if (!gone()) { look(); view(); } } }
+  on(window, 'resize', () => { if (stage && stage.size()) look(); });
+
   // ---- drawing ----
   let toolSig = '';
   function look() {
-    if (!drag) $('.hn-scene').innerHTML = `<svg viewBox="0 0 800 400">${lab.scene(s)}</svg>`;
+    if (!drag) (stage ? $('.hn-lay') : $('.hn-scene')).innerHTML = stage ? stage.draw(s) : `<svg viewBox="0 0 800 400">${lab.scene(s)}</svg>`;
     if (hand) $(`.hn-scene [data-drag="${hand}"]`)?.classList.add('held');
     const p = lab.panels(s), box = $('.hn-eyes');
     if (box.childElementCount !== p.length) box.innerHTML = p.map(() => '<figure><figcaption></figcaption><div aria-hidden="true"></div><span class="cg-vh"></span></figure>').join('');
@@ -111,19 +119,21 @@ export function mountHands(el, lab) {
   const under = e => document.elementFromPoint(e.clientX, e.clientY);
   on($('.hn-scene'), 'pointerdown', e => {
     const d = e.target.closest('[data-drag]'), t = e.target.closest('[data-do]'); if (e.button) return;
-    if (d) { e.preventDefault(); drag = { name: d.dataset.drag, el: d, x: e.clientX, y: e.clientY, k: 800 / $('.hn-scene').clientWidth, far: 0 }; } else if (t) drag = { tap: t.dataset.do, x: e.clientX, y: e.clientY, far: 0, soft: true };
+    if (d) { e.preventDefault(); drag = { name: d.dataset.drag, el: d, x: e.clientX, y: e.clientY, k: 800 / $('.hn-scene').clientWidth, far: 0 }; } else if (t) drag = { tap: t.dataset.do, x: e.clientX, y: e.clientY, far: 0, soft: true }; else if (stage) orbit = { id: e.pointerId, x: e.clientX, y: e.clientY };
     if (drag && drag.soft) { const q = drag; drag = null; tapping = q; }
   });
-  let tapping = null;
-  on(window, 'pointermove', e => { if (!drag) { if (tapping) tapping.far = Math.max(tapping.far, Math.hypot(e.clientX - tapping.x, e.clientY - tapping.y)); return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); drag.el.setAttribute('transform', `translate(${dx * drag.k} ${dy * drag.k})`); drag.el.style.pointerEvents = 'none'; });
+  let tapping = null, orbit = null;
+  on(window, 'pointermove', e => { if (orbit && e.pointerId === orbit.id) { stage.turn(e.clientX - orbit.x, e.pointerType === 'touch' ? 0 : e.clientY - orbit.y); orbit.x = e.clientX; orbit.y = e.clientY; return look(); } if (!drag) { if (tapping) tapping.far = Math.max(tapping.far, Math.hypot(e.clientX - tapping.x, e.clientY - tapping.y)); return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); if (stage) stage.drag(drag.name, dx * drag.k, dy * drag.k); drag.el.setAttribute('transform', `translate(${dx * drag.k} ${dy * drag.k})`); drag.el.style.pointerEvents = 'none'; });
   on(window, 'pointerup', e => {
+    orbit = null;
     if (tapping) { const t = tapping; tapping = null; const hit = under(e); if (hand && hit?.closest('[data-drop]')) return act(`${hand}:${hit.closest('[data-drop]').dataset.drop}`); if (t.far < 12 && hit?.closest('[data-do]')?.dataset.do === t.tap) act(t.tap); return; }
     if (drag) { const d = drag; drag = null; if (d.far < 8) { const drop = hand && hand !== d.name && d.el.closest('[data-drop]'); if (drop) return act(`${hand}:${drop.dataset.drop}`); hand = hand === d.name ? null : d.name; if (hand) tell('In your hand. Now tap where it should go.'); return look(); } const to = under(e)?.closest('.hn-scene [data-drop]'); return to ? act(`${d.name}:${to.dataset.drop}`) : look(); }
     if (hand && e.target.closest?.('.hn-scene')) { const to = under(e)?.closest('[data-drop]'); if (to) act(`${hand}:${to.dataset.drop}`); }
   });
-  on(window, 'pointercancel', () => { drag = tapping = null; look(); });
+  on(window, 'pointercancel', () => { drag = tapping = orbit = null; look(); });
   on(el, 'click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if ('flat' in b.dataset) { save(FLAT, !isFlat()); return solid(); }
     if (b.dataset.do) act(b.dataset.do);
     else if (b.dataset.step) { const [k, d] = b.dataset.step.split(':'), t = lab.tools(s).find(x => x.range === k); s[k] = +Math.max(t.min, Math.min(t.max, s[k] + d * t.fine)).toFixed(4); if (lab.moved) tell(lab.moved(s, k)); all(); }
     else if ('new' in b.dataset) { fresh(); hand = null; toolSig = ''; tell(lab.hello || 'A new sample is on the bench.'); sheet(); all(); $('.hands h2').focus({ preventScroll: true }); $('.hands').scrollIntoView({ block: 'start', behavior: 'instant' }); }
@@ -159,6 +169,6 @@ export function mountHands(el, lab) {
       <div class="keep"><h2>Result</h2>${r.lines.map(([, t]) => `<p>${esc(t)}</p>`).join('')}${r.slips.length ? `<h2>Errors made</h2>${r.slips.map(t => `<p>${esc(t)}</p>`).join('')}` : ''}</div>
       <div class="keep"><h2>Conclusion</h2>${'<div class="rule"></div>'.repeat(4)}<small>These readings come from a simulated practical on theciae.com, not from real apparatus.</small></div>`, lab.title);
   }
-  sheet(); all();
-  return { destroy() { ac.abort(); cancelAnimationFrame(raf); clearTimeout(saving); save(KEY, s); el.innerHTML = ''; }, state: () => s, fmt };
+  sheet(); all(); solid();
+  return { destroy() { ac.abort(); stage?.close(); stage = null; cancelAnimationFrame(raf); clearTimeout(saving); save(KEY, s); el.innerHTML = ''; }, state: () => s, fmt };
 }

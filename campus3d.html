@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Walk the campus in 3D | theciae</title>
-    <meta name="description" content="Walk, cycle or drive a tractor round an online agricultural engineering campus in 3D, and go in at any door: departments, library, laboratories and farm." />
+    <meta name="description" content="Walk, ride a motorcycle or drive a 4x4 or a tractor round an online agricultural engineering campus in 3D, and go in at any door: departments, library, laboratories and farm." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#14503a" />
     <link rel="canonical" href="https://theciae.com/campus3d.html" />
@@ -20,7 +20,7 @@
       <div class="c3-sheet">
         <a class="c3-brand" href="index.html"><span aria-hidden="true">✦</span> theciae</a>
         <h1>Walk the campus in 3D</h1>
-        <p>Walk, cycle, or take the jeep or the tractor. Go in at any door to reach its lectures, books and practicals.</p>
+        <p>Walk, cycle, or take the motorcycle, the 4x4, the SUV or the tractor. See farm machinery up close in the farm yard. Go in at any door to reach its lectures, books and practicals.</p>
         <fieldset class="c3-me"><legend>Your student</legend>
           <div class="c3-pick" role="radiogroup" aria-label="Shirt" data-set="shirt"></div>
           <div class="c3-pick" role="radiogroup" aria-label="Skin" data-set="skin"></div>
@@ -52,6 +52,7 @@
       <dl class="c3-keys"><dt>Walk or drive</dt><dd><b>W A S D</b> or arrow keys. On a phone, drag on the left side.</dd><dt>Run</dt><dd>Hold <b>Shift</b>. On a phone, push the stick to its edge.</dd><dt>Look round</dt><dd>Drag with the mouse, or <b>Q</b> and <b>X</b>. On a phone, drag on the right side.</dd><dt>Go in, get on, get off</dt><dd><b>E</b>, or tap the green button.</dd><dt>Stuck?</dt><dd><b>R</b> puts you back on the nearest road. <button type="button" class="cg-link" id="unstick">Do it now</button></dd></dl>
       <label class="c3-q">Picture quality <select id="quality"><option value="auto">Automatic</option><option value="0">Lowest</option><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label>
     </dialog>
+    <dialog id="machineBox" class="c3-box" aria-labelledby="machineName"><form method="dialog"><h2 id="machineName"></h2><button class="c3-x" aria-label="Close">×</button></form><div id="machineText"></div></dialog>
     <noscript><p class="c3-sheet">The 3D campus needs JavaScript. The <a href="index.html">front page</a> has every department and lecture.</p></noscript>
     <script type="module" src="campus3d.js"></script>
   </body>

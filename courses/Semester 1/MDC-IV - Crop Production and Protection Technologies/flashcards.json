@@ -34,5 +34,13 @@
   ["Annual, biennial, perennial", "Life cycle in one season; in two seasons (sugarbeet for seed); more than two years (napier, lucerne, tea)."],
   ["Photoperiod classes", "Short-day: rice, soybean. Long-day: wheat, barley, mustard. Day-neutral: many maize, sunflower, cotton varieties."],
   ["C4 crops", "Maize, sorghum, pearl millet, sugarcane; efficient at high light and temperature, higher water-use efficiency than C3."],
-  ["Catch, trap and smother crops", "Catch: short crop between two main crops. Trap: draws a pest from the main crop. Smother: dense crop that suppresses weeds."]
+  ["Catch, trap and smother crops", "Catch: short crop between two main crops. Trap: draws a pest from the main crop. Smother: dense crop that suppresses weeds."],
+  ["Weather vs climate", "Weather: state of the atmosphere at a place and time. Climate: its long-term average and usual variation."],
+  ["Growth vs development", "Growth: irreversible increase in size or dry matter. Development: progress through stages (phenology)."],
+  ["PAR", "Photosynthetically active radiation, 400–700 nm; about 45% of incoming solar radiation."],
+  ["Photoperiodism", "Response to relative lengths of day and night; Garner & Allard (USDA), 1918 experiment, published 1920. Short-day, long-day, day-neutral."],
+  ["Cardinal temperatures", "Base, optimum and maximum temperatures of a process. Wheat optimum ~21 °C at anthesis; >31 °C limits pollination."],
+  ["Growing degree-days", "GDD = (Tmax + Tmin)/2 − Tbase, summed; Method 1 resets the mean, Method 2 resets Tmax/Tmin to the base."],
+  ["Monsoon LPA", "87 cm all-India June–September rainfall (1971–2020); normal = 96–104% of LPA; deficient < 90%."],
+  ["Vapour pressure deficit", "e° − ea; e°(T) = 0.6108 exp[17.27T/(T + 237.3)] kPa (FAO-56 Eq. 11). High VPD = high drying power."]
 ]

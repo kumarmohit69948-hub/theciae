@@ -4,25 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Departments of agricultural engineering | theciae</title>
-    <meta name="description" content="Six departments of agricultural engineering: what each one covers, its B.Tech and M.Tech / ICAR-NET courses, which of them have notes, and its laboratories." />
+    <meta name="description" content="Six departments of agricultural engineering: what each one covers, its B.Tech., M.Tech. and ICAR-NET courses, which of them have notes, and its laboratories." />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#14503a" />
+    <meta name="theme-color" content="#10362b" />
     <link rel="canonical" href="https://theciae.com/departments.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="college.css" />
     <style>
-      .dp-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
-      #deptNav{position:sticky;top:88px}
-      #deptNav ul{list-style:none;margin:0;padding:0}
-      #deptNav a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted);font-weight:600;font-size:.95rem;line-height:1.35;text-decoration:none}
-      #deptNav a:hover{color:var(--green)}
-      #deptNav a[aria-current]{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
+      .cg-head{padding-bottom:110px}
+      .dp-grid{padding-top:0}
+      #deptNav{position:relative;z-index:1;margin:-78px 0 56px}
+      #deptNav ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+      #deptNav a{display:block;color:var(--ink);font-weight:500;font-size:1.06rem;line-height:1.3;text-decoration:none}
+      #deptNav img{display:block;width:100%;height:auto;margin-bottom:12px;border-bottom:6px solid transparent;background:var(--wash)}
+      #deptNav a:hover{text-decoration:underline;text-underline-offset:4px}
+      #deptNav a[aria-current]{font-weight:700}
+      #deptNav a[aria-current] img{border-color:var(--lime)}
       .dept{scroll-margin-top:88px;margin-bottom:44px}
-      .cg .dept h2{font-size:1.8rem}
-      .dept-about{margin:0 0 22px;max-width:70ch;line-height:1.7}
+      .cg .dept h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;max-width:22ch}
+      .dept-about{margin:0 0 26px;max-width:72ch;font-size:1.1rem;line-height:1.65}
       .cg .dept-data h3{margin:30px 0 8px;font-size:1.1rem}
       .dp-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;font-weight:600;font-size:.95rem;cursor:pointer}
       .dp-switch input{width:22px;height:22px;accent-color:var(--green);margin:0}
@@ -40,33 +43,36 @@
       .dp-lab{padding:6px 0;border-bottom:1px solid var(--line)}
       .dp-acts{display:flex;gap:4px 18px}
       .dp-acts a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600;font-size:.9rem;text-underline-offset:3px;white-space:nowrap}
-      @media(max-width:900px){.dp-grid{grid-template-columns:minmax(0,1fr)}#deptNav{position:static}#deptNav a{min-height:44px;padding:6px 12px}
+      @media(max-width:900px){.cg-head{padding-bottom:36px}#deptNav{margin:24px 0 40px}#deptNav ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}#deptNav a{font-size:.98rem}
         .dp-row{grid-template-columns:minmax(0,1fr)}.dp-row .cr-code{margin-top:6px}.dp-main a{padding-top:4px}}
     </style>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Departments of agricultural engineering | theciae" /><meta property="og:description" content="Six departments of agricultural engineering: what each one covers, its B.Tech., M.Tech. and ICAR-NET courses, which of them have notes, and its laboratories." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/departments.html" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="campus">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-      <nav id="siteNav" aria-label="Main"><a href="departments.html" aria-current="page">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <a class="brand" href="index.html" aria-label="theciae.com home"><span class="brand-mark"></span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="index.html#resources">Notes</a><a href="laboratories.html">Labs</a><a href="exams.html">Practice papers</a><a href="map.html">Campus</a><a href="notices.html">Jobs</a></nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
     </header>
     <main id="main">
       <section class="cg-head">
-        <p class="cg-crumb"><a href="index.html">Campus</a> › Departments</p>
+        <p class="cg-crumb"><a href="map.html">Campus</a> › Departments</p>
         <h1>Departments</h1>
-        <p>Six branches of agricultural engineering. Pick one to see what it covers, its courses, which of them have notes, and its laboratories.</p>
+        <p>Six branches of agricultural engineering. Pick one to see its courses, notes and practicals.</p>
       </section>
       <section class="cg dp-grid">
         <nav id="deptNav" aria-label="Departments">
           <ul>
-            <li><a href="#fmpe">Farm Machinery and Power Engineering</a></li>
-            <li><a href="#swce">Soil and Water Conservation Engineering</a></li>
-            <li><a href="#ide">Irrigation and Drainage Engineering</a></li>
-            <li><a href="#pfe">Processing and Food Engineering</a></li>
-            <li><a href="#ree">Renewable Energy Engineering</a></li>
-            <li><a href="#bss">Basic and Supporting Sciences</a></li>
+            <li><a href="#fmpe"><img src="assets/pic-fmpe-s.webp" alt="" width="480" height="600" />Farm Machinery and Power</a></li>
+            <li><a href="#swce"><img src="assets/pic-swce-s.webp" alt="" width="480" height="600" />Soil and Water Conservation</a></li>
+            <li><a href="#ide"><img src="assets/pic-ide-s.webp" alt="" width="480" height="600" />Irrigation and Drainage</a></li>
+            <li><a href="#pfe"><img src="assets/pic-pfe-s.webp" alt="" width="480" height="600" />Processing and Food</a></li>
+            <li><a href="#ree"><img src="assets/pic-ree-s.webp" alt="" width="480" height="600" />Renewable Energy</a></li>
+            <li><a href="#bss"><img src="assets/pic-bss-s.webp" alt="" width="480" height="600" />Basic Sciences</a></li>
           </ul>
         </nav>
         <div id="deptMain">
@@ -106,15 +112,16 @@
       </section>
     </main>
     <footer class="site-footer">
-      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
       <div class="footer-grid footer-campus">
-        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
-        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
-        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
-        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="index.html#resources">Notes</a><a href="syllabus.html">Syllabus</a><a href="departments.html">Departments</a><a href="library.html">Library</a><a href="classroom.html">3D classroom</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="exams.html">Practice papers</a><a href="index.html#quizzes">Quick quizzes</a><a href="reels.html">Revision cards</a><a href="index.html#tools">Calculators</a><a href="farm.html">Farm practicals</a><a href="workshop.html">Workshop practicals</a><a href="technology.html">Farm technology</a></nav>
+        <nav class="footer-col" aria-label="More"><h4>More</h4><a href="map.html">Campus map</a><a href="campus3d.html">Walk the campus in 3D</a><a href="notices.html">Jobs and fellowships</a><a href="links.html">Useful links</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Send us your notes</a></nav>
+        <div class="footer-col"><h4>Which syllabus</h4><p class="footer-fine">B.Tech. courses follow the ICAR Sixth Deans’ Committee syllabus. FMPE and ASPE units follow ICAR-NET. SWCE, IDE and REE units are M.Tech. courses.</p></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+      <p class="footer-note">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span><span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#copyright">Copyright</a> · <a href="legal.html#contact">Contact</a></span></div>
     </footer>
     <script type="module" src="departments.js"></script>
+    <script src="contact.js" defer></script>
   </body>
 </html>

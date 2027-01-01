@@ -1,0 +1,75 @@
+/* The scroll story on the front page. The words are an ordinary page; story.js puts the 3D scene behind them. */
+.story{position:relative;display:grid;background:#26352c;color:#fff;margin-top:-64px}
+main>section.story{padding:0}
+.st-stage,.st-text{grid-area:1/1}
+.st-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:url(assets/story-wide.webp) center/cover no-repeat,linear-gradient(#b39a6c 0,#8b8a4a 45%,#4f6b1c 100%)}
+@media(max-aspect-ratio:1/1){.st-stage{background-image:url(assets/story-tall.webp),linear-gradient(#a98f62,#5d7420)}}
+.st-stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.st-stage.on canvas{opacity:1}
+.st-dark{position:absolute;inset:0;background:#0f1b17;opacity:0;pointer-events:none}
+.st-text{position:relative;z-index:1}
+
+/* words stand straight on the picture; only a soft shade behind them, which fades out to the right */
+.st-part{--sh:9 20 15;--end:25vh;min-height:130vh;min-height:130svh;display:flex;align-items:flex-end;padding:120px max(5vw,28px) var(--end)}
+.st-part:first-child,.st-part:last-child{--end:11vh;min-height:100vh;min-height:100svh}
+.st-card{position:relative;z-index:0;width:min(41rem,100%)}
+.st-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-6rem -16rem calc(var(--end)*-1) -50vw;background:linear-gradient(transparent,rgb(var(--sh)/.34) 9rem,rgb(var(--sh)/.62) 55%,rgb(var(--sh)/.62) calc(100% - var(--end)),transparent);-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34rem),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34rem),transparent)}
+.st-card h1,.st-card h2{margin:0;color:#fff;font:700 clamp(2.3rem,5vw,4.5rem)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.st-card h1{font-size:clamp(2.65rem,5.5vw,4.9rem);line-height:.98}
+.st-card p{max-width:36ch;margin:18px 0 0;font:400 clamp(1.08rem,1.4vw,1.25rem)/1.5 var(--display);color:#fff;text-wrap:pretty}
+.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:28px}
+.st-go a,.st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;color:#fff;font:600 1.02rem var(--display);cursor:pointer}
+.st-go a{text-underline-offset:7px}
+.st-go a.main{padding:0 24px;border-radius:var(--r-sm);background:var(--lime);color:var(--ink);text-decoration:none}
+.st-go a.main:hover{background:#ffc857}
+.st-more{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:#ffc857;font-weight:600;font-size:1.02rem;text-underline-offset:6px}
+.st-try{max-width:30rem;margin-top:22px}
+.st-try label{display:flex;justify-content:space-between;gap:16px;font-weight:600;color:#fff}
+.st-try output{font-weight:500;text-align:right}
+.st-try input{display:block;width:100%;height:44px;margin:0;accent-color:var(--lime);touch-action:pan-y}
+.st-btn{padding:0;border:0;border-radius:0;background:none}
+.st-pick{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:14px}
+.st-pick .st-btn{border-bottom:3px solid rgba(255,255,255,.4)}
+.st-pick .st-btn:hover{border-color:#fff}
+.st-pick .st-btn[aria-pressed=true]{border-color:var(--lime)}
+.st-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:26px 0 0;padding:0;list-style:none}
+.st-doors a{display:flex;align-items:center;min-height:54px;border-top:1px solid rgba(255,255,255,.45);color:#fff;font-size:1.12rem;font-weight:600;text-decoration:none;text-wrap:balance}
+.st-doors a:hover{color:#ffc857;border-color:#ffc857}
+.st-card .st-legal{max-width:66ch;margin-top:14px;font-size:.9rem}
+
+/* the laboratory has pale walls, so its words are dark */
+#s-lab{--sh:226 220 206}
+#s-lab .st-card :is(h2,p,label,output){color:var(--ink)}
+#s-lab .st-more{color:#0c4535}
+#s-lab .st-try input{accent-color:var(--green)}
+#s-lab :focus-visible{outline-color:var(--ink)}
+
+/* where am I, skip, and pause */
+.st-tools{position:sticky;grid-area:1/1;align-self:start;justify-self:end;z-index:3;top:calc(100vh - 66px);top:calc(100svh - 66px);display:flex;margin:0 max(5vw,28px) 0 0;border-radius:var(--r-sm);background:rgba(12,28,21,.78);overflow:hidden}
+.st-tools>*{min-height:44px;padding:0 16px;font-size:.94rem;text-decoration:none}
+.st-tools>*+*{border-left:1px solid rgba(255,255,255,.28)}
+.st-tools>:hover{background:rgba(255,255,255,.14)}
+.st-tools :focus-visible{outline-offset:-4px}
+.st-dots{position:sticky;grid-area:1/1;align-self:start;justify-self:end;z-index:2;top:36vh;margin-right:22px;display:grid;gap:2px}
+.st-dots a{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:32px;color:#fff;font-size:.9rem;font-weight:600;text-decoration:none}
+.st-dots a span{opacity:0;padding:5px 10px;border-radius:var(--r-sm);background:rgba(12,28,21,.8);transition:opacity .2s}.st-dots:hover span,.st-dots:focus-within span{opacity:1}
+.st-dots a::after{content:"";width:14px;height:3px;background:#fff;box-shadow:0 0 0 1px rgba(9,20,15,.35);transition:width .2s}
+.st-dots a[aria-current]::after{width:34px;background:var(--lime)}
+.story :focus-visible{outline-color:#ffc857;box-shadow:0 0 0 7px rgba(15,27,23,.8)}
+
+/* over the story the site header is clear, so nothing is cut off the picture */
+.in-story .site-header{background:none}
+.in-story .site-header::before{content:"";position:absolute;inset:0 0 -72px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(243,245,243,.84),rgba(243,245,243,.76) 26%,rgba(243,245,243,.5) 48%,rgba(243,245,243,.2) 72%,rgba(243,245,243,.06) 88%,transparent)}
+.in-story .site-header :is(.brand,.header-search,.nav-toggle){color:var(--ink);border-color:rgba(23,34,29,.45)}
+.in-story .site-header .brand>span:not(.brand-mark){color:var(--green)}
+.in-story .header-search span{filter:invert(1)}
+.in-story .site-header :focus-visible{outline-color:var(--ink)}
+@media(min-width:981px){.in-story .site-header nav a{color:var(--ink)}.in-story .site-header nav a::after{background:var(--green)}}
+
+@media(max-width:900px){
+  .st-dots{display:none}.st-part{--end:calc(9vh + 104px);min-height:118vh;min-height:118svh;padding:100px 20px var(--end)}.st-part:first-child,.st-part:last-child{--end:106px}
+  .st-card::before{inset:-6rem -20px calc(var(--end)*-1);background:linear-gradient(transparent,rgb(var(--sh)/.42) 9rem,rgb(var(--sh)/.74) 55%,rgb(var(--sh)/.74) calc(100% - var(--end)),transparent);-webkit-mask:none;mask:none}
+  .st-doors{gap:0 20px}.st-doors a{font-size:1rem;min-height:50px}.st-tools{margin-right:20px}.st-go{margin-top:22px}
+}
+@media(max-width:750px){.story{margin-top:-58px}}
+@media(prefers-reduced-motion:reduce){.st-part{min-height:100vh;min-height:100svh}}

@@ -2,11 +2,11 @@
 import { $, $$, esc, DEPTS, HANDS, dept, loadCourses, loadLibrary, classHref } from './college.js';
 
 const many = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
-// B.Tech by semester, then electives, skill courses and M.Tech / ICAR-NET
+// B.Tech by semester, then electives, skill courses and M.Tech. and ICAR-NET
 export function groupCourses(list) {
   const m = new Map();
   for (const c of list) {
-    const s = c.section, k = c.prog === 'mtech' ? 'M.Tech / ICAR-NET' : /elective/i.test(s) ? 'Electives (semester 8)' : /skill/i.test(s) ? 'Skill courses (semester 2)' : s;
+    const s = c.section, k = c.prog === 'mtech' ? 'M.Tech. and ICAR-NET' : /elective/i.test(s) ? 'Electives (semester 8)' : /skill/i.test(s) ? 'Skill courses (semester 2)' : s;
     if (!m.has(k)) m.set(k, []); m.get(k).push(c);
   }
   const rank = k => /^Sem/.test(k) ? 0 : /^El/.test(k) ? 1 : /^Sk/.test(k) ? 2 : 3;
@@ -15,7 +15,7 @@ export function groupCourses(list) {
 export function countNotes(notes) { const n = {}; for (const x of notes) n[x.code] = (n[x.code] || 0) + 1; return n; }
 
 export function summary(list, n) {
-  const w = list.filter(c => n[c.code]), total = w.reduce((a, c) => a + n[c.code], 0), only = w.length && w.every(c => c.prog === 'mtech') ? ', all of them M.Tech / ICAR-NET courses' : '';
+  const w = list.filter(c => n[c.code]), total = w.reduce((a, c) => a + n[c.code], 0), only = w.length && w.every(c => c.prog === 'mtech') ? ', all of them M.Tech. and ICAR-NET courses' : '';
   return w.length ? `${w.length} of ${list.length} courses have notes${only}. ${many(total, 'note')} in all.` : '';
 }
 

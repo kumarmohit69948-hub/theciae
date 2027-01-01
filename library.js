@@ -1,8 +1,8 @@
-// Library: search over every PDF note, course by course, the stacks of free books, and the student's own desk.
+// Library: search over every PDF note, course by course, the free books, and what the student has saved.
 import { $, $$, esc, load, save, DEPTS, dept, loadCourses, loadLibrary, readHref, classHref } from './college.js';
 import { loadBooks, findBooks, bookCard, stacks } from './books.js';
 
-export const PROGS = { btech: 'B.Tech', mtech: 'M.Tech / ICAR-NET' };
+export const PROGS = { btech: 'B.Tech.', mtech: 'M.Tech. and ICAR-NET' };
 const FILLER = new Set(['a', 'an', 'and', 'of', 'the', 'in', 'on', 'for', 'to', 'with', 'note', 'pdf']);
 const stem = w => /\d/.test(w) || w.length < 4 ? w : w.replace(/ies$/, 'y').replace(/(ss|sh|ch|x)es$/, '$1').replace(/([^sui])s$/, '$1');
 const words = s => (String(s).toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) || []).map(stem);
@@ -68,7 +68,7 @@ function start() {
   const st = { q: get('q'), dept: dept(get('dept')) ? get('dept') : '', prog: PROGS[get('prog')] ? get('prog') : '', course: get('course'), shelf: ['shelf', 'desk'].includes(get('view')), books: get('view') === 'books', book: get('book') };
   let data = null; // books.json
 
-  // ---- my desk ----
+  // ---- saved notes and books ----
   const list = x => Array.isArray(x) ? x.filter(s => typeof s === 'string') : [];
   const shelf = () => { const s = memory || load(SHELF, {}) || {}; return { saved: list(s.saved), recent: list(s.recent), books: list(s.books) }; };
   const keep = s => { const ok = save(SHELF, s); memory = ok ? null : s; $('#shelfWarn').hidden = ok; return ok; };
@@ -81,17 +81,17 @@ function start() {
     const where = e.n.lec == null ? 'Whole course' : `${e.c.prog === 'mtech' ? 'Topic' : 'Lecture'} ${e.n.lec}`, on = saved.has(e.n.path);
     return `<li class="lb-row"><div class="lb-main"><a class="lb-open" href="${esc(href)}"${tab} data-path="${esc(e.n.path)}">${esc(e.n.title)}</a>
       <p>${showCourse ? `<b>${esc(e.c.title)}</b> (${esc(e.c.code)}) · ` : ''}${where}${e.topic && !showCourse ? ': ' + esc(e.topic) : ''}</p></div>
-      <button type="button" class="lb-save" aria-pressed="${on}" data-save="${esc(e.n.path)}" aria-label="Save ${esc(e.n.title)}, ${esc(e.c.code)}, to my desk">${on ? 'Saved' : 'Save'}</button></li>`;
+      <button type="button" class="lb-save" aria-pressed="${on}" data-save="${esc(e.n.path)}" aria-label="Save ${esc(e.n.title)}, ${esc(e.c.code)}">${on ? 'Saved' : 'Save'}</button></li>`;
   };
   const courseLink = c => `<a href="library.html?course=${encodeURIComponent(c.code)}" data-course="${esc(c.code)}">${esc(c.title)}</a>`;
-  const place = c => [c.code, PROGS[c.prog], c.prog === 'btech' ? c.section.replace(/\s+—\s+/, ', ').replace(/ \(Semester 2\)/, '') : '', dept(c.dept)?.short].filter(Boolean).join(' · ');
+  const place = c => [c.code, c.prog === 'btech' ? 'B.Tech.' : /-U\d/.test(c.code) ? 'ICAR-NET' : 'M.Tech.', c.prog === 'btech' ? c.section.replace(/\s+—\s+/, ', ').replace(/ \(Semester 2\)/, '') : '', dept(c.dept)?.short].filter(Boolean).join(' · ');
   const bareList = (list, max = 8) => `<ul class="lb-list">${list.slice(0, max).map(({ c, topic }) => `<li class="lb-row"><div class="lb-main"><a href="${syllabus(c)}">${esc(c.title)}</a><p>${esc(place(c))}${topic ? ': ' + esc(topic) : ''}</p></div><span class="lb-tag">Syllabus only</span></li>`).join('')}</ul>`;
   const bareMore = n => n > 8 ? `<p class="cg-note">${many(n - 8, 'more course')} not listed here. See them all in <a href="departments.html${st.dept ? '#' + st.dept : ''}">departments</a>.</p>` : '';
 
   const coursePanel = c => {
     const n = index.notes.filter(e => e.n.code === c.code).length, code = encodeURIComponent(c.code), b = [];
-    if (n) b.push(`<a class="button button-primary" href="${classHref(c.code)}">Enter class</a>`);
-    if (lib.flash[c.code]) b.push(`<a class="button button-plain" href="reels.html?course=${code}">Flashcards</a>`);
+    if (n) b.push(`<a class="button button-primary" href="${classHref(c.code)}">3D classroom</a>`);
+    if (lib.flash[c.code] || lib.quiz[c.code]) b.push(`<a class="button button-plain" href="reels.html?course=${code}">Revision cards</a>`);
     if (lib.quiz[c.code]) b.push(`<a class="button button-plain" href="exams.html?course=${code}">Practice paper</a>`);
     b.push(`<a class="button ${n ? 'button-plain' : 'button-primary'}" href="${syllabus(c)}">Syllabus</a>`);
     if (!n) b.push(`<a class="button button-plain" href="${esc(mailFor(c))}">Send notes</a>`);
@@ -113,7 +113,7 @@ function start() {
     if (st.course && !c) out.push(`<section class="cg-panel lb-course"><h2>Course not found</h2><p>There is no course with the code ${esc(st.course)}.</p><div class="lb-acts"><button type="button" class="button button-primary" data-clear="course">Show all courses</button></div></section>`);
     if (c) out.push(coursePanel(c));
     const d = dept(st.dept), stock = d && index.notes.some(e => e.c.dept === d.id);
-    if (d && !stock && !c) out.push(`<section class="cg-panel lb-course"><h2>No notes yet in ${esc(d.name)}</h2><p>The library has no PDF notes for this department so far. You can read the syllabus of every course in it, or send notes you would like to share.</p>
+    if (d && !stock && !c) out.push(`<section class="cg-panel lb-course"><h2>No notes yet in ${esc(d.name)}</h2><p>There are no PDF notes for this department so far. You can read the syllabus of every course in it, or send notes you would like to share.</p>
       <div class="lb-acts"><a class="button button-primary" href="departments.html#${d.id}">See its courses</a><a class="button button-plain" href="${mailFor()}">Send notes</a></div></section>`);
     let left = shown;
     const groups = gs => gs.map(g => {
@@ -140,13 +140,13 @@ function start() {
   function myShelf() {
     const s = shelf(), saved = new Set(s.saved), a = live(s.saved), b = live(s.recent);
     const mine = data ? s.books.map(id => data.books.find(b => b.id === id)).filter(Boolean) : [];
-    box.innerHTML = `<h2>Books on your desk</h2>${data === undefined ? noBooks : mine.length ? mine.map(b => bookCard(b, true)).join('') : '<p class="cg-note">No books yet. Take one down from the <a class="cg-link" href="library.html?view=books">book stacks</a> and press Borrow. Keep it as long as you like: nothing here is ever overdue.</p>'}
+    box.innerHTML = `<h2>Saved books</h2>${data === undefined ? noBooks : mine.length ? mine.map(b => bookCard(b, true)).join('') : '<p class="cg-note">No books yet. Look through the <a class="cg-link" href="library.html?view=books">free books</a> and press Save this book.</p>'}
       <h2>Saved notes</h2>${a.length ? `<ul class="lb-list">${a.map(e => row(e, saved, true)).join('')}</ul>` : '<p class="cg-note">Nothing saved yet. Press Save beside any note and it will wait for you here.</p>'}
       <h2>Recently opened</h2>${b.length ? `<ul class="lb-list">${b.map(e => row(e, saved, true)).join('')}</ul>` : '<p class="cg-note">The last 12 notes you open from the library will be listed here.</p>'}
-      <p class="cg-note">Your desk is kept in this browser only. Clearing the browser’s data empties it.</p>`;
+      <p class="cg-note">This list is kept in this browser only. Clearing the browser’s data empties it.</p>`;
     status.textContent = `${many(mine.length, 'book')}, ${many(a.length, 'saved note')}, ${b.length} recently opened`;
   }
-  const count = () => { const s = shelf(), n = live(s.saved).length + s.books.length; $('#tabShelf').textContent = n ? `My desk (${n})` : 'My desk'; };
+  const count = () => { const s = shelf(), n = live(s.saved).length + s.books.length; $('#tabShelf').textContent = n ? `Saved (${n})` : 'Saved'; };
   function fillCourses() {
     const n = {}; index.notes.forEach(e => n[e.n.code] = (n[e.n.code] || 0) + 1);
     const pick = courses.filter(c => (!st.dept || c.dept === st.dept) && (!st.prog || c.prog === st.prog));
@@ -194,7 +194,7 @@ function start() {
     if (sp) { const id = sp.dataset.book; st.book = st.book === id ? '' : id; draw(); $(`[data-book="${id}"]`)?.focus({ preventScroll: true }); const c = $('.bk-card'); if (c) c.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
     if (bw) {
       const id = bw.dataset.borrow, z = shelf(), on = !z.books.includes(id), name = data.books.find(b => b.id === id).title;
-      z.books = on ? [id, ...z.books] : z.books.filter(x => x !== id); keep(z); draw(); status.textContent = on ? `“${name}” is on your desk.` : `“${name}” is back on the shelf.`;
+      z.books = on ? [id, ...z.books] : z.books.filter(x => x !== id); keep(z); draw(); status.textContent = on ? `“${name}” is saved.` : `“${name}” is no longer saved.`;
       ($(`[data-borrow="${id}"]`) || status).focus({ preventScroll: true });
     }
   });

@@ -73,7 +73,7 @@
   ["BP = 45 kW at 2200 rpm gives torque ≈", ["145", "175", "195", "225 N·m"], 2],
   ["In the IP formula, n for a 4-stroke engine equals:", ["N", "N/2", "2N", "N/4"], 1],
   ["p_m = 700 kPa, L = 0.12 m, A = 78.54 cm², 4 cylinders, 2200 rpm → IP ≈", ["24 kW", "36 kW", "48 kW", "60 kW"], 2],
-  ["If BP = 40 kW for the engine of Q4, mechanical efficiency ≈", ["72%", "78%", "83%", "90%"], 2],
+  ["An engine has IP = 48 kW and BP = 40 kW. Mechanical efficiency ≈", ["72%", "78%", "83%", "90%"], 2],
   ["Mean piston speed equals:", ["LN/60", "2LN/60", "πLN/60", "4LN/60"], 1],
   ["L = 120 mm at 2200 rpm → mean piston speed =", ["4.4", "8.8", "13.2", "17.6 m/s"], 1],
   ["Torque backup of an engine indicates its:", ["Fuel economy", "Lugging ability under overload", "Oil pressure", "Idle quality"], 1],

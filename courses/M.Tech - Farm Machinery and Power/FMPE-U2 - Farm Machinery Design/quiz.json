@@ -80,7 +80,7 @@
   ["The unit of unit draft is:", ["N", "N/cm", "N/cm²", "N·m"], 2],
   ["1 kgf/cm² is approximately:", ["9.81 kPa", "98.1 kPa", "981 kPa", "9810 kPa"], 1],
   ["A 2-bottom MB plough (30 cm/bottom) works 15 cm deep with unit draft 0.6 kgf/cm². Total draft is:", ["270 kgf", "405 kgf", "540 kgf", "810 kgf"], 2],
-  ["The plough in Q6 moves at 1.5 m/s. Drawbar power is about:", ["5.4 hp", "7.2 hp", "10.8 hp", "14.4 hp"], 2],
+  ["A plough with a total draft of 540 kgf moves at 1.5 m/s. Drawbar power is about:", ["5.4 hp", "7.2 hp", "10.8 hp", "14.4 hp"], 2],
   ["With D in kgf and v in km/h, drawbar power in kW equals:", ["D·v/75", "D·v/270", "D·v/367", "D·v/1000"], 2],
   ["Draft 9 kN at 1.5 m/s gives drawbar power:", ["6 kW", "9 kW", "13.5 kW", "60 kW"], 2],
   ["In Goryachkin's equation P = fG + kab + εabv², the speed-dependent term is:", ["fG", "kab", "εabv²", "All three"], 2],

@@ -25,7 +25,7 @@ export const fmt = x => {
 const CSS = `
 .bench{container-type:inline-size;font-size:.95rem;line-height:1.55}
 .bench p{margin:0}
-.bench .bh{margin:0 0 6px;font:600 clamp(1.45rem,3vw,1.9rem)/1.15 Fraunces,serif;letter-spacing:-.02em}
+.bench .bh{margin:0 0 6px;font:600 clamp(1.45rem,3vw,1.9rem)/1.15 "DM Sans",sans-serif;letter-spacing:-.02em}
 .bench .bs{margin:0 0 10px;font:600 1.05rem/1.35 "DM Sans",sans-serif;letter-spacing:0}
 .bench-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:12px}
 .bench-top>div:first-child{flex:1 1 300px}.bench-top p{color:var(--muted)}
@@ -37,7 +37,7 @@ const CSS = `
 .bench-board{position:sticky;top:var(--bench-top,64px);z-index:5;background:var(--cream);padding-bottom:10px}
 .bench-frame{position:relative;border-radius:var(--r-md);background:#24483b;overflow:hidden;box-shadow:var(--shadow-md)}
 .bench-frame canvas{display:block;width:min(100%,118vh);aspect-ratio:1200/440;margin:0 auto}
-.bench-ok{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:var(--r-sm);background:var(--lime);color:#12271e;font:700 .82rem "DM Sans",sans-serif}
+.bench-ok{position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:var(--r-sm);background:var(--lime);color:#17221d;font:700 .82rem "DM Sans",sans-serif}
 .bench-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:6px;font-size:13px;line-height:1.25}
 .bench-strip span{padding-right:6px;color:var(--muted)}.bench-strip b{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
 .bench-cols{display:grid;gap:26px;margin-top:12px}
@@ -84,7 +84,7 @@ const CSS = `
 html.bench-print,html.bench-print body{background:#fff!important}
 html.bench-print body>*:not(.bench-record){display:none!important}
 html.bench-print .bench-record{display:block;color:#000;font:11pt/1.45 "DM Sans",Arial,sans-serif}
-.bench-record h1{margin:0 0 4mm;font:600 18pt/1.2 Fraunces,Georgia,serif}
+.bench-record h1{margin:0 0 4mm;font:600 18pt/1.2 "DM Sans",sans-serif}
 .bench-record h2{margin:6mm 0 2mm;font:700 11.5pt/1.3 "DM Sans",Arial,sans-serif;letter-spacing:0;break-after:avoid}
 .bench-record p{margin:0 0 2mm}
 .bench-record .who{display:flex;gap:8mm;margin:0 0 5mm}.bench-record .who span{flex:1;border-bottom:1px solid #000;padding-bottom:1mm}.bench-record .who span:first-child{flex:2}
@@ -135,7 +135,7 @@ function graphSvg(pts, { w, x, y, names, print }) {
   const h = Math.round(Math.max(270, Math.min(380, w * .55))), tx = ticks(Math.min(...pts.map(p => p.x)), Math.max(...pts.map(p => p.x)), w < 480 ? 4 : 7), ty = ticks(Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y)), 5);
   const end = names.size ? 16 + 7.2 * Math.max(...[...names.values()].map(s => s.length)) : 14, L = 14 + 8 * Math.max(...ty.map(t => fmt(t).length)), R = w - Math.min(end, w * .3), T = 34, B = h - 48;
   const X = v => L + (v - tx[0]) / (tx.at(-1) - tx[0]) * (R - L), Y = v => B - (v - ty[0]) / (ty.at(-1) - ty[0]) * (B - T);
-  const ink = print ? '#000' : '#12271e', soft = print ? '#333' : '#5d6f66', rule = print ? '#bbb' : '#dfe3d8', mark = print ? '#000' : '#1e6b4e';
+  const ink = print ? '#000' : '#17221d', soft = print ? '#333' : '#5d6f66', rule = print ? '#bbb' : '#dfe3d8', mark = print ? '#000' : '#14614a';
   const t = (s, a, b, o = '') => `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}" ${o}>${esc(s)}</text>`, groups = [...new Set(pts.map(p => p.g))].map(g => pts.filter(p => p.g === g).sort((a, b) => a.x - b.x));
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(`Graph of ${y} against ${x}, ${pts.length} reading${pts.length > 1 ? 's' : ''}. The values are in the observation table.`)}" font-family="DM Sans,Arial,sans-serif" font-size="13" fill="${soft}">
 ${ty.map(v => `<path d="M${L} ${Y(v).toFixed(1)}H${R}" stroke="${rule}"/>${t(fmt(v), L - 8, Y(v) + 4.5, 'text-anchor="end"')}`).join('')}

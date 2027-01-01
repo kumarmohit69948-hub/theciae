@@ -3,29 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Study Reels — swipe through bite-sized agricultural engineering revision: flashcards, quick questions and syllabus topics." />
+    <meta name="description" content="Revision cards for agricultural engineering: short questions, flashcards, formulas and topics from the notes. Swipe through them on your phone." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://theciae.com/reels.html" />
-    <title>Study Reels | The Concept in Agricultural Engineering</title>
+    <title>Revision cards: agricultural engineering questions and flashcards | theciae</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .rv-page{height:100vh;height:100dvh;margin:0;overflow:hidden;background:var(--green-deep);color:#fff}
+      .rv-page :focus-visible{outline-color:#ffc857}.rv-page h2:focus{outline:0}
+      .cg-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .rv-top{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:4px;min-height:60px;padding:0 max(3vw,10px) 0 max(4vw,16px);background:linear-gradient(180deg,rgba(9,27,21,.86),rgba(9,27,21,0))}
+      .rv-top .brand{margin-right:auto;font-size:1.3rem;color:#fff}.rv-top .brand>span:not(.brand-mark){color:var(--lime)}
+      .rv-top p{margin:0 6px 0 0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .rv-top button,.rv-top a:not(.brand){display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font:600 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+      .rv-top button:hover,.rv-top a:not(.brand):hover,.rv-top [aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:7px}
+      #feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4f7868 transparent}
+      .rv{position:relative;display:grid;padding:0;grid-template-rows:minmax(170px,34vh) auto;align-content:start;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:var(--green-deep)}
+      .rv-pic{position:relative;overflow:hidden}.rv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rv-pic img[src*=pic-field]{object-position:80% 50%}
+      .rv-pic::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,rgba(16,54,43,0),var(--green-deep))}
+      .rv-body{padding:4px 20px 28px;max-width:680px}.rv-body p{margin:0 0 16px;font-size:1.06rem;line-height:1.55;color:#d9e8df}.rv-body p a{color:#fff;text-underline-offset:4px}
+      .rv-body .rv-kind{margin-bottom:10px;color:#bcd6c9;font-size:1rem}
+      .rv-body h2{margin:0 0 20px;font:600 clamp(1.3rem,5.4vw,1.55rem)/1.32 var(--display);letter-spacing:-.01em}
+      .rv-opts{display:grid;gap:9px}
+      .rv-opts button{display:flex;align-items:baseline;gap:12px;min-height:50px;padding:12px 15px;border:1px solid rgba(255,255,255,.34);border-radius:var(--r-md);background:rgba(255,255,255,.07);color:#fff;font:500 1.04rem/1.4 "DM Sans",sans-serif;text-align:left;cursor:pointer}
+      .rv-opts button:not([aria-disabled]):hover{background:rgba(255,255,255,.15)}.rv-opts button[aria-disabled]{cursor:default}
+      .rv-opts b{font-weight:600;color:#bcd6c9}.rv-opts span{flex:1;min-width:0;overflow-wrap:anywhere}.rv-opts i{font-style:normal;font-size:.92rem;font-weight:600;white-space:nowrap}
+      .rv-opts .is-right{border-color:#fff;background:#fff;color:var(--ink)}.rv-opts .is-right b,.rv-opts .is-right i{color:var(--green)}.rv-opts .is-wrong{border-color:#ffb9a8;background:#64291f}
+      .rv-body .rv-say{min-height:1.55em;margin:14px 0 0;color:#fff;font-weight:600}
+      .rv-show{min-height:52px;padding:0 20px;border:1px solid #fff;border-radius:var(--r-md);background:none;color:#fff;font:600 1.04rem "DM Sans",sans-serif;cursor:pointer}.rv-show:hover{background:rgba(255,255,255,.12)}
+      .rv-body .rv-back{margin:0;padding-left:16px;border-left:4px solid var(--lime);color:#fff;font-size:1.15rem}.rv-body .rv-back:empty{display:none}
+      .rv-body .rv-sum{padding:16px 0;border-block:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.25rem;font-weight:600}
+      .rv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:22px}.rv-acts .button{min-height:48px;background:var(--lime);color:var(--ink)}.rv-acts .button:hover{background:#ffc857}
+      .rv-acts button:not(.button),.rv-acts a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 1.02rem "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+      .rv-body .rv-legal{margin-top:34px;color:#bcd6c9;font-size:.95rem}.rv-wait{margin:0;padding:40vh 20px 0;text-align:center}
+      @media(min-width:900px){.rv{grid-template:minmax(100vh,auto)/minmax(0,1.1fr) minmax(0,1fr)}.rv-pic::after{display:none}.rv-body{align-self:center;padding:84px 5vw 40px}.rv-body h2{font-size:clamp(1.6rem,2.2vw,2.1rem)}}
+      @media(max-width:560px){.rv-opts button{flex-wrap:wrap}.rv-opts i{flex-basis:100%;padding-left:26px}.rv-top p span{display:none}}
+      @media(max-height:560px){#feed{scroll-snap-type:none}}
+    </style>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Revision cards: agricultural engineering questions and flashcards | theciae" /><meta property="og:description" content="Revision cards for agricultural engineering: short questions, flashcards, formulas and topics from the notes. Swipe through them on your phone." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/reels.html" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class="reels-body">
-    <header class="reels-top">
-      <a class="brand brand-light" href="index.html"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-      <div class="reels-top-right">
-        <span id="reelStreak" class="reels-streak" hidden></span>
-        <button id="savedToggle" class="reels-chip" title="Show saved cards">♥ Saved</button>
-        <a class="reels-chip" href="index.html" title="Back to the library">✕</a>
-      </div>
+  <body class="rv-page">
+    <header class="rv-top">
+      <a class="brand" href="index.html" aria-label="theciae.com home"><span class="brand-mark"></span> the<span>ciae</span>.com</a>
+      <p id="score" hidden></p>
+      <button type="button" id="savedOnly" aria-pressed="false">Saved</button>
+      <a id="close" href="index.html#courses">Close</a>
     </header>
-    <main id="feed" class="reels-feed" aria-label="Study reels feed">
-      <section class="reel"><div class="reel-card reel-topic"><p class="reel-eyebrow">STUDY REELS</p><h2 style="color:#fff">Loading your feed…</h2></div></section>
-    </main>
-    <div class="reels-hint" id="reelsHint">Swipe up for the next card ↑</div>
-    <div id="toast" class="toast" hidden></div>
-    <script src="reels.js"></script>
+    <h1 class="cg-vh">Revision cards</h1>
+    <main id="feed"><noscript><p class="rv-wait">The cards need JavaScript. You can still read the <a href="syllabus.html">syllabus and notes</a>.</p></noscript></main>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="reels.js"></script>
   </body>
 </html>

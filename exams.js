@@ -1,4 +1,4 @@
-// Examination cell: timed practice papers drawn from the question banks.
+// Timed practice papers drawn from the question banks.
 // The first half is plain logic with no page access, so it can be tested in Node.
 import { $, $$, esc, load, save, DEPTS, dept, loadCourses, loadLibrary } from './college.js';
 
@@ -21,8 +21,8 @@ export function prepare([q, opts, right], c, rnd = Math.random) {
 }
 // banks = { CODE: [[question, options, right], ...] }. Takes one from each bank in turn, so a mixed paper is even and a short bank is made up by the rest.
 export function draw(banks, n, rnd = Math.random) {
-  const piles = shuffle(Object.entries(banks), rnd).map(([c, qs]) => [c, shuffle(qs.filter(isQuestion), rnd)]), out = [];
-  while (out.length < n && piles.some(p => p[1].length)) for (const [c, qs] of piles) if (qs.length && out.length < n) out.push(prepare(qs.pop(), c, rnd));
+  const piles = shuffle(Object.entries(banks), rnd).map(([c, qs]) => [c, shuffle(qs.filter(isQuestion), rnd)]), out = [], asked = new Set(); // courses share questions: a paper asks each one only once
+  while (out.length < n && piles.some(p => p[1].length)) for (const [c, qs] of piles) { let q; do q = qs.pop(); while (q && asked.has(q[0].trim().toLowerCase())); if (q && out.length < n) { asked.add(q[0].trim().toLowerCase()); out.push(prepare(q, c, rnd)); } }
   return shuffle(out, rnd);
 }
 export function newPaper({ code, title, names = {}, neg = false, per = 0, qs, now = Date.now() }) {
@@ -73,6 +73,8 @@ const long = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60,
 const num = n => String(n).replace('-', '−');
 const pct = r => num(Math.round(r.marks / r.max * 100)) + '%';
 const isMix = code => String(code).startsWith('MIX:');
+// "ICAR-NET: Farm Machinery & Power, all 10 units"; it says "all" only when every unit has questions
+const mixName = (list, total) => { const units = list.every(c => /-U\d+$/.test(c.code)), all = list.length === total ? 'all ' : ''; return `${units ? 'ICAR-NET' : 'M.Tech.'}: ${list[0].section.split('—').pop().trim()}, ${all}${list.length} ${units ? 'units' : 'courses'}`; };
 const when = d => { const t = new Date(d), today = new Date().toDateString() === t.toDateString(), h = t.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }); return today ? h : t.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' + h; };
 const LET = 'ABCDEFGH';
 
@@ -110,7 +112,7 @@ function start() {
         <p class="ex-big">${esc(p.title)}</p>
         <p>${pl(p.ans.filter(a => a != null).length, 'question')} answered out of ${p.qs.length}. ${p.end == null ? 'This paper has no time limit.' : `The clock did not stop: <strong id="clock">${clock(secsLeft(p))}</strong> left.`}</p>
         <div class="ex-row"><button class="button button-primary" id="resume">Resume</button><button class="button button-plain" id="discard">Discard</button></div></section>`
-      : `<section aria-labelledby="dh"><h2 id="dh" tabindex="-1" data-focus>Set a paper</h2><div id="deskForm"><p class="cg-note" role="status">Loading the list of question banks…</p></div></section>`}</div>
+      : `<section aria-labelledby="dh"><h2 id="dh" tabindex="-1" data-focus>Make your paper</h2><div id="deskForm"><p class="cg-note" role="status">Loading the list of question banks…</p></div></section>`}</div>
       <aside class="cg-note ex-about"><h2>What these papers are</h2><p>Practice papers made from this site’s own question banks. They are not university papers or ICAR papers. The length, timing and marking do not follow the pattern of any official exam.</p><p>Each paper is a fresh draw, with the options in a new order. You see the right answers at the end, without explanations.</p>
       ${p && p.done ? `<p>Your last paper is still here: ${esc(p.title)}.</p><p><button class="button button-plain" id="lastPaper">See its answers</button></p>` : ''}</aside></div>
       <section class="ex-record" id="record" aria-labelledby="rh"></section>`, focus);
@@ -133,13 +135,13 @@ function start() {
     }
     const box = $('#deskForm'); if (!box) return;
     const banked = courses.filter(c => lib.quiz[c.code]), want = new URLSearchParams(location.search).get('course'), hit = banked.find(c => c.code === want), known = courses.find(c => c.code === want);
-    if (!banked.length) { box.innerHTML = '<p>There are no question banks yet, so no paper can be set. <a class="cg-link" href="library.html">Read the notes in the library</a></p>'; return; }
+    if (!banked.length) { box.innerHTML = '<p>There are no question banks yet, so no paper can be made. <a class="cg-link" href="library.html">Read the notes in the library</a></p>'; return; }
     const pick = (name, items, def) => items.map(([v, t]) => `<label class="ex-pick"><input type="radio" name="${name}" value="${v}"${v === def ? ' checked' : ''}><span>${t}</span></label>`).join('');
     const none = DEPTS.filter(d => !banked.some(c => c.dept === d.id)).map(d => d.short);
-    box.innerHTML = `${want && !hit ? `<p class="ex-msg">${known ? `${esc(want)}, ${esc(known.title)}, has no question bank yet, so there is no paper for it.` : `There is no course with the code ${esc(want)}.`} You can choose another course below${known && lib.notes.some(n => n.code === want) ? `, or <a class="cg-link" href="library.html?course=${encodeURIComponent(want)}">read its notes</a>` : ''}.</p>` : ''}
+    box.innerHTML = `${want && !hit && !isMix(want) ? `<p class="ex-msg">${known ? `${esc(want)}, ${esc(known.title)}, has no question bank yet, so there is no paper for it.` : `There is no course with the code ${esc(want)}.`} You can choose another course below${known && lib.notes.some(n => n.code === want) ? `, or <a class="cg-link" href="library.html?course=${encodeURIComponent(want)}">read its notes</a>` : ''}.</p>` : ''}
       <form class="cg-panel ex-form" id="setPaper">
         <label class="ex-f">Department<select class="cg-select" id="fDept"><option value="all">All departments</option>${DEPTS.map(d => { const n = banked.filter(c => c.dept === d.id).length; return `<option value="${d.id}"${n ? '' : ' disabled'}>${esc(d.short)} (${n ? pl(n, 'course') : 'no question banks yet'})</option>`; }).join('')}</select></label>
-        <label class="ex-f">Course or mixed paper<select class="cg-select" id="fCourse"></select></label>
+        <label class="ex-f">Subject or course<select class="cg-select" id="fCourse"></select></label>
         <p class="cg-note ex-hint" id="fHint"></p>
         <fieldset><legend>Questions</legend>${pick('len', [['10', '10'], ['25', '25'], ['50', '50'], ['all', 'All']], '10')}</fieldset>
         <fieldset><legend>Time for each question</legend>${pick('per', [['45', '45 s'], ['60', '60 s'], ['90', '90 s'], ['0', 'No limit']], '60')}</fieldset>
@@ -150,12 +152,13 @@ function start() {
       </form>
       <p class="cg-note">${banked.length} of ${courses.length} courses have a question bank.${none.length ? ` ${esc(none.join(' and '))} ${none.length > 1 ? 'have' : 'has'} none yet.` : ''}</p>`;
     const f = $('#setPaper'), selD = $('#fDept'), selC = $('#fCourse'), val = n => f.elements[n].value;
-    const mixes = DEPTS.map(d => ({ d, list: banked.filter(c => c.prog === 'mtech' && c.dept === d.id) })).filter(m => m.list.length > 1);
+    // one paper over all the units of a subject: ICAR-NET units have codes like FMPE-U1, the rest are M.Tech. courses
+    const mixes = DEPTS.map(d => ({ d, list: banked.filter(c => c.prog === 'mtech' && c.dept === d.id) })).filter(m => m.list.length > 1).map(m => ({ ...m, name: mixName(m.list, courses.filter(c => c.prog === 'mtech' && c.dept === m.d.id).length) }));
     const mixOf = () => isMix(selC.value) ? mixes.find(m => 'MIX:' + m.d.id === selC.value) : null;
     function fill() {
       const ok = c => selD.value === 'all' || c.dept === selD.value, grp = (t, h) => h ? `<optgroup label="${t}">${h}</optgroup>` : '';
       const opts = q => banked.filter(c => c.prog === q && ok(c)).map(c => `<option value="${esc(c.code)}">${esc(c.code)} ${esc(c.title)}</option>`).join('');
-      selC.innerHTML = grp('B.Tech courses', opts('btech')) + grp('M.Tech courses', opts('mtech')) + grp('Mixed M.Tech papers', mixes.filter(m => selD.value === 'all' || m.d.id === selD.value).map(m => `<option value="MIX:${m.d.id}">Mixed paper: ${esc(m.d.short)}</option>`).join(''));
+      selC.innerHTML = grp('Whole subject', mixes.filter(m => selD.value === 'all' || m.d.id === selD.value).map(m => `<option value="MIX:${m.d.id}">${esc(m.name)}</option>`).join('')) + grp('B.Tech. courses', opts('btech')) + grp('M.Tech. and ICAR-NET', opts('mtech'));
     }
     function sum() {
       const m = mixOf(), all = f.querySelector('[name=len][value=all]');
@@ -164,13 +167,13 @@ function start() {
       const len = val('len'), per = +val('per');
       $('#fSum').textContent = (len === 'all' ? 'Every question in the bank' : `${len} questions`) + (per ? len === 'all' ? `, ${per} seconds for each` : `, ${long(per * len)} in all` : ', no time limit') + (+val('neg') ? '. One mark for a right answer, one third off for a wrong one.' : '. One mark for a right answer.');
     }
-    fill(); if (hit) selC.value = hit.code; sum();
+    fill(); if (hit) selC.value = hit.code; else if (mixes.some(m => 'MIX:' + m.d.id === want)) selC.value = want; sum();
     selD.onchange = () => { fill(); sum(); }; f.onchange = e => { if (e.target !== selD) sum(); };
     f.onsubmit = async e => {
       e.preventDefault();
       const m = mixOf(), list = m ? m.list : banked.filter(c => c.code === selC.value).slice(0, 1), go = $('#go'), err = $('#fErr'); if (!list.length || go.disabled) return;
       const len = val('len'), per = +val('per'), neg = val('neg') === '1';
-      go.disabled = true; go.textContent = 'Setting your paper…'; err.textContent = '';
+      go.disabled = true; go.textContent = 'Making your paper…'; err.textContent = '';
       const got = await Promise.allSettled(list.map(async c => {
         const r = await fetch(lib.quiz[c.code], { signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }); if (!r.ok) throw new Error(r.status);
         const b = await r.json(); if (!Array.isArray(b)) throw new Error('bank'); return [c.code, b.filter(isQuestion)];
@@ -183,7 +186,7 @@ function start() {
       if (missed) warn.push(`${missed} of the ${list.length} question banks did not load, so the paper will leave ${missed > 1 ? 'them' : 'it'} out.`);
       if (len !== 'all' && have < +len) warn.push(`Only ${pl(have, 'question')} ${have === 1 ? 'is' : 'are'} available, so the paper will have ${have}, not ${len}.`);
       if (warn.length && (!await ask('Before you start', warn.join(' '), `Start with ${n}`, 'Go back') || !f.isConnected)) return f.isConnected ? reset('') : undefined;
-      begin({ code: m ? 'MIX:' + m.d.id : list[0].code, title: m ? `Mixed M.Tech paper: ${m.d.short}` : `${list[0].code} ${list[0].title}`, names: Object.fromEntries(list.map(c => [c.code, c.title])), neg, per, qs: draw(banks, n) });
+      begin({ code: m ? 'MIX:' + m.d.id : list[0].code, title: m ? m.name : `${list[0].code} ${list[0].title}`, names: Object.fromEntries(list.map(c => [c.code, c.title])), neg, per, qs: draw(banks, n) });
     };
   }
 
@@ -191,7 +194,7 @@ function start() {
     const box = $('#record'); if (!box) return;
     const rows = summary(records());
     const cell = r => `${num(r.marks)} of ${r.max} <span class="ex-dim">(${pct(r)})</span>`;
-    box.innerHTML = `<h2 id="rh" tabindex="-1">Your record</h2>` + (rows.length ? `<div class="cg-scroll" tabindex="0" role="region" aria-labelledby="rh"><table class="cg-table"><thead><tr><th scope="col">Paper</th><th scope="col">Best</th><th scope="col">Latest</th><th scope="col">Time used</th><th scope="col">Last sat</th><th scope="col">Times sat</th></tr></thead><tbody>${rows.map(g => `<tr><th scope="row">${esc(g.title)}</th><td>${cell(g.best)}</td><td>${cell(g.latest)}</td><td>${long(g.latest.secs || 0)}</td><td>${esc(when(g.latest.d))}</td><td>${g.sat}</td></tr>`).join('')}</tbody></table></div>
+    box.innerHTML = `<h2 id="rh" tabindex="-1">Your record</h2>` + (rows.length ? `<div class="cg-scroll" tabindex="0" role="region" aria-labelledby="rh"><table class="cg-table"><thead><tr><th scope="col">Paper</th><th scope="col">Best</th><th scope="col">Latest</th><th scope="col">Time used</th><th scope="col">Last taken</th><th scope="col">Times taken</th></tr></thead><tbody>${rows.map(g => `<tr><th scope="row">${esc(g.title)}</th><td>${cell(g.best)}</td><td>${cell(g.latest)}</td><td>${long(g.latest.secs || 0)}</td><td>${esc(when(g.latest.d))}</td><td>${g.sat}</td></tr>`).join('')}</tbody></table></div>
       <p class="cg-note">Your last 30 papers are kept on this device only. Marks can fall below zero when wrong answers cost marks.</p><button class="button button-plain" id="clear">Clear record</button>` : '<p class="cg-note">No papers yet. Your marks will be listed here, on this device only.</p>');
     $('#clear')?.addEventListener('click', async () => {
       if (!await ask('Clear your record?', 'All the marks listed here will be removed from this device. This cannot be undone.', 'Clear record', 'Keep it')) return;
@@ -274,12 +277,12 @@ function start() {
       ${note ? `<p class="ex-msg">${esc(note)}</p>` : ''}
       ${p.end != null && p.done === p.end ? `<p class="ex-msg">Time ran out at ${esc(when(p.end))}, so the paper was handed in with the answers you had given by then.</p>` : ''}
       <div class="ex-score"><p class="ex-marks"><strong>${num(m.marks)}</strong> of ${pl(m.max, 'mark')}</p>
-        <dl><div><dt>Right</dt><dd>${m.right}</dd></div><div><dt>Wrong</dt><dd>${m.wrong}</dd></div><div><dt>Left</dt><dd>${m.left}</dd></div><div><dt>Time used</dt><dd>${long(secsUsed(p))}</dd></div></dl></div>
+        <dl><div><dt>Right</dt><dd>${m.right}</dd></div><div><dt>Wrong</dt><dd>${m.wrong}</dd></div><div><dt>Not answered</dt><dd>${m.left}</dd></div><div><dt>Time used</dt><dd>${long(secsUsed(p))}</dd></div></dl></div>
       <p class="cg-note">${p.neg ? 'One mark for a right answer, one third of a mark off for a wrong one. ' : ''}This was a practice paper, not a university or ICAR paper.</p>
       <div class="ex-row">${miss.length ? `<button class="button button-primary" id="retry">Retry the ${miss.length} you missed</button>` : ''}<button class="button ${miss.length ? 'button-plain' : 'button-primary'}" id="fresh">New paper</button></div>
       <p class="ex-notes" id="notes"></p>
       <h2>Your answers</h2>
-      <div class="cg-bar" role="group" aria-label="Show"><button class="pill" data-f="miss">Wrong or left (${miss.length})</button><button class="pill" data-f="all">All (${p.qs.length})</button></div>
+      <div class="cg-bar" role="group" aria-label="Show"><button class="pill" data-f="miss">Wrong or not answered (${miss.length})</button><button class="pill" data-f="all">All (${p.qs.length})</button></div>
       <ol class="ex-review" id="review"></ol>`, true);
     let noted = []; // courses that have notes; a mixed paper links them question by question
     const link = () => $$('#review [data-c]').forEach(e => { if (noted.includes(e.dataset.c)) e.innerHTML = `<a class="cg-link" href="library.html?course=${encodeURIComponent(e.dataset.c)}">Notes for ${e.innerHTML}</a>`; });
@@ -287,9 +290,9 @@ function start() {
       $$('[data-f]').forEach(b => { b.classList.toggle('active', b.dataset.f === filter); b.setAttribute('aria-pressed', b.dataset.f === filter); });
       const ix = filter === 'miss' ? miss : p.qs.map((_, i) => i);
       $('#review').innerHTML = ix.map(i => {
-        const q = p.qs[i], a = p.ans[i], ok = a === q.a, st = a == null ? 'Left' : ok ? 'Right' : 'Wrong';
-        return `<li value="${i + 1}"><p class="ex-rq">${esc(q.q)}</p><p><b class="ex-st is-${st.toLowerCase()}">${st}</b>${a == null ? '' : ` Your answer: ${LET[a]}. ${esc(q.o[a])}`}</p>${ok ? '' : `<p>Right answer: <strong>${LET[q.a]}. ${esc(q.o[q.a])}</strong></p>`}${codes.length > 1 ? `<p class="ex-dim" data-c="${esc(q.c)}">${esc(q.c)} ${esc(p.names[q.c] || '')}</p>` : ''}</li>`;
-      }).join('') || '<li class="ex-none">Nothing wrong or left. Every answer was right.</li>';
+        const q = p.qs[i], a = p.ans[i], ok = a === q.a, st = a == null ? 'Not answered' : ok ? 'Right' : 'Wrong';
+        return `<li value="${i + 1}"><p class="ex-rq">${esc(q.q)}</p><p><b class="ex-st is-${a == null ? 'left' : st.toLowerCase()}">${st}</b>${a == null ? '' : ` Your answer: ${LET[a]}. ${esc(q.o[a])}`}</p>${ok ? '' : `<p>Right answer: <strong>${LET[q.a]}. ${esc(q.o[q.a])}</strong></p>`}${codes.length > 1 ? `<p class="ex-dim" data-c="${esc(q.c)}">${esc(q.c)} ${esc(p.names[q.c] || '')}</p>` : ''}</li>`;
+      }).join('') || '<li class="ex-none">Every answer was right.</li>';
       link();
     };
     $$('[data-f]').forEach(b => { b.onclick = () => { filter = b.dataset.f; list(); }; }); list();
@@ -324,10 +327,10 @@ function start() {
   addEventListener('pagehide', () => { if (view === 'paper' && p && !p.done && p.end == null && kept) keep(); });
   addEventListener('beforeunload', e => { if (view === 'paper' && p && !p.done && !kept) e.preventDefault(); });
   document.addEventListener('keydown', e => {
-    if (view !== 'paper' || dlg.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable],.site-header')) return;
+    if (view !== 'paper' || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable],.site-header')) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(p.at + (e.key === 'ArrowLeft' ? -1 : 1)); return; }
     const k = '1234'.indexOf(e.key) >= 0 ? +e.key - 1 : /^[a-d]$/i.test(e.key) ? LET.indexOf(e.key.toUpperCase()) : -1;
-    if (k >= 0 && !e.repeat) choose(k);
+    if (k >= 0 && !e.repeat && e.target.closest('#qbox')) choose(k);
   });
   // the same paper open in two tabs stays one paper
   addEventListener('storage', e => {

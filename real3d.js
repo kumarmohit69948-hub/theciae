@@ -7,7 +7,7 @@ const PI = Math.PI;
 export const M = {
   paint: (c, r = .32) => [c, r, .12, 3], gloss: c => [c, .16, .1, 0], matt: c => [c, .85, 0, 0], plastic: c => [c, .48, 0, 0], metal: (c, r = .38) => [c, r, .85, 0], lamp: c => [c, .15, 0, 2],
   chrome: ['#E8ECEE', .1, 1, 0], steel: ['#B4BCBF', .34, .9, 4], dark: ['#3A4043', .5, .7, 6], iron: ['#54585A', .62, .65, 6], rubber: ['#17191A', .92, 0, 0], tread: ['#232322', .94, 0, 0], black: ['#141617', .5, .1, 0], brass: ['#C9A24B', .28, .95, 0], alu: ['#CFD4D6', .3, .92, 4],
-  wood: ['#A87443', .62, 0, 1], teak: ['#7C4E2B', .5, 0, 1], grain: ['#D3A347', .9, 0, 5], leather: ['#2A211C', .6, 0, 0], tan: ['#8C5A36', .62, 0, 0], white: ['#F3F3EE', .4, 0, 0],
+  wood: ['#A87443', .62, 0, 1], teak: ['#7C4E2B', .5, 0, 1], grain: ['#D3A347', .9, 0, 5], leather: ['#1E1B19', .55, 0, 0], tyre: ['#1E1F1F', .9, 0, 7], shine: ['#C3C6C4', .22, 1, 8], clear: ['#C4CCBC', .22, 0, 0], tan: ['#8C5A36', .62, 0, 0], white: ['#F3F3EE', .4, 0, 0],
 };
 const V = (x, y, z) => new T.Vector3(x, y, z);
 // smooth where faces meet gently, sharp at real edges
@@ -56,15 +56,18 @@ let real, glass; export const night = { value: 0 };
 export function realMaterial() {
   if (real) return real; real = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1 });
   real.onBeforeCompile = s => {
-    s.uniforms.uNt = night; s.vertexShader = 'attribute vec3 aS; varying vec3 vS,vO;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vO=position;');
-    s.fragmentShader = `varying vec3 vS,vO; uniform float uNt; float rh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); } float rn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+vec3(1,1,1)),f.x),f.y),f.z); }\n` + s.fragmentShader
+    s.uniforms.uNt = night; s.vertexShader = 'attribute vec3 aS; varying vec3 vS,vO; varying float vUp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=aS; vO=position; vUp=normal.y;');
+    s.fragmentShader = `varying vec3 vS,vO; varying float vUp; uniform float uNt; float rh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); } float rn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+vec3(1,1,1)),f.x),f.y),f.z); }\n` + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
         int sk=int(vS.z+.5); float rx=0., mx=1.; if(sk==1){ float g=rn(vO*vec3(9.,9.,2.2)*3.)+.5*rn(vO*vec3(60.,60.,6.)); float r=.5+.5*sin(g*9.+vO.x*24.); diffuseColor.rgb*=.66+.3*r+.16*rn(vO*vec3(150.,150.,12.)); }
-        else if(sk==3){ float d=(1.-smoothstep(.15,1.1,vO.y))*.55*rn(vO*5.)+.1*rn(vO*1.7); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.25,.16),clamp(d,0.,.5)); rx=d*.7; }
+        else if(sk==3){ float d=(1.-smoothstep(.1,1.15,vO.y))*.62*rn(vO*5.)+.13*rn(vO*1.7)+.5*max(0.,vUp)*(.35+.65*rn(vO*9.)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.25,.16),clamp(d,0.,.6)); rx=d*.9; float cv=length(fwidth(vNormal))/max(length(fwidth(vO)),1e-5),ch=smoothstep(95.,210.,cv)*smoothstep(.45,.62,rn(vO*34.))*(1.-smoothstep(.012,.03,length(fwidth(vO)))); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.13,.11),ch*.85); mx=1.; rx+=ch*.35; }
         else if(sk==4){ rx=.12*rn(vO*vec3(8.,220.,8.)); diffuseColor.rgb*=.92+.12*rn(vO*vec3(6.,160.,6.)); }
         else if(sk==5){ float a=rn(vO*170.); diffuseColor.rgb*=.5+.75*a; }
-        else if(sk==6){ float a=rn(vO*26.); diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.45*a),vec3(.23,.11,.05),smoothstep(.62,.9,rn(vO*7.))*.4); rx=.15*a; }`)
+        else if(sk==6){ float a=rn(vO*26.); diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.45*a),vec3(.23,.11,.05),smoothstep(.62,.9,rn(vO*7.))*.4); rx=.15*a; }
+        else if(sk==7){ float a=rn(vO*13.),b=rn(vO*55.); diffuseColor.rgb=mix(diffuseColor.rgb*(.8+.5*b),vec3(.27,.205,.135),clamp(.12+.55*a*a+.25*b-.1,0.,.62)); }
+        else if(sk==8){ float a=rn(vO*vec3(16.,240.,16.)),b=rn(vO*vec3(11.,30.,11.)),e=smoothstep(.56,.8,b*.75+.25*rn(vO*90.)); diffuseColor.rgb*=.8+.24*a; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.20,.145,.10),e*.8); rx=.08+.14*a+.5*e; }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vS.x+rx,.05,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vS.y*(1.-rx*.8);')
+      .replace('#include <normal_fragment_maps>', `if(sk==3||sk==6||sk==8){ float k=sk==3?.035:sk==8?.012:.16,f=sk==6?90.:sk==8?30.:7.; vec3 o=vec3(rn(vO*f),rn(vO*f+19.),rn(vO*f+41.))-.5; normal=normalize(normal+o*k*2.*(1.-smoothstep(.004,.02,length(fwidth(vO))*f*.06))); }`)
       .replace('#include <emissivemap_fragment>', 'if(int(vS.z+.5)==2) totalEmissiveRadiance+=diffuseColor.rgb*(.12+2.4*uNt);');
   }; return real;
 }

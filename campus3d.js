@@ -19,7 +19,7 @@ try { const c = document.createElement('canvas').getContext('webgl2'); if (!c) n
 let busy = false;
 async function enter() {
   if (busy) return; busy = true; $('#go').disabled = true; say('Downloading the campus…');
-  try { const { play } = await import('./campus3d-game.js'); await play(me, say); try { sessionStorage.setItem(KEY, '1'); } catch (e) {} $('#start').hidden = true; $('#hud').hidden = false; $('#view').focus(); }
+  try { const { play } = await import('./campus3d-game.js'); await play(me, say); try { sessionStorage.setItem(KEY, '1'); } catch (e) {} $('#start').hidden = true; $('#hud').hidden = false; $('#view').tabIndex = 0; $('#view').focus(); }
   catch (e) { console.error(e); say('The 3D campus did not load. Check your connection and try again, or use the flat map.'); $('#go').disabled = false; busy = false; }
 }
 $('#go').addEventListener('click', enter);

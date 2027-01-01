@@ -108,32 +108,32 @@ function drawBoard(instant) {
     // text goes on its own see-through sheet, in even rows, so it can appear as it is written
     const [k, p] = cv(2048, 751), long = chalk.t.length > 130, rh = long ? 92 : 118, x = chalk.x || 110; p.textBaseline = 'top';
     p.fillStyle = '#e8dd8a'; p.font = '600 50px "DM Sans"'; p.fillText(chalk.h, x, 40);
-    p.fillStyle = '#fbfaf0'; p.font = chalk.f ? '600 94px "DM Sans"' : `italic 600 ${long ? 68 : 88}px Fraunces`;
+    p.fillStyle = '#fbfaf0'; p.font = chalk.f ? '600 94px "DM Sans"' : `italic 600 ${long ? 68 : 88}px "DM Sans"`;
     const end = Math.round((wrap(p, chalk.t, x, rh + 8, 1940 - x, rh, long ? 5 : 4) - rh - 8) / rh) + 1; let rows = end;
     if (chalk.a) { p.fillStyle = '#e8dd8a'; p.font = `600 ${long ? 58 : 70}px "DM Sans"`; wrap(p, chalk.a, x, rh * end + 14, 1940 - x, rh, 1); rows++; }
     const from = chalk.a ? end : 0; ink = calm || instant ? null : { r: from, to: rows };
     room.panel('ink', { ...front(0, BY, 6, BH, BZ + .004), glow: .7, decal: true, hidden: false, rows: 751 / rh, reveal: ink ? from : undefined }, k); if (ink) scratch((rows - from) * .55);
   } else { ink = null; if (room.inked) room.panel('ink', { hidden: true }); if (course) {
     const slim = !!file, w = slim ? 400 : 1500; g.fillStyle = '#e8dd8a'; g.font = '600 34px "DM Sans"'; g.fillText(course.code + (lec ? `, ${word(course)} ${lec.n}` : ''), 50, 46);
-    g.fillStyle = '#f3f2e6'; g.font = `italic 500 ${slim ? 44 : 58}px Fraunces`;
+    g.fillStyle = '#f3f2e6'; g.font = `italic 500 ${slim ? 44 : 58}px "DM Sans"`;
     let y = wrap(g, lec ? lec.t : course.title, 50, 100, w, slim ? 52 : 68, slim ? 5 : 5);
     g.strokeStyle = 'rgba(243,242,230,.6)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(52, y + 14); g.quadraticCurveTo(200, y + 6, 340, y + 16); g.stroke();
     if (K && K.heads.length) { g.font = '500 30px "DM Sans"'; y += 44; const H = K.heads.slice(-(lec && lec.t.length > 60 ? 2 : 3)); H.forEach((t, i) => { if (y > 680) return; g.fillStyle = i === H.length - 1 ? '#e8dd8a' : '#c8dccd'; y = wrap(g, t, 50, y, w, 36, 2) + 14; }); }
     if (!file) { g.font = '500 38px "DM Sans"'; g.fillStyle = '#c8dccd'; wrap(g, listFailed ? 'The list of notes could not be loaded. Check your connection and reload.' : 'Notes for this one are coming soon. Pick another from the lecture plan on the right-hand wall.', 56, y + 48, 1300, 50, 3); }
-  } else { g.font = 'italic 500 104px Fraunces'; g.fillText('Welcome to class.', 120, 210); g.font = '500 46px "DM Sans"'; g.fillStyle = '#c8dccd'; g.fillText('Choose a course to begin.', 126, 360); } }
+  } else { g.font = 'italic 500 104px "DM Sans"'; g.fillText('Welcome to class.', 120, 210); g.font = '500 46px "DM Sans"'; g.fillStyle = '#c8dccd'; g.fillText('Choose a course to begin.', 126, 360); } }
   if (chalk) room.inked = true;
   room.panel('board', { ...front(0, BY, 6, BH, BZ), hit: true, glow: .45 }, c); dirty = true;
 }
 const poster = (id, geo, w, h, paint) => { if (!room) return; const [c, g] = cv(w, h); g.textBaseline = 'top'; paint(g, w, h); room.panel(id, { ...geo, hit: true }, c); dirty = true; };
 function drawPlan() {
   poster('plan', right(-2.5, 1.85, 1.75, 2.1), 1000, 1200, (g, w, h) => {
-    g.fillStyle = '#fffefa'; g.fillRect(0, 0, w, h); g.fillStyle = '#14503a'; g.fillRect(0, 0, w, 150);
-    g.fillStyle = '#fff'; g.font = '600 68px Fraunces'; g.fillText('Lecture plan', 50, 36);
+    g.fillStyle = '#fffefa'; g.fillRect(0, 0, w, h); g.fillStyle = '#10362b'; g.fillRect(0, 0, w, 150);
+    g.fillStyle = '#fff'; g.font = '600 68px "DM Sans"'; g.fillText('Lecture plan', 50, 36);
     if (!course) return;
     const done = load('theciae-progress', {})[course.code] || {}, L = course.lectures, at = Math.max(0, L.indexOf(lec)), s = Math.max(0, Math.min(at - 4, L.length - 11));
     L.slice(s, s + 11).forEach((l, i) => {
       const y = 172 + i * 91;
-      if (l === lec) { g.fillStyle = '#dcec6a'; g.fillRect(24, y - 8, w - 48, 86); }
+      if (l === lec) { g.fillStyle = '#f2b233'; g.fillRect(24, y - 8, w - 48, 86); }
       g.fillStyle = done[l.n] ? '#1e6b4e' : '#12271e'; g.font = '700 38px "DM Sans"'; g.fillText(done[l.n] ? '✓' : String(l.n), 46, y + 14);
       g.fillStyle = l.files.length ? '#12271e' : '#7d8a82'; g.font = '500 32px "DM Sans"'; wrap(g, l.t, 124, y, w - 180, 37, 2);
     });
@@ -141,16 +141,16 @@ function drawPlan() {
 }
 function drawPosters() {
   const two = (id, z, bg, fg, h1, t, ok) => poster(id, right(z, 1.8, 1.5, 1.5), 760, 760, (g, w, h) => {
-    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = '600 104px Fraunces'; g.fillText(h1, 56, 60);
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = '600 104px "DM Sans"'; g.fillText(h1, 56, 60);
     g.font = '500 44px "DM Sans"'; wrap(g, ok ? t : 'Not added for this course yet.', 60, 210, w - 120, 58, 4);
     g.globalAlpha = .9;
     if (id === 'cards') for (const [x, y, a] of [[250, 590, -.16], [370, 580, .02], [500, 590, .17]]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#fffefa'; g.strokeStyle = fg; g.lineWidth = 5; g.beginPath(); g.roundRect(-85, -115, 170, 230, 14); g.fill(); g.stroke(); g.restore(); }
     else for (let i = 0; i < 4; i++) { g.strokeStyle = fg; g.lineWidth = 6; g.beginPath(); g.arc(90, 480 + i * 66, 20, 0, 7); g.stroke(); if (i === 2) { g.beginPath(); g.arc(90, 480 + i * 66, 11, 0, 7); g.fill(); } g.fillRect(140, 474 + i * 66, [380, 300, 440, 250][i], 12); }
   });
-  two('cards', .1, '#dcec6a', '#12271e', 'Flashcards', 'Recall it before you flip it.', !course || course.cards);
+  two('cards', .1, '#f2b233', '#12271e', 'Flashcards', 'Recall it before you flip it.', !course || course.cards);
   two('quiz', 2.2, '#b9482e', '#fffefa', 'Quiz', 'Test yourself on this course.', !course || course.quiz);
   poster('courses', back(.6, 1.8, 2.6, 1.3, D - .06), 1200, 600, (g, w, h) => {
-    g.fillStyle = '#14503a'; g.fillRect(0, 0, w, h); g.fillStyle = '#dcec6a'; g.font = '600 100px Fraunces'; g.fillText('All courses', 70, 90);
+    g.fillStyle = '#10362b'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2b233'; g.font = '600 100px "DM Sans"'; g.fillText('All courses', 70, 90);
     g.fillStyle = '#fff'; g.font = '500 48px "DM Sans"'; wrap(g, `${courses.length} classrooms. Tap here to change room.`, 74, 250, w - 150, 64, 3);
   });
 }
@@ -234,14 +234,14 @@ const PORTRAYAL = 'A classroom character. The words are written by theciae from 
 function setGuest() {
   const g = guestFor((lec ? lec.t : '') + ' ' + (file ? label(file) : ''), course.title); $('#goGuest').hidden = !g;
   if (g === guest) return; guest = g; if (!room) return; room.setTeacher(g ? g.look : {});
-  const [c, k] = cv(900, 180); k.fillStyle = '#fffefa'; k.fillRect(0, 0, 900, 180); k.fillStyle = '#12271e'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = '600 74px Fraunces'; k.fillText(g ? g.name : 'Class teacher', 450, 68, 840); k.fillStyle = '#4c6156'; k.font = '500 44px "DM Sans"'; k.fillText(g ? `${g.years}, ${g.who}` : 'theciae', 450, 138, 840);
+  const [c, k] = cv(900, 180); k.fillStyle = '#fffefa'; k.fillRect(0, 0, 900, 180); k.fillStyle = '#12271e'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = '600 74px "DM Sans"'; k.fillText(g ? g.name : 'Class teacher', 450, 68, 840); k.fillStyle = '#4c6156'; k.font = '500 44px "DM Sans"'; k.fillText(g ? `${g.years}, ${g.who}` : 'theciae', 450, 138, 840);
   room.panel('plate', { ...front(-3.6, 1.04, 1.1, .22, -4.38), glow: .3 }, c); dirty = true;
 }
 async function attend(l, f, then) {
   stopClass(); lec = l; file = f === undefined ? (l && l.files.find(x => /\.pdf$/i.test(x))) || null : f; if (pdf) pdf.destroy(); else if (task) task.destroy(); pdf = task = null; pageBox = null; job++; const mine = ++opening;
   setGuest(); hidePages(); drawBoard(); drawPlan(); info(); say('');
   $('#roomTitle').textContent = `${course.code} ${course.title}`; $('#roomSub').textContent = lec ? `${word(course)} ${lec.n}: ${lec.t}` : file ? label(file) : course.group;
-  document.title = `${course.title} | 3D Classroom | theciae`; $('#leaveRoom').href = `index.html#at=${campusDept(course.code)}&room=${encodeURIComponent(course.code)}`;
+  document.title = `${course.title} | 3D Classroom | theciae`; $('#leaveRoom').href = `map.html#at=${campusDept(course.code)}&room=${encodeURIComponent(course.code)}`;
   history.replaceState(null, '', `?course=${encodeURIComponent(course.code)}${lec ? '&l=' + lec.n : ''}`);
   save('theciae-classroom', { code: course.code, n: lec ? lec.n : null });
   if (mode === 'plan') plan();
@@ -607,7 +607,7 @@ function list() {
   head('Choose a classroom', '<input class="find" type="search" placeholder="Course, code or topic" aria-label="Search courses" /><div id="found"></div>');
   const show = q => {
     q = q.trim().toLowerCase(); const m = courses.filter(c => !q || (c.code + ' ' + c.title + ' ' + c.group + ' ' + c.lectures.map(l => l.t).join(' ')).toLowerCase().includes(q)), g = new Map();
-    for (const c of m) { const k = (c.net ? 'M.Tech / ICAR-NET: ' : '') + c.group; if (!g.has(k)) g.set(k, []); g.get(k).push(c); }
+    for (const c of m) { const k = (c.net ? (/-U\d/.test(c.code) ? 'ICAR-NET: ' : 'M.Tech.: ') : '') + c.group; if (!g.has(k)) g.set(k, []); g.get(k).push(c); }
     const row = c => `<button type="button" class="row" data-code="${esc(c.code)}"><span><b>${esc(c.code)}</b>${esc(c.title)}</span><small>${c.notes ? c.notes + (c.notes > 1 ? ' notes' : ' note') : 'Coming soon'}</small></button>`;
     $('#found').innerHTML = (listFailed ? '<p class="note">The list of uploaded notes could not be loaded, so counts are missing. Reload to try again.</p>' : '') + ([...g].map(([k, cs]) => `<h3 class="group">${esc(k)}</h3>` + cs.sort((a, b) => !!b.notes - !!a.notes).map(row).join('')).join('') || '<p>No course matches that. Try a shorter word.</p>');
   };
@@ -616,7 +616,7 @@ function list() {
 function plan() {
   const done = load('theciae-progress', {})[course.code] || {}, came = load('theciae-attendance', {})[course.code] || {}, pick = f => /\.pdf$/i.test(f) ? `<button type="button" data-file="${esc(f)}"${f === file ? ' aria-current="true"' : ''}>${esc(label(f))}</button>` : `<a href="/${enc(f)}" download>${esc(label(f))} (download)</a>`;
   const y = $('#sheetB').scrollTop;
-  head(course.net ? 'Topics' : 'Lectures', (course.extra.length ? `<h3 class="group">Course resources</h3><div class="files">${course.extra.map(pick).join('')}</div>` : '') +
+  head(course.net ? 'Topics' : 'Lectures', (course.extra.length ? `<h3 class="group">Notes for the whole course</h3><div class="files">${course.extra.map(pick).join('')}</div>` : '') +
     (course.lectures.map(l => `<div class="lec${l === lec ? ' now' : ''}${l.files.length ? '' : ' none'}"><button type="button" data-n="${l.n}"><b>${l.n}</b>${esc(l.t)}${l.files.length ? '' : ' (coming soon)'}</button><input type="checkbox" data-done="${l.n}" aria-label="Mark ${l.n} as done"${done[l.n] ? ' checked' : ''} />${came[l.n] ? `<small>Attended ${day(came[l.n].d)}${came[l.n].of ? `, ${came[l.n].right} of ${came[l.n].of} right` : ''}</small>` : ''}${l.files.length > 1 || l.files.some(f => !/\.pdf$/i.test(f)) ? `<div class="files">${l.files.map(pick).join('')}</div>` : ''}</div>`).join('') || '<p>The lecture plan for this course will be added soon.</p>') +
     '<p class="note">Tick a lecture when you finish it. Progress is saved on this device.</p>');
   $('#sheetB').scrollTop = y;
@@ -737,7 +737,7 @@ canvas.addEventListener('webglcontextrestored', () => {
 });
 
 (async () => {
-  await Promise.all(['italic 500 58px Fraunces', '600 68px Fraunces', '500 40px "DM Sans"', '700 40px "DM Sans"'].map(f => document.fonts.load(f))).catch(() => {});
+  await Promise.all(['italic 500 58px "DM Sans"', '600 68px "DM Sans"', '500 40px "DM Sans"', '700 40px "DM Sans"'].map(f => document.fonts.load(f))).catch(() => {});
   if (room) { drawScenery(); drawClock(); drawBoard(); room.setModel('tractor'); resize(); requestAnimationFrame(frame); }
   else say('This device cannot show the 3D room, but every lecture, card and quiz still works.');
   await loadCourses(); drawPosters(); drawPlan();

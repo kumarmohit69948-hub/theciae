@@ -12,7 +12,7 @@ land.innerHTML = campusSvg(); const svg = $('svg', land);
 // ---------- the view: one scale and one offset, for the drawing and the labels ----------
 const V = { k: 1, x: 0, y: 0 }; let fit = 1, W = 0, H = 0, flying = 0, cat = '';
 pins.innerHTML = PLACES.map(p => `<a href="${esc(p.href)}" class="cm-pin cm-${p.cat}" data-at="${p.id}">${esc(p.short)}</a>`).join('');
-const pinEls = $$('.cm-pin', pins).map(el => { const p = place(el.dataset.at), top = { timetable: 46, farm: -40, library: 34, bss: 24, gate: 84, technology: 28 }[p.id] ?? 14; return { el, p, x: p.x + p.w / 2, y: p.y - p.h - p.d - top }; });
+const pinEls = $$('.cm-pin', pins).map(el => { const p = place(el.dataset.at), top = { timetable: 28, classroom: 20, farm: -40, library: 34, bss: 24, gate: 84, technology: 28 }[p.id] ?? 14; return { el, p, x: p.x + p.w / 2, y: p.y - p.h - p.d - top }; });
 function paint() {
   svg.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.k})`;
   for (const { el, x, y } of pinEls) el.style.transform = `translate(${(x * V.k + V.x).toFixed(1)}px,${(y * V.k + V.y).toFixed(1)}px) translate(-50%,-100%)`;
@@ -71,13 +71,13 @@ stage.addEventListener('click', e => {
 pins.addEventListener('focusin', e => { stage.scrollLeft = stage.scrollTop = 0; const q = pinEls.find(x => x.el === e.target); if (!q || !e.target.matches(':focus-visible')) return; const x = q.x * V.k + V.x, y = q.y * V.k + V.y; if (x < 60 || x > W - 60 || y < 90 || y > H - 30) fly({ k: V.k, x: W / 2 - q.x * V.k, y: H / 2 - q.y * V.k }, 200); });
 $('#cmChips').innerHTML = CATS.map(([id, n]) => `<button type="button" class="cm-chip cm-${id}" data-cat="${id}" aria-pressed="false">${n}</button>`).join('');
 $('#cmChips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = cat === b.dataset.cat ? '' : b.dataset.cat; $$('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === cat)); for (const { el, p } of pinEls) el.classList.toggle('dim', !!cat && p.cat !== cat); for (const g of $$('.cm-b', land)) g.classList.toggle('dim', !!cat && place(g.dataset.at).cat !== cat); });
-const clock = () => { const d = new Date(), m = d.getMinutes(), h = d.getHours() % 12 + m / 60, hand = (a, l, w) => `<path d="M600 516L${(600 + Math.sin(a) * l).toFixed(1)} ${(516 - Math.cos(a) * l).toFixed(1)}" stroke="#22352c" stroke-width="${w}" stroke-linecap="round"/>`; $('#towerHands', land).innerHTML = hand(h * Math.PI / 6, 7, 2.6) + hand(m * Math.PI / 30, 11, 1.8); };
+const clock = () => { const d = new Date(), m = d.getMinutes(), h = d.getHours() % 12 + m / 60, hand = (a, l, w) => `<path d="M600 505L${(600 + Math.sin(a) * l).toFixed(1)} ${(505 - Math.cos(a) * l).toFixed(1)}" stroke="#22352c" stroke-width="${w}" stroke-linecap="round"/>`; $('#towerHands', land).innerHTML = hand(h * Math.PI / 6, 5.5, 2.2) + hand(m * Math.PI / 30, 8.5, 1.5); };
 clock(); setInterval(clock, 30000);
 
 // ---------- where the visitor is ----------
-const FLOORS = [['g', 'Ground floor', 'Laboratories and services'], ['1', 'First floor', 'Semesters 1 to 4'], ['2', 'Second floor', 'Semesters 5 to 8'], ['3', 'Third floor', 'Electives and skill courses'], ['4', 'Fourth floor', 'M.Tech / ICAR-NET']];
+const FLOORS = [['g', 'Ground floor', 'Laboratories and services'], ['1', 'First floor', 'Semesters 1 to 4'], ['2', 'Second floor', 'Semesters 5 to 8'], ['3', 'Third floor', 'Electives and skill courses'], ['4', 'Fourth floor', 'M.Tech. and ICAR-NET']];
 const floorOf = c => c.prog === 'mtech' ? '4' : /elective|skill/i.test(c.section) ? '3' : /[1-4]$/.test(c.section) ? '1' : '2';
-const wing = c => c.prog === 'mtech' ? 'M.Tech / ICAR-NET' : /elective/i.test(c.section) ? 'Electives' : /skill/i.test(c.section) ? 'Skill courses' : c.section;
+const wing = c => c.prog === 'mtech' ? 'M.Tech. and ICAR-NET' : /elective/i.test(c.section) ? 'Electives' : /skill/i.test(c.section) ? 'Skill courses' : c.section;
 let S = {}, courses = null, lib = null, libFailed = false, labs = null, opened = 0;
 const parse = () => { const h = location.hash.slice(1); if (h === 'map') return { map: 1 }; const q = new URLSearchParams(h), at = q.get('at'); if (!place(at)) return {}; const o = { at }; for (const k of ['floor', 'room', 'l', 'from']) if (q.get(k)) o[k] = q.get(k); return o; };
 const hashOf = s => s.at ? '#' + ['at', 'floor', 'room', 'l', 'from'].filter(k => s[k]).map(k => `${k}=${encodeURIComponent(s[k])}`).join('&') : s.map ? '#map' : '';
@@ -97,17 +97,20 @@ const notesOf = c => lib.at[c.code] || [];
 // the lecture to open next: the first one with notes that is not ticked off yet
 const nextLec = c => { const done = load('theciae-progress', {})[c.code] || {}, has = new Set(notesOf(c).map(n => n.lec)), r = c.lectures.filter(l => has.has(l.n)); return r.find(l => !done[l.n]) || r[0] || null; };
 
+// inside a building the map behind it is out of reach of the keyboard; a full screen map hides the rest of the page
+const seal = full => { for (const e of [pins, $('#cmChips'), $('.cm-zoom'), $('#cmFull')]) e.inert = !inside.hidden; stage.tabIndex = inside.hidden ? 0 : -1; $$('.skip-link,.site-header,.cm-list,.site-footer').forEach(e => { e.inert = full; }); };
 function render(s, move) {
   const was = S; S = s; const p = s.at && place(s.at), full = !!(s.map || (p && phone.matches));
   root.classList.toggle('full', full); document.documentElement.classList.toggle('cm-lock', full); $('#cmFull').setAttribute('aria-expanded', full); $('#cmFull').textContent = full ? 'Close map' : 'Full map';
   measure(); if (full) stage.removeAttribute('data-embedded'); else stage.setAttribute('data-embedded', '');
   for (const { el, p: q } of pinEls) q.id === s.at ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
-  welcome.hidden = !!p; card.hidden = !p; inside.hidden = !(p && s.floor);
+  for (const g of $$('.cm-b', land)) g.classList.toggle('on', g.dataset.at === s.at);
+  welcome.hidden = !!p; card.hidden = !p; inside.hidden = !(p && s.floor); seal(full);
   if (!p) { drawRoute(null); if (was.at) { fly(home()); if (move) (pinEls.find(x => x.p.id === was.at)?.el || stage).focus({ preventScroll: true }); } return; }
   const route = s.from && place(s.from) && s.from !== s.at ? walk(place(s.from), p) : null; drawRoute(route);
   if (s.at !== was.at || s.from !== was.from || full !== !!was.fullWas) { if (route) { const xs = route.points.map(q => q[0]), ys = route.points.map(q => q[1]); showBox(Math.min(...xs) - 120, Math.min(...ys) - 170, Math.max(...xs) + 120, Math.max(...ys) + 40); } else showBox(p.x - 110, p.y - p.h - p.d - 90, p.x + p.w + 110, p.y + 80); }
   S.fullWas = full;
-  const draw = () => { if (S !== s) return; if (s.room && !s.floor && courses) { const c = courses.find(x => x.code === s.room); s.floor = c ? floorOf(c) : 'g'; inside.hidden = false; } s.room ? roomCard(p, s) : placeCard(p, s, route); if (s.floor) floorPlan(p, s, was); };
+  const draw = () => { if (S !== s) return; if (s.room && !s.floor && courses) { const c = courses.find(x => x.code === s.room); s.floor = c ? floorOf(c) : 'g'; inside.hidden = false; seal(full); } s.room ? roomCard(p, s) : placeCard(p, s, route); if (s.floor) floorPlan(p, s, was); };
   draw(); card.scrollTop = 0;
   if (move) { const h = $('h2', card); if (h) h.focus({ preventScroll: true }); say.textContent = s.room ? '' : s.floor ? `Inside ${p.name}` : p.name; }
   if (!courses && (p.cat === 'dept' || s.floor || s.room)) need().then(() => { const f = card.contains(document.activeElement); draw(); if (f) $('h2', card)?.focus({ preventScroll: true }); }).catch(() => { if (S === s) { const b = '<p>The course list did not load. Check your connection.</p><button type="button" class="button button-primary" data-act="retry">Try again</button>'; if (s.floor) $('#cmPlan').innerHTML = b; else $('.cm-count', card)?.insertAdjacentHTML('afterend', b); } });
@@ -123,7 +126,7 @@ function drawRoute(r) {
 const close = l => `<button type="button" class="cm-x" data-act="close" aria-label="${l}">×</button>`;
 function placeCard(p, s, route) {
   const d = p.cat === 'dept', mine = d && courses ? courses.filter(c => c.dept === p.id) : [], lit = lib ? mine.filter(c => notesOf(c).length) : [];
-  const count = !d ? '' : !courses ? '<p class="cm-count">Counting its rooms…</p>' : `<p class="cm-count">${libFailed ? `${mine.length} classrooms. The notes list did not load, so lights are off.` : lit.length ? `<b>${lit.length} of ${mine.length} classrooms</b> have notes ready.` : `${mine.length} classrooms, syllabus only so far. No notes yet.`}</p>`;
+  const count = !d ? '' : !courses ? '<p class="cm-count">Counting its courses…</p>' : `<p class="cm-count">${libFailed ? `${mine.length} courses. The notes list did not load.` : lit.length ? `<b>${lit.length} of ${mine.length} courses</b> have notes ready.` : `${mine.length} courses, syllabus only so far. No notes yet.`}</p>`;
   const from = PLACES.filter(x => x.id !== p.id), last = s.from || 'gate';
   const dir = p.id === 'gate' && !s.from ? '' : route ? `<section class="cm-dir"><h3>Walking from <select id="cmFrom" aria-label="Start from">${from.map(x => `<option value="${x.id}"${x.id === s.from ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></h3><ol>${route.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button type="button" class="cm-text" data-act="nodir">Hide the way</button></section>` : '';
   const acts = p.id === 'gate' ? `<button type="button" class="button button-primary" data-go="library&from=gate">Walk to the library</button><button type="button" class="button button-plain" data-go="classroom&from=gate">Walk to the lecture halls</button>`
@@ -135,12 +138,12 @@ function roomCard(p, s) {
   const c = courses.find(x => x.code === s.room); if (!c) { card.innerHTML = `${close('Close')}<h2 tabindex="-1">Room not found</h2><p>There is no course with the code ${esc(s.room)}.</p>`; return; }
   const ns = notesOf(c), done = load('theciae-progress', {})[c.code] || {}, nx = nextLec(c), whole = ns.filter(n => n.lec == null || !c.lectures.some(l => l.n === n.lec)), code = encodeURIComponent(c.code), word = c.prog === 'mtech' ? 'Topic' : 'Lecture';
   const read = (n, i = 0) => { const h = readHref(n); return `<a class="cm-text" href="${esc(h)}"${h.startsWith('view') ? '' : ' target="_blank" rel="noopener"'} aria-label="Read ${esc(n.title)}">Read${i ? ' ' + (i + 1) : ''}</a>`; };
-  const row = l => { const n = ns.filter(x => x.lec === l.n); return `<li class="${n.length ? 'lit' : ''}${String(l.n) === s.l ? ' pick' : ''}" data-l="${l.n}"><span class="cm-n">${l.n}</span><div><p>${esc(l.t)}</p>${n.length ? `<span class="cm-lacts"><a class="cm-text" href="${classHref(c.code, l.n)}" aria-label="Attend ${word.toLowerCase()} ${l.n}">Attend</a>${n.slice(0, 4).map((x, i) => read(x, i)).join('')}${done[l.n] ? '<i>Done</i>' : ''}</span>` : `<span class="cm-lacts"><i>Topic only</i></span>`}</div></li>`; };
+  const row = l => { const n = ns.filter(x => x.lec === l.n); return `<li class="${n.length ? 'lit' : ''}${String(l.n) === s.l ? ' pick' : ''}" data-l="${l.n}"><span class="cm-n">${l.n}</span><div><p>${esc(l.t)}</p>${n.length ? `<span class="cm-lacts">${n.slice(0, 4).map((x, i) => read(x, i)).join('')}<a class="cm-text" href="${classHref(c.code, l.n)}" aria-label="${word} ${l.n} in the 3D classroom">3D classroom</a>${done[l.n] ? '<i>Done</i>' : ''}</span>` : `<span class="cm-lacts"><i>Topic only</i></span>`}</div></li>`; };
   const practice = [...HANDS.filter(h => c.lectures.some(l => h.match.test(l.t)) && h.dept === c.dept).map(h => [`laboratories.html#do=${h.id}`, h.title]), ...(labs || []).filter(l => dept(c.dept).labs.includes(l.id) && c.lectures.some(x => l.match.test(x.t))).map(l => [`laboratories.html#lab=${l.id}`, l.title])].slice(0, 4);
-  const also = [lib.quiz[c.code] && [`exams.html?course=${code}`, 'Practice paper'], lib.flash[c.code] && [`reels.html?course=${code}`, 'Flashcards'], [`library.html?course=${code}`, 'In the library'], [`course/${code}.html`, 'Syllabus page']].filter(Boolean);
+  const also = [lib.quiz[c.code] && [`exams.html?course=${code}`, 'Practice paper'], (lib.flash[c.code] || lib.quiz[c.code]) && [`reels.html?course=${code}`, 'Revision cards'], [`library.html?course=${code}`, 'In the library'], [`course/${code}.html`, 'Syllabus page']].filter(Boolean);
   card.innerHTML = `${close('Leave the room')}<p class="cm-kind">${esc(c.code)} · ${esc(wing(c))}</p><h2 tabindex="-1">${esc(c.title)}</h2>
     <p class="cm-count">${ns.length ? `<b>${many(ns.length, 'note')} ready.</b>` : libFailed ? 'The notes list did not load.' : '<b>No notes yet.</b> You can read the topics, and send notes if you have them.'}</p>
-    <div class="cm-acts">${ns.length ? `<a class="button button-primary" href="${classHref(c.code, nx && nx.n)}">${nx ? `Attend ${word.toLowerCase()} ${nx.n}` : 'Enter the classroom'}</a>` : `<a class="button button-primary" href="course/${code}.html">Read the syllabus</a><a class="button button-plain" href="mailto:theciaenotes@gmail.com?subject=${encodeURIComponent(`Notes for ${c.code} ${c.title}`)}">Send notes</a>`}</div>
+    <div class="cm-acts">${ns.length ? `<a class="button button-primary" href="${classHref(c.code, nx && nx.n)}">${nx ? `3D classroom, ${word.toLowerCase()} ${nx.n}` : '3D classroom'}</a>` : `<a class="button button-primary" href="course/${code}.html">Read the syllabus</a><a class="button button-plain" href="mailto:theciaenotes@gmail.com?subject=${encodeURIComponent(`Notes for ${c.code} ${c.title}`)}">Send notes</a>`}</div>
     ${whole.length ? `<h3>Whole-course notes</h3><ul class="cm-whole">${whole.map(n => `<li><span>${esc(n.title)}</span>${read(n, 0)}</li>`).join('')}</ul>` : ''}
     ${c.lectures.length ? `<h3>${word}s</h3><ol class="cm-lecs">${c.lectures.map(row).join('')}</ol>` : ''}
     ${practice.length ? `<h3>Practicals for this course</h3><ul class="cm-links">${practice.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>` : ''}
@@ -158,13 +161,13 @@ function plans(p) { // [corridor name, rooms] for one floor
   const d = p.cat === 'dept' && dept(p.id), f = S.floor;
   if (d && f !== 'g') { const list = courses.filter(c => c.dept === d.id && floorOf(c) === f), by = new Map(); for (const c of list) { const w = wing(c); if (!by.has(w)) by.set(w, []); by.get(w).push(c); } return [...by].map(([w, cs]) => [w, cs.sort((a, b) => !notesOf(a).length - !notesOf(b).length).map(c => courseRoom(c, f, p.id))]); }
   if (d) return [['Laboratories', [...HANDS.filter(h => h.dept === d.id).map(handRoom), ...d.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]], ['Field, workshop and technology', d.more.map(([h, t]) => roomLink(h, t, h.startsWith('farm') ? 'On the farm' : h.startsWith('workshop') ? 'In the workshop' : 'Technology centre', true))],
-    ['Services', [roomLink(`library.html?view=books&dept=${d.id}`, 'Department book shelf', 'Free books to borrow', true), roomLink(`library.html?dept=${d.id}`, 'Department notes', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id)) ? 'PDF notes' : 'No notes yet', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id))), roomLink('exams.html', 'Exam room', 'Practice papers', true)]]];
+    ['Services', [roomLink(`library.html?view=books&dept=${d.id}`, 'Books', 'Free to read', true), roomLink(`library.html?dept=${d.id}`, 'Notes', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id)) ? 'PDF notes' : 'No notes yet', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id))), roomLink('exams.html', 'Practice papers', 'Timed, with review', true)]]];
   if (p.id === 'classroom') return DEPTS.map(x => [x.name, courses.filter(c => c.dept === x.id && notesOf(c).length).map(c => courseRoom(c, 'g', 'classroom'))]);
   if (p.id === 'laboratories') return DEPTS.map(x => [x.name, [...HANDS.filter(h => h.dept === x.id).map(handRoom), ...x.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]]);
-  if (p.id === 'library') return [['Book stacks', DEPTS.map(x => roomLink(`library.html?view=books&dept=${x.id}`, x.short, 'Free books to borrow', true))], ['Reading hall', [roomLink('library.html?view=desk', 'My desk', 'Borrowed books and saved notes', true), roomLink('library.html', 'Class notes', `${lib.notes.length || 'PDF'} notes to read`, true), roomLink('reels.html', 'Study reels', 'Short revision cards', true)]]];
+  if (p.id === 'library') return [['Books', DEPTS.map(x => roomLink(`library.html?view=books&dept=${x.id}`, x.short, 'Free books', true))], ['Reading hall', [roomLink('library.html?view=desk', 'Saved', 'Your saved books and notes', true), roomLink('library.html', 'Notes', `${lib.notes.length || 'PDF'} notes to read`, true), roomLink('reels.html', 'Revision cards', 'Short cards to swipe', true)]]];
   if (p.id === 'exams') return [['Exam halls', [roomLink('exams.html', 'Practice papers', 'Timed, with review', true), roomLink('index.html#quizzes', 'Quick quiz corner', 'Five questions each', true)]]];
   if (p.id === 'timetable') return [['Clock tower', [roomLink('timetable.html', 'My timetable', 'A suggested week', true)]]];
-  if (p.id === 'notices') return [['Careers office', [roomLink('notices.html', 'Openings directory', 'Official recruitment pages', true), roomLink('links.html', 'Resource desk', 'Societies, journals, universities', true)]]];
+  if (p.id === 'notices') return [['Jobs', [roomLink('notices.html', 'Jobs and fellowships', 'Official recruitment pages', true), roomLink('links.html', 'Useful links', 'Societies, journals, universities', true)]]];
   if (p.id === 'technology') return [['Demonstration rooms', moreFor('technology').map(([h, t]) => roomLink(h, t, 'Try it', true))]];
   if (p.id === 'workshop') return [['Machine shop', moreFor('workshop').map(([h, t]) => roomLink(h, t, 'At the machine', true))]];
   if (p.id === 'farm') return [['Field stations', moreFor('farm').map(([h, t]) => roomLink(h, t, 'In the field', true))]];
@@ -222,10 +225,10 @@ const shut = () => { hits.hidden = true; box.setAttribute('aria-expanded', 'fals
 function list() {
   const q = box.value.trim(); if (!q) return shut(); if (!index) { hits.innerHTML = '<li class="cm-none">Looking…</li>'; hits.hidden = false; return; }
   found = look(q); cur = -1; box.removeAttribute('aria-activedescendant');
-  hits.innerHTML = found.map((h, i) => `<li role="option" id="cmHit${i}" data-i="${i}" aria-selected="false"><b>${esc(h.title)}</b><span>${esc(h.kind)} · ${esc(h.sub)}</span></li>`).join('') + `<li role="option" id="cmHit${found.length}" data-i="${found.length}" aria-selected="false" class="cm-all"><b>${found.length ? 'See every match in the course directory' : 'Nothing on campus matches. Look in the course directory'}</b></li>`;
+  hits.innerHTML = found.map((h, i) => `<li role="option" id="cmHit${i}" data-i="${i}" aria-selected="false"><b>${esc(h.title)}</b><span>${esc(h.kind)} · ${esc(h.sub)}</span></li>`).join('') + `<li role="option" id="cmHit${found.length}" data-i="${found.length}" aria-selected="false" class="cm-all"><b>${found.length ? 'See every matching course' : 'No match here. Search all courses'}</b></li>`;
   hits.hidden = false; box.setAttribute('aria-expanded', 'true');
 }
-function choose(i) { const h = found[i]; shut(); if (!h) { const s = $('#searchInput'); if (s) { s.value = box.value; s.dispatchEvent(new Event('input', { bubbles: true })); } if (S.at || S.map) go({}, { quiet: true }); requestAnimationFrame(() => $('#resources').scrollIntoView()); return; } if (typeof h.to === 'string') { location.href = h.to; return; } box.blur(); go(h.to); }
+function choose(i) { const h = found[i]; shut(); if (!h) { if (!$('#resources')) { location.href = 'index.html?q=' + encodeURIComponent(box.value.trim()) + '#search'; return; } const s = $('#searchInput'); if (s) { s.value = box.value; s.dispatchEvent(new Event('input', { bubbles: true })); } if (S.at || S.map) go({}, { quiet: true }); requestAnimationFrame(() => $('#resources').scrollIntoView()); return; } if (typeof h.to === 'string') { location.href = h.to; return; } box.blur(); go(h.to); }
 let wait; box.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { list(); if (!index) buildIndex().then(list).catch(() => { hits.innerHTML = '<li class="cm-none">Search did not load. Check your connection.</li>'; }); }, 90); });
 box.addEventListener('focus', () => { buildIndex().catch(() => {}); if (box.value) list(); });
 box.addEventListener('keydown', e => {

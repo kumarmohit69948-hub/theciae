@@ -10,15 +10,18 @@
     <link rel="canonical" href="https://theciae.com/campus3d.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="campus3d.css" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Walk the campus in 3D | theciae" /><meta property="og:description" content="Walk, ride a motorcycle or drive a 4x4 or a tractor round an online agricultural engineering campus in 3D, and go in at any door: departments, library, laboratories and farm." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/campus3d.html" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="c3">
-    <canvas id="view" tabindex="0" aria-label="The campus in 3D. Arrow keys or W A S D to move, E to go in or get on."></canvas>
+    <canvas id="view" tabindex="-1" aria-label="The campus in 3D. Arrow keys or W A S D to move, E to go in or get on."></canvas>
     <main id="start" class="c3-start">
       <div class="c3-sheet">
-        <a class="c3-brand" href="index.html"><span aria-hidden="true">✦</span> theciae</a>
+        <a class="c3-brand" href="index.html">theciae</a>
         <h1>Walk the campus in 3D</h1>
         <p>Walk, cycle, or take the motorcycle, the 4x4, the SUV or the tractor. See farm machinery up close in the farm yard. Go in at any door to reach its lectures, books and practicals.</p>
         <fieldset class="c3-me"><legend>Your student</legend>
@@ -28,17 +31,18 @@
         </fieldset>
         <button type="button" class="button button-primary" id="go">Enter the campus</button>
         <p class="c3-load" id="load" role="status">Downloads about 0.25 MB.</p>
-        <p class="c3-alt"><a class="cg-link" href="index.html">Use the flat map instead</a>. Every place on campus is there too.</p>
-        <p class="c3-legal">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
+        <p class="c3-touch">On a phone, drag the left side of the screen to walk and the right side to look round.</p>
+        <p class="c3-alt"><a class="cg-link" href="map.html">Use the flat map instead</a>. Every place on campus is there too.</p>
+        <p class="c3-legal">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification. <a class="cg-link" href="legal.html">Privacy and terms</a></p>
       </div>
     </main>
     <div id="hud" class="c3-hud" hidden>
       <div class="c3-map"><canvas id="mini" width="320" height="320" role="img" aria-label="Small map around you"></canvas><p id="where"></p></div>
       <div class="c3-top">
         <button type="button" id="places">Find a place</button>
-        <button type="button" id="clock" aria-label="Change the time of day">Time: now</button>
+        <button type="button" id="clock" title="Change the time of day">Time: now</button>
         <button type="button" id="help">Help</button>
-        <a href="index.html" id="exit">Leave</a>
+        <a href="map.html" id="exit">Leave</a>
       </div>
       <p class="c3-goal" id="goal" hidden><span id="goalText"></span><button type="button" id="goalOff" aria-label="Stop the directions">×</button></p>
       <button type="button" class="c3-act" id="act" hidden></button>
@@ -47,13 +51,13 @@
       <div class="c3-pedals" aria-hidden="true"><button type="button" tabindex="-1" id="brake">Brake</button><button type="button" tabindex="-1" id="gas">Go</button></div>
       <p class="cg-vh" id="say" role="status"></p>
     </div>
-    <dialog id="placesBox" class="c3-box"><form method="dialog"><h2>Where do you want to go?</h2><button class="c3-x" aria-label="Close">×</button></form><div id="placeList"></div></dialog>
-    <dialog id="helpBox" class="c3-box"><form method="dialog"><h2>How to move</h2><button class="c3-x" aria-label="Close">×</button></form>
+    <dialog id="placesBox" class="c3-box" aria-labelledby="placesH"><form method="dialog"><h2 id="placesH">Where do you want to go?</h2><button class="c3-x" aria-label="Close">×</button></form><div id="placeList"></div></dialog>
+    <dialog id="helpBox" class="c3-box" aria-labelledby="helpH"><form method="dialog"><h2 id="helpH">How to move</h2><button class="c3-x" aria-label="Close">×</button></form>
       <dl class="c3-keys"><dt>Walk or drive</dt><dd><b>W A S D</b> or arrow keys. On a phone, drag on the left side.</dd><dt>Run</dt><dd>Hold <b>Shift</b>. On a phone, push the stick to its edge.</dd><dt>Look round</dt><dd>Drag with the mouse, or <b>Q</b> and <b>X</b>. On a phone, drag on the right side.</dd><dt>Go in, get on, get off</dt><dd><b>E</b>, or tap the green button.</dd><dt>Stuck?</dt><dd><b>R</b> puts you back on the nearest road. <button type="button" class="cg-link" id="unstick">Do it now</button></dd></dl>
       <label class="c3-q">Picture quality <select id="quality"><option value="auto">Automatic</option><option value="0">Lowest</option><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label>
     </dialog>
     <dialog id="machineBox" class="c3-box" aria-labelledby="machineName"><form method="dialog"><h2 id="machineName"></h2><button class="c3-x" aria-label="Close">×</button></form><div id="machineText"></div></dialog>
-    <noscript><p class="c3-sheet">The 3D campus needs JavaScript. The <a href="index.html">front page</a> has every department and lecture.</p></noscript>
+    <noscript><p class="c3-sheet">The 3D campus needs JavaScript. The <a href="map.html">campus map</a> has every department and lecture.</p></noscript>
     <script type="module" src="campus3d.js"></script>
   </body>
 </html>

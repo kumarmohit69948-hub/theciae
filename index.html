@@ -3,206 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>// the map has its own page now; old map links go straight there
+      (function(){function f(){if(/^#(at=|map$|campus$)/.test(location.hash))location.replace('map.html'+(location.hash==='#campus'?'':location.hash))}f();addEventListener('hashchange',f)})();</script>
     <meta name="description" content="Free agricultural engineering notes, B.Tech syllabus, ICAR-NET prep, virtual labs and practice papers on an online campus. Independent; awards no degrees." />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#14503a" />
+    <meta name="theme-color" content="#10362b" />
     <link rel="canonical" href="https://theciae.com/" />
     <title>Agricultural Engineering Notes, Syllabus &amp; NET | theciae</title>
-    <meta property="og:title" content="Agricultural Engineering Notes, Syllabus &amp; NET | theciae" />
-    <meta property="og:description" content="Notes, syllabus, 3D classroom, virtual labs, library and practice papers for agricultural engineering students. Free." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://theciae.com/" />
+    <link rel="preload" as="image" href="assets/story-tall.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/story-wide.webp" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="college.css" />
-    <link rel="stylesheet" href="campus-map.css" />
+    <link rel="stylesheet" href="story.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"theciae","alternateName":"The Concept in Agricultural Engineering","url":"https://theciae.com/","inLanguage":"en-IN"},{"@type":"Organization","name":"theciae","url":"https://theciae.com/","logo":"https://theciae.com/assets/icon.svg","email":"theciaenotes@gmail.com"}]}</script>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Agricultural Engineering Notes, Syllabus &amp; NET | theciae" /><meta property="og:description" content="Free agricultural engineering notes, B.Tech syllabus, ICAR-NET prep, virtual labs and practice papers on an online campus. Independent; awards no degrees." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#resources">Skip to the course directory</a>
+    <a class="skip-link" href="#resources">Skip to the notes</a>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="The Concept in Agricultural Engineering home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <a class="brand" href="#home" aria-label="theciae.com home"><span class="brand-mark"></span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="#resources">Notes</a><a href="laboratories.html">Labs</a><a href="exams.html">Practice papers</a><a href="map.html">Campus</a><a href="notices.html">Jobs</a></nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <a class="header-search" id="headerSearch" href="#search" aria-label="Search courses and topics"><span aria-hidden="true">⌕</span><b>Search</b></a>
     </header>
 
     <main id="home">
-      <section class="cm" id="campus" aria-label="Campus">
-        <div class="cm-side" id="search">
-          <form class="cm-find" id="introSearch" role="search">
-            <label class="search"><span aria-hidden="true">⌕</span><input id="introQuery" type="search" role="combobox" aria-expanded="false" aria-controls="cmHits" aria-autocomplete="list" placeholder="Building, course or lecture" aria-label="Search the campus: buildings, courses, lectures and practicals" autocomplete="off" enterkeyhint="search" /></label>
-            <ul id="cmHits" role="listbox" aria-label="Search results" hidden></ul>
-          </form>
-          <div id="cmWelcome">
-            <h1>An agricultural engineering college, open online to everyone</h1>
-            <p class="cm-lede">Pick a building on the map and go inside. Attend a lecture, do a practical or borrow a book. It is all free.</p>
-            <p class="cm-enter"><a class="button button-primary" href="campus3d.html">Enter in 3D</a><span>Walk, cycle or drive round the campus.</span></p>
-            <aside class="today" id="today" aria-labelledby="todayH"><h2 id="todayH">Today on campus</h2><div id="todayBody"><p>Your next class shows here once you choose a semester in the <a href="timetable.html">timetable</a>.</p></div></aside>
-            <p class="cm-legal">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
-          </div>
-          <div id="cmCard" class="cm-card" hidden></div>
+      <section class="story" id="story" aria-label="From field to lab">
+        <div class="st-stage" id="stStage" aria-hidden="true"><div class="st-dark" id="stDark"></div></div>
+        <div class="st-tools"><a class="st-btn" href="#resources">Skip to notes</a><button type="button" class="st-btn" id="stCalm" hidden>Pause motion</button></div>
+        <nav class="st-dots" id="stDots" aria-label="Parts of the story"><a href="#s-drop"><span>Drop</span></a><a href="#s-field"><span>Field</span></a><a href="#s-water"><span>Water</span></a><a href="#s-machine"><span>Machine</span></a><a href="#s-lab"><span>Lab</span></a><a href="#s-campus"><span>Campus</span></a></nav>
+        <div class="st-text">
+          <section class="st-part" id="s-drop"><div class="st-card">
+            <h1>Free agricultural engineering notes</h1>
+            <p>Syllabus, virtual labs and ICAR-NET practice papers. Scroll to follow one drop of water from the field to the lab.</p>
+            <div class="st-go"><a class="main" href="#resources">Find my notes</a><a href="map.html">Open the campus map</a></div>
+          </div></section>
+          <section class="st-part" id="s-field"><div class="st-card">
+            <h2>A field is an engineered system.</h2>
+            <p>Soil, slope, water, crop and machine have to be worked out together.</p>
+            <a class="st-more" href="departments.html">See the departments</a>
+          </div></section>
+          <section class="st-part" id="s-water"><div class="st-card">
+            <h2>Move water with purpose.</h2>
+            <p>Learn how water is stored, carried by canal, measured and spread on the field.</p>
+            <div class="st-try" data-three hidden><label for="stGate">Open the gate <output id="stGateOut">a little</output></label><input type="range" id="stGate" min="0" max="100" value="35" /></div>
+            <a class="st-more" href="map.html#at=ide">Irrigation and Drainage</a>
+          </div></section>
+          <section class="st-part" id="s-machine"><div class="st-card">
+            <h2 id="stMach">Sow every row at the right depth.</h2>
+            <p id="stDoes">A seed drill opens furrows and drops metered seed at a set depth in evenly spaced rows, so it needs less seed than broadcasting.</p>
+            <div class="st-try" data-three hidden><div class="st-pick" id="stPick" role="group" aria-label="Choose a machine"><button type="button" class="st-btn" data-m="drill" aria-pressed="true">Seed drill</button><button type="button" class="st-btn" data-m="plough" aria-pressed="false">Plough</button><button type="button" class="st-btn" data-m="rotavator" aria-pressed="false">Rotavator</button></div>
+            <label for="stTurn">Turn the machine</label><input type="range" id="stTurn" min="-180" max="180" value="0" /></div>
+            <a class="st-more" href="laboratories.html#do=seedrate">Calibrate a seed drill yourself</a>
+          </div></section>
+          <section class="st-part" id="s-lab"><div class="st-card">
+            <h2>Then measure the flow yourself.</h2>
+            <p>Take the readings. Do the calculation. Check your answer.</p>
+            <div class="st-try" data-three hidden><label for="stValve">Open the inlet valve <output id="stFlow"></output></label><input type="range" id="stValve" min="0" max="100" value="55" /></div>
+            <a class="st-more" href="laboratories.html#do=vnotch">Do this practical</a>
+          </div></section>
+          <section class="st-part" id="s-campus"><div class="st-card">
+            <h2>Now find your subject.</h2>
+            <ul class="st-doors"><li><a href="#resources">Notes and syllabus</a></li><li><a href="laboratories.html">Laboratories</a></li><li><a href="library.html">Library</a></li><li><a href="exams.html">Practice papers</a></li><li><a href="classroom.html">3D classroom</a></li><li><a href="campus3d.html">Walk the campus in 3D</a></li></ul>
+            <p class="st-legal">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+          </div></section>
         </div>
-        <div class="cm-stage" id="cmStage" tabindex="0" role="group" aria-label="Campus map. Arrow keys move it, plus and minus zoom, Tab goes from building to building." data-embedded>
-          <div id="cmLand" aria-hidden="true"></div>
-          <nav id="cmPins" aria-label="Buildings on the map"></nav>
-          <div class="cm-ui cm-chips" id="cmChips" role="group" aria-label="Highlight on the map"></div>
-          <div class="cm-ui cm-zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" aria-label="Show the whole campus">⤢</button></div>
-          <button type="button" class="cm-ui cm-full" id="cmFull" aria-expanded="false">Full map</button>
-          <div class="cm-inside" id="cmInside" hidden><div class="cm-sign"><h2 id="cmSign"></h2><button type="button" class="cm-out" data-act="out">Go outside</button></div><div class="cm-build"><div id="cmLift" class="cm-lift" role="group" aria-label="Lift: choose a floor"></div><div id="cmPlan" class="cm-plan"></div></div></div>
-        </div>
-        <p id="cmSay" class="cg-vh" role="status"></p>
-        <noscript><p class="cm-nojs">The map needs JavaScript. Every building is also listed below.</p></noscript>
-      </section>
-
-      <section class="cm-list" aria-labelledby="listH">
-        <h2 id="listH">Every building as a list</h2>
-        <ul class="rooms"><li><a href="departments.html"><b>Departments</b><span>Six departments with their courses, labs and practice papers</span></a></li><li><a href="classroom.html"><b>3D classroom</b><span>Attend a lecture with questions, doubts and practicals</span></a></li><li><a href="laboratories.html"><b>Laboratories</b><span>Handle the apparatus yourself, or explore with sliders</span></a></li><li><a href="library.html"><b>Library</b><span>Borrow free books and search every PDF note</span></a></li><li><a href="exams.html"><b>Exam cell</b><span>Timed practice papers with marks and review</span></a></li><li><a href="timetable.html"><b>Timetable</b><span>A suggested week for your semester</span></a></li><li><a href="farm.html"><b>Instructional farm</b><span>Calibrate a seed drill and plan the season</span></a></li><li><a href="workshop.html"><b>Workshop</b><span>Lathe, drilling, welding and safety checks</span></a></li><li><a href="technology.html"><b>Technology centre</b><span>Drones, sensors, solar and what is really in use</span></a></li><li><a href="notices.html"><b>Careers office</b><span>Official recruitment and exam pages</span></a></li></ul>
-      </section>
-
-      <section class="intro">
-        <div class="intro-panel">
-          <h2 class="start-title">Go straight to</h2>
-          <div class="start-grid">
-            <div class="start-col">
-              <h3>M.Tech / ICAR-NET syllabus</h3>
-              <div class="start-links start-stack">
-                <button type="button" data-route="net" data-v="FMPE">Farm Machinery &amp; Power</button>
-                <button type="button" data-route="net" data-v="ASPE">Structures &amp; Process Engg.</button>
-                <button type="button" data-route="net" data-v="SWCE">Soil &amp; Water Conservation</button>
-                <button type="button" data-route="net" data-v="IDE">Irrigation &amp; Drainage</button>
-                <button type="button" data-route="net" data-v="REE">Renewable Energy</button>
-              </div>
-            </div>
-            <div class="start-col">
-              <h3>Practise</h3>
-              <div class="start-links start-stack"><a href="reels.html">Study reels</a><a href="#quizzes">Quiz corner</a><a href="#tools">Calculators</a><a href="exams.html">Practice papers</a><a href="app.html">Study app</a></div>
-            </div>
-            <div class="start-col">
-              <h3>Careers and links</h3>
-              <div class="start-links start-stack"><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="syllabus.html">Course index A–Z</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="intro-feature">
-          <article class="feature-card" id="newsCard" hidden aria-labelledby="newsH">
-            <p class="fc-h" id="newsH"><span class="np-dot" aria-hidden="true"></span>In the news</p>
-            <ul class="fc-list" id="npList"></ul>
-            <p class="fc-foot">Headlines via Google News · updated hourly</p>
-          </article>
-          <article class="feature-card" id="freshCard" aria-labelledby="freshH">
-            <p class="fc-h" id="freshH">New on theciae</p>
-            <ul class="fc-list" id="freshList"><li class="fc-empty">Loading the latest notes…</li></ul>
-            <a class="fc-more" href="#resources">Browse the course directory →</a>
-          </article>
-          <article class="feature-card" id="openCard" aria-labelledby="openH">
-            <p class="fc-h" id="openH">Openings on official sites</p>
-            <ul class="fc-list" id="openList">
-              <li><a href="https://www.asrb.org.in" target="_blank" rel="noopener">ASRB<span>ICAR-NET, ARS, SMS and STO notifications</span></a></li>
-              <li><a href="https://exams.nta.nic.in/icar/" target="_blank" rel="noopener">NTA · ICAR<span>AIEEA (PG) and AICE-JRF/SRF entrance exams</span></a></li>
-              <li><a href="https://ciae.res.in/announcements.html" target="_blank" rel="noopener">ICAR-CIAE, Bhopal<span>Young Professional, JRF and SRF walk-ins</span></a></li>
-              <li><a href="https://www.iari.res.in/bms/announcements/jobs.php" target="_blank" rel="noopener">ICAR-IARI, New Delhi<span>Every contractual post with its last date</span></a></li>
-            </ul>
-            <a class="fc-more" href="notices.html">All openings →</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="figures" aria-label="theciae at a glance">
-        <div><strong id="figCourses">175</strong><span>courses &amp; NET units mapped</span></div>
-        <div><strong id="figNotes">—</strong><span>PDF notes to read</span></div>
-        <div><strong id="figQuiz">—</strong><span>quiz banks</span></div>
-        <div><strong id="figCards">—</strong><span>flashcard decks</span></div>
-        <div><strong>8 + 5</strong><span>semesters · NET disciplines</span></div>
       </section>
 
       <section class="section directory" id="resources">
-        <div class="section-heading"><div><p class="eyebrow">COURSE DIRECTORY</p><h2>Every course, lecture and unit</h2></div><p>The B.Tech. curriculum (ICAR 6th Deans' Committee) and the ICAR-NET syllabus. Open a course to read its notes.</p></div>
-        <div class="dir-bar">
-          <div class="prog-tabs" id="progTabs"><button class="prog-tab active" data-prog="btech">B.Tech. syllabus</button><button class="prog-tab" data-prog="mtech">M.Tech / ICAR-NET</button></div>
-          <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search courses, lectures, topics…" aria-label="Search the course directory" /></label>
+        <div class="section-heading"><h2>Find your notes</h2><p>The B.Tech. syllabus (ICAR Sixth Deans’ Committee) and the <span class="nb">ICAR-NET</span> units. Open a course to read its notes.</p></div>
+        <div class="find-top"><aside class="today" id="today" aria-labelledby="todayH"><img class="today-pic" src="assets/pic-field.webp" alt="" width="1600" height="716" loading="lazy" /><h2 id="todayH">Start where you are</h2><div id="todayBody"><p>Choose your semester below, or in the <a href="timetable.html">timetable</a>.</p></div></aside>
+          <article class="feature-card" id="freshCard" aria-labelledby="freshH">
+            <h3 class="fc-h" id="freshH">New on theciae</h3>
+            <ul class="fc-list" id="freshList" aria-live="polite"><li class="fc-empty">Loading the latest notes…</li></ul>
+            <a class="fc-more" href="library.html">All notes in the library</a>
+          </article>
         </div>
-        <div class="disc-tabs" id="discTabs" hidden></div>
-        <div class="sem-pills" id="semPills"></div>
+        <div class="dir-bar" id="courses">
+          <div class="prog-tabs" id="progTabs" role="group" aria-label="Programme"><button class="prog-tab active" data-prog="btech" aria-pressed="true">B.Tech.</button><button class="prog-tab" data-prog="mtech" aria-pressed="false">M.Tech. and ICAR-NET</button></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Course, code or topic" aria-label="Search courses and topics" /></label>
+          <label class="dir-only"><input type="checkbox" id="onlyNotes" /> Only courses with notes</label>
+        </div>
+        <div class="disc-tabs" id="discTabs" role="group" aria-label="Discipline" hidden></div>
+        <div class="sem-pills" id="semPills" role="group" aria-label="Semester"></div>
         <div id="streakStrip" class="streak-strip" hidden></div>
-        <p class="dir-summary" id="dirSummary" hidden></p>
-        <div class="course-list" id="courseGrid"><p class="empty-state">Loading syllabus…</p></div>
-        <p class="empty-state" id="emptyState" hidden>No matching courses yet. Try another search.</p>
+        <p class="dir-summary" id="filesNote" role="status" hidden></p>
+        <p class="dir-summary" id="dirSummary" role="status" hidden></p>
+        <div class="course-list" id="courseGrid"><p class="empty-state">Loading the courses… You can also open the <a href="syllabus.html">full syllabus</a>, or a subject for M.Tech. and ICAR-NET: <a href="course/FMPE-U1.html">Farm Machinery and Power</a>, <a href="course/ASPE-U1.html">Agricultural Structures and Process Engineering</a>, <a href="course/SWCE-501.html">Soil and Water Conservation</a>, <a href="course/IDE-501.html">Irrigation and Drainage</a>, <a href="course/REE-501.html">Renewable Energy</a>.</p></div>
+        <div class="empty-state" id="emptyState" role="status" hidden></div>
       </section>
 
       <section class="section quiz-section" id="quizzes">
-        <div><p class="eyebrow">TEST YOURSELF</p><h2>Quick quiz corner</h2><p>Small quizzes to sharpen concepts before your next class or exam. Each course with a quiz bank also has its own practice quiz.</p><div class="quiz-list"><button class="quiz-option active" data-quiz="irrigation"><span>01</span> Irrigation basics <b>5 questions</b></button><button class="quiz-option" data-quiz="soil"><span>02</span> Soil mechanics <b>5 questions</b></button><button class="quiz-option" data-quiz="machinery"><span>03</span> Farm machinery <b>5 questions</b></button><button class="quiz-option" data-quiz="energy"><span>04</span> Renewable energy <b>5 questions</b></button><button class="quiz-option" data-quiz="food"><span>05</span> Food processing <b>5 questions</b></button><button class="quiz-option" data-quiz="surveying"><span>06</span> Surveying <b>5 questions</b></button></div></div>
-        <div class="quiz-card"><div class="quiz-progress"><span id="quizLabel">IRRIGATION BASICS</span><span id="questionNumber">1 / 5</span></div><div class="progress"><i id="progressBar"></i></div><h3 id="questionText"></h3><div class="answers" id="answers"></div><p id="quizFeedback" class="quiz-feedback"></p><button class="button button-primary" id="nextQuestion" disabled>Check answer</button></div>
+        <div><h2>Quick quizzes</h2><p>Five questions on a subject. A course that has notes may also have its own practice quiz: open the course to find it.</p><div class="quiz-list"><button class="quiz-option active" data-quiz="irrigation" aria-pressed="true">Irrigation basics</button><button class="quiz-option" data-quiz="soil" aria-pressed="false">Soil basics</button><button class="quiz-option" data-quiz="machinery" aria-pressed="false">Farm machinery</button><button class="quiz-option" data-quiz="energy" aria-pressed="false">Renewable energy</button><button class="quiz-option" data-quiz="food" aria-pressed="false">Food processing</button><button class="quiz-option" data-quiz="surveying" aria-pressed="false">Surveying</button></div></div>
+        <div class="quiz-card"><div class="quiz-progress"><span id="quizLabel">Irrigation basics</span><span id="questionNumber">1 / 5</span></div><div class="progress"><i id="progressBar"></i></div><h3 id="questionText"></h3><div class="answers" id="answers"></div><p id="quizFeedback" class="quiz-feedback" role="status"></p><button class="button button-primary" id="nextQuestion" disabled>Check answer</button></div>
       </section>
 
       <section class="section tools-section" id="tools">
-        <div class="section-heading"><div><p class="eyebrow">FIELD-READY TOOLS</p><h2>Quick calculators</h2></div><p>Handy engineering calculators for classes, labs and field work.</p></div>
+        <div class="section-heading"><h2>Quick calculators</h2><p>Check a class problem or a first field estimate.</p></div>
         <div class="tools-grid">
-          <div class="tool-card"><h3>💧 Drip irrigation requirement</h3><p>Daily water need per plant.</p>
+          <div class="tool-card"><h3>Drip irrigation requirement</h3><p>Daily water need per plant.</p>
             <label>Reference ET₀ (mm/day)<input type="number" id="dripEto" value="5" step="0.1" min="0" /></label>
             <label>Crop coefficient K꜀<input type="number" id="dripKc" value="0.8" step="0.05" min="0" /></label>
             <label>Plant spacing (m)<input type="number" id="dripSp" value="1" step="0.1" min="0" /></label>
             <label>Row spacing (m)<input type="number" id="dripSr" value="1.5" step="0.1" min="0" /></label>
-            <div class="tool-result" id="dripOut"></div></div>
-          <div class="tool-card"><h3>⚙️ Pump power</h3><p>Power needed to lift water.</p>
+            <div class="tool-result" id="dripOut" role="status"></div></div>
+          <div class="tool-card"><h3>Pump power</h3><p>Power needed to lift water.</p>
             <label>Discharge Q (litres/second)<input type="number" id="pumpQ" value="10" step="0.5" min="0" /></label>
             <label>Total head H (m)<input type="number" id="pumpH" value="20" step="1" min="0" /></label>
             <label>Pump efficiency (%)<input type="number" id="pumpEff" value="60" step="1" min="1" max="100" /></label>
-            <div class="tool-result" id="pumpOut"></div></div>
-          <div class="tool-card"><h3>🌱 Seed rate</h3><p>Seed needed per hectare.</p>
+            <div class="tool-result" id="pumpOut" role="status"></div></div>
+          <div class="tool-card"><h3>Seed rate</h3><p>Seed needed per hectare.</p>
             <label>Target plant population (per ha)<input type="number" id="seedPop" value="33333" step="100" min="0" /></label>
             <label>1000-seed weight (g)<input type="number" id="seedTgw" value="300" step="1" min="0" /></label>
             <label>Germination (%)<input type="number" id="seedGerm" value="90" step="1" min="1" max="100" /></label>
             <label>Purity (%)<input type="number" id="seedPur" value="98" step="1" min="1" max="100" /></label>
-            <div class="tool-result" id="seedOut"></div></div>
+            <div class="tool-result" id="seedOut" role="status"></div></div>
         </div>
-        <p class="syl-hint">Estimates for study and preliminary design — verify with your course methods for real projects.</p>
+        <p class="syl-hint">These are estimates for study. Check a real design with your course method.</p>
       </section>
 
-      <section class="cta" id="about"><div><p class="eyebrow">ABOUT THECIAE</p><h2>Notes by students, for students.</h2><p>theciae is a free, independent study hub for agricultural engineering. Have original notes, lab work or open resources? Email them and we'll add them for the next student — please send only material you created or that is free to share.</p></div><a class="button button-dark" href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae&body=Course%2Fsubject%3A%20%0AWhat%20the%20notes%20cover%3A%20%0A(attach%20your%20files%20to%20this%20email)">Email your notes <span>→</span></a></section>
+      <section class="cta" id="about"><div><h2>About theciae</h2><p>The Concept in Agricultural Engineering is a free, independent study website for agricultural engineering students in India. You can read every note without an account.</p><p>Have notes, lab work or open resources of your own? Email them for the next student. Please send only material you made yourself or that is free to share.</p></div><a class="button button-dark" href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae&body=Course%2Fsubject%3A%20%0AWhat%20the%20notes%20cover%3A%20%0A(attach%20your%20files%20to%20this%20email)">Email your notes</a></section>
     </main>
     <footer class="site-footer">
-      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
       <div class="footer-grid footer-campus">
-        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
-        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
-        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
-        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="index.html#resources">Notes</a><a href="syllabus.html">Syllabus</a><a href="departments.html">Departments</a><a href="library.html">Library</a><a href="classroom.html">3D classroom</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="exams.html">Practice papers</a><a href="index.html#quizzes">Quick quizzes</a><a href="reels.html">Revision cards</a><a href="index.html#tools">Calculators</a><a href="farm.html">Farm practicals</a><a href="workshop.html">Workshop practicals</a><a href="technology.html">Farm technology</a></nav>
+        <nav class="footer-col" aria-label="More"><h4>More</h4><a href="map.html">Campus map</a><a href="campus3d.html">Walk the campus in 3D</a><a href="notices.html">Jobs and fellowships</a><a href="links.html">Useful links</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Send us your notes</a></nav>
+        <div class="footer-col"><h4>Which syllabus</h4><p class="footer-fine">B.Tech. courses follow the ICAR Sixth Deans’ Committee syllabus. FMPE and ASPE units follow ICAR-NET. SWCE, IDE and REE units are M.Tech. courses.</p></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+      <p class="footer-note">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span><span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#copyright">Copyright</a> · <a href="legal.html#contact">Contact</a></span></div>
     </footer>
 
-    <dialog id="uploadDialog"><form id="uploadForm"><div class="modal-heading"><div><p class="eyebrow">ADMIN AREA</p><h2>Add a resource</h2></div><button type="button" class="close" id="closeUpload" aria-label="Close">×</button></div><p class="modal-note">Uploads commit straight to the GitHub repository and appear on the site right away. Files up to ~3 MB here — for bigger files use GitHub's own upload page.</p><div class="form-grid"><label class="wide">Course<select required name="course" id="upCourse"><option value="">Loading courses…</option></select></label><label class="wide">Lecture<select name="lecture" id="upLecture"><option value="">— course level (no specific lecture) —</option></select></label><label class="wide" id="dropZone">Choose files — or drag &amp; drop them here<input required name="file" id="upFile" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.json" /><small>PDF, DOCX, PPTX, XLSX, JPG, PNG, ZIP or JSON · up to ~3 MB each · select many at once</small></label><label class="wide">Admin password<input required name="password" type="password" autocomplete="off" placeholder="Only the site owner can upload" /></label></div><div class="form-actions"><button type="button" class="button button-plain" id="cancelUpload">Cancel</button><button class="button button-primary" id="uploadSubmit">Upload to site</button></div><div id="uploadList" class="upload-list"></div><p id="uploadStatus" class="quiz-feedback"></p></form></dialog>
-    <dialog id="flashDialog"><div class="lecture-modal flash-modal"><div class="modal-heading"><div><p class="eyebrow" id="flashCode"></p><h2>Flashcards</h2></div><button type="button" class="close" id="closeFlash" aria-label="Close">×</button></div><div class="flashcard" id="flashCard"><div class="flash-inner"><div class="flash-front" id="flashFront"></div><div class="flash-back" id="flashBack"></div></div></div><div class="flash-nav"><button type="button" class="button button-plain" id="flashPrev">← Prev</button><span id="flashCount"></span><button type="button" class="button button-primary" id="flashNext">Next →</button></div><p class="syl-hint">Click the card to flip it. Cards come from this course's flashcards.json.</p></div></dialog>
-    <div id="toast" class="toast" hidden></div>
-    <dialog id="lectureDialog"><div class="lecture-modal"><div class="modal-heading"><div><p class="eyebrow" id="lecCode"></p><h2 id="lecTitle"></h2></div><button type="button" class="close" id="closeLecture" aria-label="Close">×</button></div><div id="lecProg" hidden><div class="progress"><i id="lecProgBar"></i></div><span id="lecProgText"></span></div><div id="lecBody"></div></div></dialog>
+    <dialog id="uploadDialog" aria-labelledby="uploadH"><form id="uploadForm"><div class="modal-heading"><div><p class="eyebrow">Site owner</p><h2 id="uploadH">Add a resource</h2></div><button type="button" class="close" id="closeUpload" aria-label="Close">×</button></div><p class="modal-note">Only the site owner can upload. A file of up to 3 MB appears on the site in a few minutes.</p><div class="form-grid"><label class="wide">Course<select required name="course" id="upCourse"><option value="">Loading courses…</option></select></label><label class="wide">Lecture<select name="lecture" id="upLecture"><option value="">— course level (no specific lecture) —</option></select></label><label class="wide" id="dropZone">Choose files — or drag &amp; drop them here<input required name="file" id="upFile" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.json" /><small>PDF, DOCX, PPTX, XLSX, JPG, PNG, ZIP or JSON · up to ~3 MB each · select many at once</small></label><label class="wide">Admin password<input required name="password" type="password" autocomplete="off" placeholder="Only the site owner can upload" /></label></div><div class="form-actions"><button type="button" class="button button-plain" id="cancelUpload">Cancel</button><button class="button button-primary" id="uploadSubmit">Upload to site</button></div><div id="uploadList" class="upload-list"></div><p id="uploadStatus" class="quiz-feedback"></p></form></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <dialog id="lectureDialog" aria-labelledby="lecTitle"><div class="lecture-modal"><div class="modal-heading"><div><p class="eyebrow" id="lecCode"></p><h2 id="lecTitle"></h2></div><button type="button" class="close" id="closeLecture" aria-label="Close">×</button></div><div id="lecProg" hidden><div class="progress"><i id="lecProgBar"></i></div><span id="lecProgText"></span></div><div id="lecBody"></div></div></dialog>
     <dialog id="pdfDialog" aria-labelledby="pdfName"><div class="pdf-modal"><div class="pdf-bar"><div class="pdf-title"><b id="pdfName"></b><span id="pdfCode"></span></div><span class="pdf-actions"><a class="button button-plain" id="pdfNewTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a><a class="button button-primary" id="pdfDownload" href="#" download>Download ↓</a><button type="button" class="close" id="closePdf" aria-label="Close">×</button></span></div><iframe id="pdfFrame" title="PDF preview"></iframe></div></dialog>
-    <script src="app.js"></script>
-    <script type="module" src="campus-map.js"></script>
+    <script src="app.js?v=20270101"></script>
+    <script type="module" src="story.js"></script>
     <script type="module" src="home.js"></script>
     <script src="contact.js" defer></script>
-    <script>
-      (function(){
-        var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});};
-        // Openings card: featured notices from notices.json replace the standing official links when any are posted.
-        fetch('notices.json?t='+Date.now()).then(function(r){return r.json();}).then(function(list){
-          if(!Array.isArray(list)||!list.length)return;
-          document.getElementById('openList').innerHTML=list.slice(0,4).map(function(n){
-            return '<li><a href="notices.html">'+esc(n.title)+'<span>'+esc(n.institution)+(n.deadline?' · last date '+esc(n.deadline):'')+'</span></a></li>';
-          }).join('');
-        }).catch(function(){});
-        // News card: latest ag-engineering headlines from /api/news (cached hourly). Stays hidden if unavailable.
-        var ago=function(iso){var h=Math.floor((Date.now()-new Date(iso).getTime())/36e5);if(h<1)return 'just now';if(h<24)return h+'h ago';var d=Math.floor(h/24);return d+(d>1?' days ago':' day ago');};
-        fetch('/api/news').then(function(r){return r.ok?r.json():null;}).then(function(d){
-          if(!d||!d.items||!d.items.length)return;
-          document.getElementById('npList').innerHTML=d.items.slice(0,4).map(function(n){
-            return '<li><a href="'+esc(n.link)+'" target="_blank" rel="noopener"><b>'+esc(n.title)+'</b><span>'+esc(n.source)+' · '+ago(n.date)+'</span></a></li>';
-          }).join('');
-          document.getElementById('newsCard').hidden=false;
-        }).catch(function(){});
-      })();
-    </script>
   </body>
 </html>

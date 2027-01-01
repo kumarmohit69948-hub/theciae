@@ -48,7 +48,9 @@ const CSS = `
 .hn-report ul{margin:8px 0 0;padding-left:20px;line-height:1.6}.hn-report li{padding:3px 0}.hn-report h4{margin:16px 0 0;font:700 .95rem "DM Sans",sans-serif}
 .hn-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hn-src{margin-top:26px;font-size:.88rem;color:var(--muted)}.hn-src ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
 @media(max-width:820px){.hn-work{grid-template-columns:minmax(0,1fr);gap:18px}.hn-work>div:nth-child(2){order:-1;position:sticky;top:60px;z-index:2;margin:0 -4px;padding:8px 4px;background:var(--cream)}.hn-work>div:nth-child(2) h3{display:none}
-  .hn-eyes{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.hn-eyes figure{flex:0 0 min(74%,300px);scroll-snap-align:start}.hn-eyes figcaption{min-height:2.5em;font-size:.82rem;line-height:1.25}.hn-eyes svg{max-height:230px}}`;
+  .hn-eyes{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.hn-eyes figure{flex:0 0 min(74%,300px);scroll-snap-align:start}.hn-eyes figcaption{min-height:2.5em;font-size:.82rem;line-height:1.25}.hn-eyes svg{max-height:230px}}
+@media(max-height:560px){.hn-work>div:nth-child(2){position:static}}
+`;
 let styled = false;
 export const watchPanel = s => { const t = s.watch.t, a = t % 60 * 6 * Math.PI / 180; return ['Stopwatch', `<svg viewBox="0 0 240 110"><circle cx="54" cy="57" r="42" fill="#fff" stroke="#22352c" stroke-width="5"/><path d="M54 57L${54 + Math.sin(a) * 32} ${57 - Math.cos(a) * 32}" stroke="#cf5236" stroke-width="4" stroke-linecap="round"/><rect x="48" y="4" width="12" height="10" fill="#22352c"/><rect x="112" y="32" width="118" height="48" rx="6" fill="#22352c"/><text x="171" y="65" text-anchor="middle" font-size="27" fill="#dcec6a">${t.toFixed(2)}</text></svg>`, s.watch.on ? 'The watch is running.' : `The watch shows ${t.toFixed(2)} seconds.`]; };
 
@@ -91,7 +93,7 @@ export function mountHands(el, lab) {
     const t = lab.tools(s), sig = t.map(x => (x.do || x.range || x.hold) + x.label).join('|'), box = $('.hn-tools');
     if (sig !== toolSig) {
       const f = document.activeElement, was = box.contains(f) ? f.dataset.t : null, at = was ? [...box.querySelectorAll('[data-t]')].indexOf(f) : -1; toolSig = sig;
-      box.innerHTML = t.map(x => x.range ? `<label>${esc(x.label)}<span></span><div class="hn-fine">${x.fine ? `<button type="button" class="hn-btn" data-step="${x.range}:-1" aria-label="${esc(x.label)}, a little less">−</button>` : ''}<input type="range" data-t="${x.range}" data-range="${x.range}" min="${x.min}" max="${x.max}" step="${x.step}">${x.fine ? `<button type="button" class="hn-btn" data-step="${x.range}:1" aria-label="${esc(x.label)}, a little more">+</button>` : ''}</div></label>` : `<button type="button" class="hn-btn" data-t="${esc(x.do)}" data-do="${esc(x.do)}">${esc(x.label)}</button>`).join('');
+      box.innerHTML = t.map(x => x.range ? `<label for="hn-r-${x.range}">${esc(x.label)}<span></span><div class="hn-fine">${x.fine ? `<button type="button" class="hn-btn" data-step="${x.range}:-1" aria-label="${esc(x.label)}, a little less">−</button>` : ''}<input type="range" id="hn-r-${x.range}" data-t="${x.range}" data-range="${x.range}" min="${x.min}" max="${x.max}" step="${x.step}">${x.fine ? `<button type="button" class="hn-btn" data-step="${x.range}:1" aria-label="${esc(x.label)}, a little more">+</button>` : ''}</div></label>` : `<button type="button" class="hn-btn" data-t="${esc(x.do)}" data-do="${esc(x.do)}">${esc(x.label)}</button>`).join('');
       if (was) ([...box.querySelectorAll('[data-t]')].find(b => b.dataset.t === was) || box.querySelectorAll('[data-t]')[Math.min(at, t.length - 1)])?.focus({ preventScroll: true });
     }
     t.forEach(x => { if (x.range) { const i = box.querySelector(`[data-range="${x.range}"]`); if (document.activeElement !== i || +i.value !== s[x.range]) i.value = s[x.range]; i.disabled = !!x.off; const v = x.say ? x.say(s[x.range]) : ''; i.closest('label').querySelector('span').textContent = v; i.setAttribute('aria-label', x.label); i.setAttribute('aria-valuetext', v || String(s[x.range])); } else { const b = [...box.querySelectorAll('[data-do]')].find(q => q.dataset.do === x.do); b.disabled = !!x.off; b.classList.toggle('on', !!x.on); } });
@@ -144,7 +146,7 @@ export function mountHands(el, lab) {
   on(el, 'input', e => { const k = e.target.dataset.range; if (!k) return; s[k] = +e.target.value; if (lab.moved) tell(lab.moved(s, k)); all(); });
   // ---- checking ----
   on(el, 'keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); check(e.target, true); } });
-  on(el, 'change', e => { if (e.target.dataset.k) check(e.target, false); });
+  on(el, 'change', e => { const t = e.target; if (t.dataset.k) setTimeout(() => gone() || check(t, false)); }); // after the next entry has the cursor, so that it keeps it
   function check(input, enter) {
     const f = fields().find(x => x.k === input.dataset.k), raw = input.value.trim().replace(',', '.'); if (!f || s.ok[f.k]) return; if (!raw) return; if (enter === false && s.own[f.k] === raw && s.miss[f.k]) return;
     const x = Number(raw); s.own[f.k] = raw; s.tip ||= {}; let bad = '';
@@ -153,7 +155,7 @@ export function mountHands(el, lab) {
     else if (f.calc) { const y = f.calc(Object.fromEntries(Object.entries(s.own).filter(([k]) => s.ok[k]).map(([k, v]) => [k, +v]))); bad = !Number.isFinite(y) ? 'Fill in the readings it needs first.' : Math.abs(x - y) <= Math.max(Math.abs(y) * (f.tol ?? .01), f.abs || 0) ? '' : (s.miss[f.k] || 0) < 1 ? 'That does not follow from your readings. Work it through again.' : Math.abs(x) > 5 * Math.abs(y) || Math.abs(x) < Math.abs(y) / 5 ? 'Check your units.' : `Check the steps: ${f.how || 'use the readings above'}.`; }
     else { const n = f.need && f.need(s); bad = n || (Math.abs(x - f.now(s)) <= f.tol + 1e-9 ? '' : (s.miss[f.k] || 0) < 1 ? 'That is not what the instrument shows. Look again.' : f.hint || 'Read the instrument again, then its smallest divisions.'); }
     if (bad) { s.miss[f.k] = (s.miss[f.k] || 0) + 1; s.tip[f.k] = bad; } else { s.ok[f.k] = 1; if (f.snap) { s.snap[f.k] = f.snap(s) ?? null; } }
-    keep(); sheet(!bad && enter ? f.k : null); tools(); if (enter && bad) $(`[data-k="${f.k}"]`)?.select();
+    keep(); sheet(!bad && enter ? f.k : null); tools(); tell(`${f.label}: ${bad || 'Correct.'}`); if (enter && bad) $(`[data-k="${f.k}"]`)?.select();
   }
 
   // ---- time: runs only while something is running and the tab is open ----

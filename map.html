@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A map of the theciae study campus: open a building to find agricultural engineering lectures, labs, books and practice papers. Free and independent." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#10362b" />
+    <link rel="canonical" href="https://theciae.com/map.html" />
+    <title>Campus map: lectures, labs and library | theciae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="college.css" />
+    <link rel="stylesheet" href="campus-map.css" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Campus map: lectures, labs and library | theciae" /><meta property="og:description" content="A map of the theciae study campus: open a building to find agricultural engineering lectures, labs, books and practice papers. Free and independent." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/map.html" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="campus">
+    <a class="skip-link" href="#listH">Skip to the list of buildings</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="theciae.com home"><span class="brand-mark"></span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="index.html#resources">Notes</a><a href="laboratories.html">Labs</a><a href="exams.html">Practice papers</a><a href="map.html" aria-current="page">Campus</a><a href="notices.html">Jobs</a></nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <a class="header-search" href="index.html#search" aria-label="Search courses and topics"><span aria-hidden="true">⌕</span><b>Search</b></a>
+    </header>
+
+    <main id="home">
+      <section class="cm" id="campus" aria-label="Campus">
+        <div class="cm-side" id="search">
+          <form class="cm-find" id="introSearch" role="search">
+            <label class="search"><span aria-hidden="true">⌕</span><input id="introQuery" type="search" role="combobox" aria-expanded="false" aria-controls="cmHits" aria-autocomplete="list" placeholder="Building, course or lecture" aria-label="Search the campus: buildings, courses, lectures and practicals" autocomplete="off" enterkeyhint="search" /></label>
+            <ul id="cmHits" role="listbox" aria-label="Search results" hidden></ul>
+          </form>
+          <div id="cmWelcome">
+            <a class="cm-shot" href="campus3d.html" tabindex="-1" aria-hidden="true"><img src="assets/pic-walk.webp" alt="" width="1440" height="810" /></a>
+            <h1>The campus map</h1>
+            <p class="cm-lede">Pick a building on the map and go inside. Open a 3D classroom, do a practical or read a book. It is all free.</p>
+            <p class="cm-enter"><a class="button button-primary" href="campus3d.html">Enter in 3D</a><span>Walk, cycle or drive round the campus.</span></p>
+            <p class="cm-legal">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+          </div>
+          <div id="cmCard" class="cm-card" hidden></div>
+        </div>
+        <div class="cm-stage" id="cmStage" tabindex="0" role="group" aria-label="Campus map. Arrow keys move it, plus and minus zoom, Tab goes from building to building." data-embedded>
+          <div id="cmLand" aria-hidden="true"></div>
+          <nav id="cmPins" aria-label="Buildings on the map"></nav>
+          <div class="cm-ui cm-chips" id="cmChips" role="group" aria-label="Highlight on the map"></div>
+          <div class="cm-ui cm-zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" aria-label="Show the whole campus">⤢</button></div>
+          <button type="button" class="cm-ui cm-full" id="cmFull" aria-expanded="false">Full map</button>
+          <div class="cm-inside" id="cmInside" hidden><div class="cm-sign"><h2 id="cmSign"></h2><button type="button" class="cm-out" data-act="out">Go outside</button></div><div class="cm-build"><div id="cmLift" class="cm-lift" role="group" aria-label="Lift: choose a floor"></div><div id="cmPlan" class="cm-plan"></div></div></div>
+        </div>
+        <p id="cmSay" class="cg-vh" role="status"></p>
+        <noscript><p class="cm-nojs">The map needs JavaScript. Every building is also listed below.</p></noscript>
+      </section>
+
+      <section class="cm-list" aria-labelledby="listH">
+        <h2 id="listH">Every building as a list</h2>
+        <ul class="rooms"><li><a href="departments.html"><b>Departments</b><span>Six departments with their courses, labs and practice papers</span></a></li><li><a href="classroom.html"><b>3D classroom</b><span>Notes on the board, with questions and doubts</span></a></li><li><a href="laboratories.html"><b>Laboratories</b><span>Handle the apparatus yourself, or explore with sliders</span></a></li><li><a href="library.html"><b>Library</b><span>Free books and every PDF note</span></a></li><li><a href="exams.html"><b>Practice papers</b><span>Timed, with marks and review</span></a></li><li><a href="timetable.html"><b>Timetable</b><span>A suggested week for your semester</span></a></li><li><a href="farm.html"><b>Instructional farm</b><span>Calibrate a seed drill and plan the season</span></a></li><li><a href="workshop.html"><b>Workshop</b><span>Lathe, drilling, welding and safety checks</span></a></li><li><a href="technology.html"><b>Technology centre</b><span>Drones, sensors, solar and what is really in use</span></a></li><li><a href="notices.html"><b>Jobs and fellowships</b><span>Official recruitment and exam pages</span></a></li></ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid footer-campus">
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="index.html#resources">Notes</a><a href="syllabus.html">Syllabus</a><a href="departments.html">Departments</a><a href="library.html">Library</a><a href="classroom.html">3D classroom</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="exams.html">Practice papers</a><a href="index.html#quizzes">Quick quizzes</a><a href="reels.html">Revision cards</a><a href="index.html#tools">Calculators</a><a href="farm.html">Farm practicals</a><a href="workshop.html">Workshop practicals</a><a href="technology.html">Farm technology</a></nav>
+        <nav class="footer-col" aria-label="More"><h4>More</h4><a href="map.html">Campus map</a><a href="campus3d.html">Walk the campus in 3D</a><a href="notices.html">Jobs and fellowships</a><a href="links.html">Useful links</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Send us your notes</a></nav>
+        <div class="footer-col"><h4>Which syllabus</h4><p class="footer-fine">B.Tech. courses follow the ICAR Sixth Deans’ Committee syllabus. FMPE and ASPE units follow ICAR-NET. SWCE, IDE and REE units are M.Tech. courses.</p></div>
+      </div>
+      <p class="footer-note">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span><span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#copyright">Copyright</a> · <a href="legal.html#contact">Contact</a></span></div>
+    </footer>
+    <script>window.theciaeReady = true; // this page has no course list to wait for</script>
+    <script type="module" src="campus-map.js"></script>
+    <script>document.querySelector('#year').textContent = new Date().getFullYear();</script>
+    <script src="contact.js" defer></script>
+  </body>
+</html>

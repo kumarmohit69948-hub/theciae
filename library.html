@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Library: agricultural engineering notes and free books | theciae</title>
-    <meta name="description" content="Search the PDF notes for B.Tech and M.Tech / ICAR-NET agricultural engineering by topic, course or code, and read over 60 free books and lecture courses from FAO, USDA, NPTEL and open publishers." />
+    <meta name="description" content="Search the PDF notes for B.Tech., M.Tech. and ICAR-NET agricultural engineering by topic, course or code, and read over 60 free books and lecture courses from FAO, USDA, NPTEL and open publishers." />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#14503a" />
+    <meta name="theme-color" content="#10362b" />
     <link rel="canonical" href="https://theciae.com/library.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="college.css" />
     <style>
@@ -38,9 +38,9 @@
       .lb-main a:hover{text-decoration:underline;text-underline-offset:3px}
       .lb-main p{margin:0 0 6px;font-size:.86rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
       .lb-main p b{font-weight:600;color:var(--ink)}
-      .lb-save{flex:none;min-width:74px;min-height:44px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:600 .86rem "DM Sans";cursor:pointer}
-      .lb-save:hover{border-color:var(--green)}
-      .lb-save[aria-pressed=true]{background:var(--green-soft);border-color:var(--green);color:var(--green-deep)}
+      .lb-save{flex:none;min-width:64px;min-height:44px;padding:0;border:0;background:none;color:var(--green);font:600 1rem "DM Sans";text-align:right;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+      .lb-save:hover{color:var(--green-deep)}
+      .lb-save[aria-pressed=true]{color:var(--ink);text-decoration:none}
       .lb-tag{flex:none;font-size:.84rem;color:var(--muted)}
       .lb-course{margin:0 0 28px}
       .cg .lb-course h2{margin:0 0 6px}
@@ -54,57 +54,61 @@
       .bk-spine{position:relative;width:48px;height:var(--h);padding:12px 4px 10px;border:0;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 22% 78%,rgba(0,0,0,.2)),var(--c);color:#fff;cursor:pointer;transition:transform .15s}
       .bk-spine span{display:-webkit-box;-webkit-box-orient:vertical;writing-mode:vertical-rl;width:100%;height:100%;display:flex;align-items:center;font:600 .86rem/1.15 "DM Sans",sans-serif;text-align:left}
       .bk-spine:has(i){padding-top:18px}.bk-spine:hover{transform:translateY(-6px)}.bk-spine[aria-expanded=true]{transform:translateY(-10px);box-shadow:0 0 0 3px var(--lime)}
-      .bk-spine i{position:absolute;top:-12px;left:17px;width:14px;height:22px;background:#dcec6a;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+      .bk-spine i{position:absolute;top:-12px;left:17px;width:14px;height:22px;background:#f2b233;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
       .bk-card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;margin:16px 0;padding:20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);scroll-margin:90px 0 20px}.bk-card:focus{outline:0}
-      .bk-cover{display:flex;flex-direction:column;justify-content:space-between;height:160px;padding:14px 10px 10px 16px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 7px,transparent 7px),var(--c);color:#fff;font-size:.88rem;line-height:1.25}.bk-cover span{font-size:.74rem}
+      .bk-cover{display:flex;flex-direction:column;justify-content:space-between;height:160px;padding:14px 10px 10px 16px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.28) 0 7px,transparent 7px),var(--c);color:#fff;font-size:.88rem;line-height:1.25}.bk-cover span{font-size:.8rem}
       .cg .bk-card h3,.cg .bk-card h2{margin:0 0 4px;font-size:1.2rem;line-height:1.3}.bk-card p{margin:0 0 8px;line-height:1.55}.bk-card .bk-by,.bk-card .bk-lic{color:var(--muted);font-size:.88rem}
       @media(max-width:520px){.bk-card{grid-template-columns:minmax(0,1fr)}.bk-cover{display:none}.lb-tabs{flex-wrap:wrap}}
       @media(prefers-reduced-motion:reduce){.bk-spine{transition:none}}
       @media(max-width:750px){#bar .search{flex-basis:100%}#bar .cg-select{flex:1 1 40%;padding:0 4px 0 9px;font-size:.84rem;text-overflow:ellipsis}#fCourse.cg-select{flex-basis:100%;width:100%}.lb-row{gap:12px}}
     </style>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Library: agricultural engineering notes and free books | theciae" /><meta property="og:description" content="Search the PDF notes for B.Tech., M.Tech. and ICAR-NET agricultural engineering by topic, course or code, and read over 60 free books and lecture courses from FAO, USDA, NPTEL and open publishers." /><meta property="og:type" content="website" /><meta property="og:url" content="https://theciae.com/library.html" />
+    <meta property="og:image" content="https://theciae.com/assets/share.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="A red tractor beside a field of young wheat. Text: free agricultural engineering notes, theciae.com" /><meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="campus">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="theciae home"><span class="brand-mark">✦</span> the<span>ciae</span>.com</a>
-      <nav id="siteNav" aria-label="Main"><a href="departments.html">Departments</a><a href="index.html#resources">Courses</a><a href="classroom.html">Classroom</a><a href="laboratories.html">Labs</a><a href="library.html" aria-current="page">Library</a><a href="exams.html">Exams</a><a href="timetable.html">Timetable</a><a href="technology.html">Technology</a><a href="notices.html">Careers</a></nav>
+      <a class="brand" href="index.html" aria-label="theciae.com home"><span class="brand-mark"></span> the<span>ciae</span>.com</a>
+      <nav id="siteNav" aria-label="Main"><a href="index.html#resources">Notes</a><a href="laboratories.html">Labs</a><a href="exams.html">Practice papers</a><a href="map.html">Campus</a><a href="notices.html">Jobs</a></nav>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <a class="header-search" href="library.html" aria-label="Search the library"><span aria-hidden="true">⌕</span><b>Search</b></a>
     </header>
     <main id="main">
-      <section class="cg-head">
-        <p class="cg-crumb"><a href="index.html">Campus</a> › Library</p>
+      <section class="cg-head pic"><img class="cg-pic" src="assets/pic-library.webp" alt="" width="1280" height="720" />
+        <p class="cg-crumb"><a href="map.html">Campus</a> › Library</p>
         <h1>Library</h1>
-        <p>Find a PDF note by topic, course or code, or take a free book down from the stacks. What you save or borrow waits on your desk in this browser.</p>
+        <p>Find a note by topic, course or code, or read a free book. What you save is kept in this browser.</p>
       </section>
       <section class="cg">
         <div class="lb-tabs" role="group" aria-label="What to show">
-          <button type="button" class="pill active" id="tabAll" aria-pressed="true">Class notes</button>
-          <button type="button" class="pill" id="tabBooks" aria-pressed="false">Book stacks</button>
-          <button type="button" class="pill" id="tabShelf" aria-pressed="false">My desk</button>
+          <button type="button" class="pill active" id="tabAll" aria-pressed="true">Notes</button>
+          <button type="button" class="pill" id="tabBooks" aria-pressed="false">Free books</button>
+          <button type="button" class="pill" id="tabShelf" aria-pressed="false">Saved</button>
         </div>
         <form class="cg-bar" id="bar" role="search">
           <label class="search"><span aria-hidden="true">⌕</span><span class="cg-vh" id="qLabel">Search the notes</span><input id="q" type="search" placeholder="Topic, course or code" autocomplete="off" enterkeyhint="search" /></label>
           <select class="cg-select" id="fDept" aria-label="Department"><option value="">All departments</option></select>
-          <select class="cg-select" id="fProg" aria-label="Programme"><option value="">All programmes</option><option value="btech">B.Tech</option><option value="mtech">M.Tech / ICAR-NET</option></select>
+          <select class="cg-select" id="fProg" aria-label="Programme"><option value="">All programmes</option><option value="btech">B.Tech.</option><option value="mtech">M.Tech. and ICAR-NET</option></select>
           <select class="cg-select" id="fCourse" aria-label="Course"><option value="">All courses</option></select>
         </form>
-        <p id="shelfWarn" class="cg-note" role="alert" hidden>This browser is not letting the page store anything, so your desk will be cleared when you close it.</p>
+        <p id="shelfWarn" class="cg-note" role="alert" hidden>This browser is not letting the page store anything, so your saved list will be cleared when you close it.</p>
         <p id="status" role="status" tabindex="-1"></p>
         <div id="results"></div>
         <noscript><p>Searching the library needs JavaScript. Without it you can still read the <a class="cg-link" href="syllabus.html">syllabus of every course</a>.</p></noscript>
       </section>
     </main>
     <footer class="site-footer">
-      <p class="footer-note">theciae is a free, independent study website. It is not a college or university recognised by UGC, AICTE or ICAR, and it offers no admissions, degrees or certificates.</p>
       <div class="footer-grid footer-campus">
-        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="departments.html">Departments</a><a href="index.html#resources">Course directory</a><a href="syllabus.html">Course index (A–Z)</a><a href="classroom.html">3D classroom</a><a href="library.html">Library</a><a href="timetable.html">Timetable</a></nav>
-        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="farm.html">Instructional farm</a><a href="workshop.html">Workshop</a><a href="technology.html">Technology centre</a><a href="exams.html">Exam cell</a><a href="reels.html">Study reels</a><a href="index.html#tools">Calculators</a></nav>
-        <nav class="footer-col" aria-label="Careers and links"><h4>Careers and links</h4><a href="notices.html">Openings directory</a><a href="links.html">Global resource links</a><a href="app.html">Study app</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Contribute notes</a></nav>
-        <div class="footer-col"><h4>Syllabus</h4><p class="footer-fine">Courses follow the published ICAR 6th Deans’ Committee syllabus for the B.Tech. (Agricultural Engineering), as taught at recognised universities. M.Tech units follow the ICAR-NET syllabus. theciae is not affiliated with ICAR.</p></div>
+        <nav class="footer-col" aria-label="Study"><h4>Study</h4><a href="index.html#resources">Notes</a><a href="syllabus.html">Syllabus</a><a href="departments.html">Departments</a><a href="library.html">Library</a><a href="classroom.html">3D classroom</a><a href="timetable.html">Timetable</a></nav>
+        <nav class="footer-col" aria-label="Practise"><h4>Practise</h4><a href="laboratories.html">Laboratories</a><a href="exams.html">Practice papers</a><a href="index.html#quizzes">Quick quizzes</a><a href="reels.html">Revision cards</a><a href="index.html#tools">Calculators</a><a href="farm.html">Farm practicals</a><a href="workshop.html">Workshop practicals</a><a href="technology.html">Farm technology</a></nav>
+        <nav class="footer-col" aria-label="More"><h4>More</h4><a href="map.html">Campus map</a><a href="campus3d.html">Walk the campus in 3D</a><a href="notices.html">Jobs and fellowships</a><a href="links.html">Useful links</a><a href="index.html#about">About theciae</a><a href="mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae">Send us your notes</a></nav>
+        <div class="footer-col"><h4>Which syllabus</h4><p class="footer-fine">B.Tech. courses follow the ICAR Sixth Deans’ Committee syllabus. FMPE and ASPE units follow ICAR-NET. SWCE, IDE and REE units are M.Tech. courses.</p></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span></div>
+      <p class="footer-note">theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.</p>
+      <div class="footer-bottom"><span>© <span id="year"></span> The Concept in Agricultural Engineering</span><span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#copyright">Copyright</a> · <a href="legal.html#contact">Contact</a></span></div>
     </footer>
     <script type="module" src="library.js"></script>
+    <script src="contact.js" defer></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 # theciae.com — Project Overview
 
-A living reference for how this site is built and run. _Snapshot: 2026-10-16._
+A living reference for how this site is built and run. _Snapshot: 2027-01-01._
 
 ## What this is
 **theciae.com** ("The Concept in Agricultural Engineering") — a free study-resource website for
@@ -25,31 +25,32 @@ notes / syllabus / notifications hub, grow Google traffic, and eventually moneti
 - **Contributions:** students email `theciaenotes@gmail.com` (the owner is the sole curator).
 
 ## The campus (how the site is framed)
-The site is presented as an online agricultural engineering college. It is **not** a recognised institution: every page
+The site is presented as an online study campus, not a college. It is **not** a recognised institution: every page
 footer and the homepage say so. Never write admission, enrol, certificate, faculty or accredited, and never use
 `CollegeOrUniversity` structured data. (The AICTE prior-approval notice, Advt. 09(01)/2021, is the reason for the care.)
 
 | Facility of a real college | Here | State |
 |---|---|---|
-| Campus | `index.html`, `campus-*.js` | Built. The front page is the campus map |
+| Front page | `index.html`, `story*.js`, `film.js`, `flora.js`, `farm-machines.js`, `story.css` | Built. A 3D scroll story, then the course directory |
+| Campus | `map.html`, `campus-*.js` | Built. The campus map; old `index.html#at=…` and `#map` links are sent on to it |
 | Departments (6) | `departments.html` | Built. Processing & Food and Renewable Energy still have **no notes or question banks** |
 | Classrooms | `classroom.html` | Built |
 | Laboratories | `laboratories.html`, `handson.js`, `handson-labs.js`, `handson-3d.js`, `bench.js`, `classroom-labs.js` | Built, 4 hands-on practicals and 9 to explore with sliders. Pump test and sieve analysis would be the next hands-on ones |
-| Library | `library.html`, `books.js`, `books.json` | Built: class notes, book stacks, my desk |
-| Examination cell | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
+| Library | `library.html`, `books.js`, `books.json` | Built: notes, free books, saved |
+| Practice papers | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
 | Timetable | `timetable.html` | Built (suggested study plan from the syllabus) |
 | Instructional farm | `farm.html`, `farm-labs.js` | Built |
 | Workshop | `workshop.html`, `workshop-labs.js` | Built |
 | Technology centre | `technology.html`, `tech-labs.js` | Built. Status labels are dated; recheck twice a year |
-| Placement | `notices.html` | Openings directory |
+| Jobs and fellowships | `notices.html` | Links to official recruitment pages |
 | Drawing hall and CAD, seminar hall, student projects, machinery testing (procedures only), farmer advice | none | Not built yet |
 | Hostel, sports, canteen, health centre | none | Cannot exist online; do not show them |
 
 - `college.js` / `college.css`: shared departments, course and notes loading, timetable logic and page styles.
 - **Campus map:** `campus-data.js` holds the buildings, streets and walking routes (a new building is one object in `PLACES`),
-  `campus-draw.js` draws them, `campus-map.js` runs the map, search, floors, rooms and directions. The address says where the visitor
-  is: `index.html#at=swce&floor=2&room=SWCE4.5`. The course directory stays below the map, so old links and search results still work.
-- **3D campus:** `campus3d.html`, opened by "Enter in 3D" on the map. It is an extra way in; the flat map stays the front page and reaches
+  `campus-draw.js` lays a picture of the 3D campus under them, `campus-map.js` runs the map, search, floors, rooms and directions. The address says where the visitor
+  is: `map.html#at=swce&floor=2&room=SWCE4.5`. The course directory stays on `index.html`, below the story, so old links and search results still work.
+- **3D campus:** `campus3d.html`, opened by "Enter in 3D" on the map. It is an extra way in; the flat map on `map.html` reaches
   every place without 3D. Built from the same `campus-data.js` (1 map unit = 0.25 m). `campus3d.js` is the start sheet and fetches the rest
   only on the button. `campus3d-kit.js` holds the shapes and the one shared material (each surface is a number in `K`), `campus3d-world.js`
   the buildings, crops and props, `campus3d-plants.js` the leaf cards for trees and crops, `real3d.js` the smooth shapes and real materials
@@ -57,7 +58,7 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
   small map, doors and controls. A new building needs its line in `PLACES` and one in `LOOK`. Three.js 0.185.1 (MIT) is vendored in
   `vendor/three/`. All shapes are made by code: no downloaded models, and nothing from any commercial game. No weapons or crime.
   Vehicles and machines are look-alike types with no brand names, logos or badges: keep it that way.
-  Keep it under about 145 draw calls and 430,000 triangles (250,000 on the phone setting); `campus3d.html?test` puts `c3` on the page for checking.
+  Keep it under about 145 draw calls and 500,000 triangles (250,000 on the phone setting); `campus3d.html?test` puts `c3` on the page for checking.
 - **Hands-on practicals:** `handson.js` is the bench and the checking; the top of the file explains how to write a new one.
   Each is one object in `handson-labs.js` plus one line in `HANDS` in `college.js`, and opens at `laboratories.html#do=ID`.
   The true values stay hidden. Readings are checked against the instrument, calculations against the student's own readings.
@@ -70,10 +71,8 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 - Elective files sit one folder deeper (`Semester 8/Electives/CODE - Title/`); every path reader must allow for it.
 
 ## Key files
-- `index.html` — homepage: brand header with a Search block; intro panel (search + "Start here" links by
-  programme, semester and NET discipline) beside a live panel (news, newest notes, openings — featured
-  `notices.json` items replace the standing official links when posted); key-figures bar (counted live);
-  course directory as compact rows (B.Tech opens on the student's last semester; search spans both programmes).
+- `index.html` — homepage: the 3D scroll story, then the course directory (with "Start where you are" and "New on theciae"),
+  quick quizzes, calculators and the footer.
 - `view.html` — full-screen PDF reader for phones and tablets (PDF.js 4.10.38 legacy build, vendored in
   `vendor/pdfjs/`, Apache-2.0). Laptops open PDFs in the browser's own viewer in a popup instead.
   Links look like `view.html?f=courses/…/file.pdf`; Back returns to `index.html#course=CODE`.
@@ -83,8 +82,9 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 - `notices.html` — **Openings Directory**: links to the official recruitment pages of ICAR institutes, ASRB/NTA,
   IIT Kharagpur, agricultural universities and fellowship schemes (no daily posting needed). An optional
   **Featured notices** section (from `notices.json`, with deadline status) appears only when something is posted.
-- `app.html` — PWA-style study app (streaks, quizzes, reels, calculators). **noindex** (kept out of search).
-- `reels.html` — study reels.
+- `app.html` — PWA-style study app (streaks, quizzes, revision cards, calculators). **noindex** (kept out of search).
+- `reels.html`, `reels.js`: revision cards (questions, flashcards, formulas, topics), one to a screen. Saved and seen cards stay in the browser.
+- `legal.html`: privacy, terms, copyright, contact. `404.html`: shown for a wrong address (generated).
 - `classroom.html` — 3D classroom (`?course=CODE&l=N`). `classroom.js` (courses, board, class flow), `classroom-3d.js`
   (WebGL2 room, no library), `classroom-labs.js` (practicals), `classroom-guests.js` (scientists as guest teachers), `classroom.css`. New uploads and new "CODE - Title" course
   folders appear by themselves. A class runs: register, recall, notes page by page with questions from the course's
@@ -93,8 +93,25 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
   Attendance, notebook and progress stay in the student's browser (localStorage).
 - **Data:** `courses.json` (B.Tech), `mtech.json` (5 M.Tech disciplines: FMPE, ASPE, SWCE, IDE, REE),
   `notices.json`, per-course `quiz.json` / `flashcards.json`.
-- **Page builder:** `node scripts/build-pages.mjs` rebuilds course pages + `syllabus.html` + `sitemap.xml`. It reads courses and
+- **Page builder:** `node scripts/build-pages.mjs` rebuilds course pages + `syllabus.html` + `404.html` + `sitemap.xml`. It reads courses and
   notes through `scripts/site-data.mjs`, which runs the site's own `college.js`. Never edit the built pages by hand.
+
+## Front page story (1 January 2027)
+- Six scenes follow one drop of water: drop, field, canal gate, machine, V-notch lab, campus. The words are ordinary HTML in `index.html`.
+  `story.js` loads `story3d.js` only after the page is ready and only if the story is on screen. Data saver asks first; no WebGL keeps the still.
+- `film.js` is the light, sky, haze and lens; `flora.js` the plants; `story-land.js` the field, canal and plot; `farm-machines.js` the tractor and
+  implements; `story-drop.js`, `story-lab.js` and `story-campus.js` the other three scenes. The bench in the lab is the real one from `handson-3d.js`.
+  All of it is made by code: no downloaded models, no photographs, no brands and no people.
+- It draws only when something moves. On a slow device it lowers its sharpness by itself, and raises it again when there is time (`judge` in `story3d.js`). Keep a scene under about 450,000 triangles on a computer.
+- **Look:** one typeface (DM Sans), forest ink, cool paper, one marigold accent, small corners, no lifting cards. Tokens: `styles.css`.
+- **Menu:** Notes, Labs, Practice papers, Campus, Jobs. Everything else is in the footer (`scripts/apply-menu.py`).
+
+### Retaking the pictures
+Every `assets/pic-*.webp`, `story-*.webp`, `campus-*.webp` and `share.jpg` is our own render. If a scene or a building changes, make them again:
+1. Run `python -m http.server 8637` in the repo, and `python scripts/pictures/receive.py FOLDER` in a second window.
+2. For the map: open `localhost:8637/campus3d.html?test`, then in the console `C = await import('./scripts/pictures/campus.js'); await C.enter(); await C.aerial('campus', { k: 2, hour: 15 })`. `await C.walk()` takes `pic-walk` (map page, start page of the walk): 1440 px wide, quality 58.
+3. For the other pages: open `localhost:8637/index.html?test`, wait for the scene, then `P = await import('./scripts/pictures/shots.js'); await P.take('fmpe')`. `shots.js` holds the camera and light of every picture.
+4. Turn them into WebP, 1280 px wide (1600 for `campus`, `evening`, `field`, `wide`): `ffmpeg -i in.png -vf scale=1280:-2 -quality 76 pic-fmpe.webp`.
 
 ## What runs by itself (GitHub Actions, no AI)
 - **Rebuild pages** (`rebuild.yml`): when notes or the syllabus change on `main`, it runs the page builder and commits the result.
@@ -108,9 +125,8 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 - **Upload notes:** `theciae.com/#upload` → fill form → admin password. Files commit to `courses/`, live in ~1 min.
   (≤ ~3 MB each; PDF/DOCX/PPTX/XLSX/JPG/PNG/ZIP/JSON.)
 - **Feature a notice (optional, occasional):** `theciae.com/notices.html#post` → fill form (title, institution, dates,
-  official link) → admin password → saves to `notices.json`, live in ~1 min; also shows in the homepage
-  "Openings & exams" card. Delete via the Delete button in admin mode. With no notices, the notice-board section
-  stays hidden and the homepage card shows the standing official links (ASRB, NTA, ICAR-CIAE, ICAR-IARI).
+  official link) → admin password → saves to `notices.json`, live in ~1 min; shows on the Jobs page. Delete via the Delete button in admin mode. With no notices, the notice-board section
+  stays hidden.
 - **Openings directory upkeep:** recheck the recruitment links every month or two; ICAR institute sites move often.
 - These `#upload` / `#post` entry points are password-protected server-side, so they are safe to leave discoverable.
 

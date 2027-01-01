@@ -13,16 +13,21 @@ async function paint() {
   if (go) rows.push(`<a class="today-go" href="${classHref(go.c.code, go.l.n)}"><b>Continue ${esc(go.c.title)}</b><span>${esc(go.note)}. Lecture ${go.l.n}: ${esc(go.l.t.length > 70 ? go.l.t.slice(0, 68).replace(/\s+\S*$/, '') + '…' : go.l.t)}</span></a>`);
   if (secs.includes(group)) {
     const lib = await loadLibrary().catch(() => null), at = slotAt(), x = buildWeek(courses.filter(c => c.section === group), lib)[at.day][at.period];
-    if (x) rows.push(`<p class="today-when">${at.now ? 'Now' : esc(DAYS[at.day])}, ${PERIODS[at.period].join(' to ')}</p><p class="today-what"><a href="${esc(x.href)}">${esc(x.title)}</a></p><p>${esc(x.sub)}</p>${lib && x.kind === 'class' ? `<p class="today-tag">${x.notes ? 'Notes ready' : 'Syllabus only: there are no notes for this class yet.'}</p>` : ''}`);
+    if (x) rows.push(`<p class="today-when">Suggested timetable: ${at.now ? 'now' : esc(DAYS[at.day])}, ${PERIODS[at.period].join(' to ')}</p><p class="today-what"><a href="${esc(x.href)}">${esc(x.title)}</a></p><p>${esc(x.sub)}</p>${lib && x.kind === 'class' ? `<p class="today-tag">${x.notes ? 'Notes ready' : 'Syllabus only: there are no notes for this class yet.'}</p>` : ''}`);
   }
   const paper = load('theciae-paper', null); if (paper && !paper.done) rows.push('<p class="today-more"><a href="exams.html">Finish your practice paper</a><span>It is saved on this device.</span></p>');
   const name = s => s.replace(/^M\.Tech \/ ICAR-NET\s*\S\s*/, '').replace(/ — /, ', ');
-  rows.push(`<div class="${rows.length ? 'today-sem' : ''}"><label for="mySem">${secs.includes(group) ? 'My semester' : 'Which semester are you in?'}</label><select id="mySem"><option value="">Choose…</option><optgroup label="B.Tech">${secs.filter(s => !/^M\.Tech/.test(s)).map(s => `<option value="${esc(s)}"${s === group ? ' selected' : ''}>${esc(name(s))}</option>`).join('')}</optgroup><optgroup label="M.Tech / ICAR-NET">${secs.filter(s => /^M\.Tech/.test(s)).map(s => `<option value="${esc(s)}"${s === group ? ' selected' : ''}>${esc(name(s))}</option>`).join('')}</optgroup></select></div>`);
+  rows.push(`<div class="${rows.length ? 'today-sem' : ''}"><label for="mySem">${secs.includes(group) ? 'My semester' : 'Which semester are you in?'}</label><div class="today-pick"><select id="mySem"><option value="">Choose…</option><optgroup label="B.Tech">${secs.filter(s => !/^M\.Tech/.test(s)).map(s => `<option value="${esc(s)}"${s === group ? ' selected' : ''}>${esc(name(s))}</option>`).join('')}</optgroup><optgroup label="M.Tech. and ICAR-NET">${secs.filter(s => /^M\.Tech/.test(s)).map(s => `<option value="${esc(s)}"${s === group ? ' selected' : ''}>${esc(name(s))}</option>`).join('')}</optgroup></select><a class="button" href="#courses">Show my courses</a></div></div>`);
   body.innerHTML = rows.join('');
-  $('#mySem').onchange = async e => { // the timetable, the course directory and the map all follow this one choice
-    const v = e.target.value; save('theciae-timetable', v || null); if (v && !/^M\.Tech/.test(v)) { try { localStorage.setItem('theciae-shelf', v); } catch (x) {} const b = [...document.querySelectorAll('#semPills .pill')].find(p => p.dataset.v === v); if (b) b.click(); }
-    await paint(); $('#mySem').focus();
+  $('#mySem').onchange = async e => { // the timetable, the course list and the map all follow this one choice
+    const v = e.target.value; save('theciae-timetable', v || null); if (v) follow(v);
+    await paint(); $('#mySem').focus({ preventScroll: true });
   };
+  $('.today-pick a').onclick = () => { const v = $('#mySem').value; if (v) follow(v); }; // the choice may be from an earlier visit
+  function follow(v) {
+    const press = q => [...document.querySelectorAll(q)].find(b => (b.dataset.v || b.dataset.disc || b.dataset.prog) === (b.dataset.prog ? (/^M\.Tech/.test(v) ? 'mtech' : 'btech') : v))?.click();
+    press('.prog-tab'); press(/^M\.Tech/.test(v) ? '.disc-tab' : '#semPills .pill');
+  }
 }
 // #tools, #about and the like: hold the section in place while the lists above it load, until the reader moves
 const spot = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));

@@ -18,7 +18,7 @@ export const DEPTS = [
 export const HANDS = [
   { id: 'vnotch', title: 'Measure flow with a V-notch', dept: 'ide', does: 'Set the valve, read the hook gauge, time the tank and find the discharge coefficient.', match: /notch|weir|flow measure|measurement of (irrigation )?water|orifice/i },
   { id: 'levelling', title: 'Run a line of levels', dept: 'swce', does: 'Set up a dumpy level, centre the bubble, read the staff and close back on the bench mark.', match: /levell?ing|bench ?mark|dumpy/i },
-  { id: 'seedrate', title: 'Calibrate a real seed drill', dept: 'fmpe', does: 'Jack up the drill, turn the wheel 50 times, weigh the seed and set the lever.', match: /seed.?drill|sowing|calibration/i },
+  { id: 'seedrate', title: 'Calibrate a seed drill by hand', dept: 'fmpe', does: 'Jack up the drill, turn the wheel 50 times, weigh the seed and set the lever.', match: /seed.?drill|sowing|calibration/i },
   { id: 'moisture', title: 'Find grain moisture by oven', dept: 'pfe', does: 'Weigh, grind, dry, cool and weigh again, then work out the moisture content.', match: /moisture content|moisture (measure|determin)|equilibrium moisture/i },
 ];
 const SKILL = { 1: 'fmpe', 2: 'fmpe', 3: 'fmpe', 4: 'ree', 5: 'fmpe', 6: 'fmpe', 7: 'ree', 8: 'ree', 9: 'ree', 10: 'ree', 11: 'ree', 12: 'ide', 13: 'ide', 14: 'swce', 15: 'swce', 16: 'ide', 17: 'swce', 18: 'swce', 19: 'pfe', 20: 'pfe', 21: 'pfe', 22: 'pfe', 23: 'pfe', 24: 'pfe' };
@@ -82,7 +82,7 @@ export function buildWeek(list, lib) {
     return { kind: 'class', code: c.code, title: c.title, sub: x.t, n: x.n, notes: !!(h && h.has(x.n)), href: classHref(c.code, x.n) };
   };
   return DAYS.map((d, i) => PERIODS.map((p, j) => {
-    if (i === 5) return j === 0 ? { kind: 'test', title: 'Weekly test', sub: 'A timed paper in the examination cell', href: 'exams.html' } : j === 1 ? { ...study, sub: 'Go over the week’s mistakes' } : null;
+    if (i === 5) return j === 0 ? { kind: 'test', title: 'Weekly test', sub: 'A timed practice paper', href: 'exams.html' } : j === 1 ? { ...study, sub: 'Go over the week’s mistakes' } : null;
     if (j < 4) return j < cs.length ? cls() : study;
     if (i === 2 || !labs.length) return study;
     const id = labs[l++ % labs.length]; return { kind: 'lab', title: 'Laboratory', id, sub: '', href: 'laboratories.html#lab=' + id };
@@ -99,7 +99,7 @@ export function slotAt(date = new Date()) {
 const nav = $('#siteNav'), tog = $('#navToggle');
 if (nav && tog && document.body.classList.contains('campus')) {
   const set = on => { tog.closest('.site-header').classList.toggle('nav-open', on); tog.setAttribute('aria-expanded', on); };
-  tog.addEventListener('click', () => set(tog.getAttribute('aria-expanded') !== 'true'));
+  tog.addEventListener('click', () => { const on = tog.getAttribute('aria-expanded') !== 'true'; set(on); if (on) $('a', nav).focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && tog.getAttribute('aria-expanded') === 'true') { set(false); tog.focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('.site-header')) set(false); });
 }

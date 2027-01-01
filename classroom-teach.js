@@ -13,7 +13,7 @@ const LINES = {
   kinds: ['There are several kinds. Notice what separates one from the next.', 'Let us sort these into groups.'],
   good: ['Think like a farmer here. What do you gain, and what do you lose?', 'Weigh both sides as I go.'],
   sum: ['Now the formula. Say each symbol to yourself as we go.', 'Pens out. We need this formula.'],
-  exam: ['Pens out. This part is for the exam.', 'Mark this in your notebook. Examiners like it.'],
+  exam: ['Pens out. This part is for the exam.', 'Mark this in your notebook for revision.'],
   eg: ['Let us see it with a real example.', 'Now a case from the field.'],
   key: ['Write this down.', 'This line matters.', 'Listen to this one carefully.'],
   read: ['This part you can read faster than I can. Take a few seconds.', 'Read these lines yourself. I will wait.', 'Run your eyes over this. Then we go on.'],

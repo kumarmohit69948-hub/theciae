@@ -8,14 +8,13 @@ const $=s=>document.querySelector(s);
 
 const DEPTS={FMPE:'Farm Machinery & Power Engineering',ASPE:'Agricultural Structures & Process Engineering',SWCE:'Soil & Water Conservation Engineering',IDE:'Irrigation & Drainage Engineering',PFE:'Processing & Food Engineering',REE:'Renewable Energy Engineering',CSE:'Computer Science & Engineering',AS:'Applied Sciences',CAE:'Agricultural Engineering',SEC:'Skill Enhancement',MDC:'Multidisciplinary Course',AEC:'Ability Enhancement Course',VAC:'Value-Added Course',FC:'Foundation Course'};
 const ICONS={'Semester 1':'S1','Semester 2':'S2','Semester 3':'S3','Semester 4':'S4','Semester 5':'S5','Semester 6':'S6','Semester 7':'S7','Semester 8':'S8','Semester 8 — Electives':'EL','Skill Enhancement Courses (Semester 2)':'SK'};
-const BADGES=[['seed','🌱'],['sprout','📚'],['harvest','🎓'],['flame3','🔥'],['flame7','⚡'],['ace','🏅']];
 const FORMULAS=[
-['💧 Drip irrigation requirement','Litres/plant/day = ET₀ × K꜀ × Sₚ × Sᵣ','ET₀ reference evapotranspiration (mm/day), K꜀ crop coefficient, Sₚ plant spacing (m), Sᵣ row spacing (m).'],
-['⚙️ Pump shaft power','P (kW) = 9.81 × Q × H ÷ η','Q discharge (m³/s), H total head (m), η pump efficiency (decimal).'],
-['🌱 Seed rate','kg/ha = Population ÷ (Germ % × Purity %) × TGW ÷ 10⁶','Population per hectare, germination and purity as fractions, TGW = 1000-grain weight in grams.'],
-['🚜 Effective field capacity','EFC (ha/h) = (S × W × E) ÷ 10','S speed (km/h), W working width (m), E field efficiency (decimal).'],
-['🛞 Wheel slip','Slip % = (1 − Vₐ ÷ Vₜ) × 100','Vₐ actual travel speed, Vₜ theoretical wheel speed. Optimum drawbar slip ≈ 10–15%.'],
-['🔥 Biogas from dung','~0.04 m³ gas per kg fresh cattle dung','A 2 m³ family plant needs about 50 kg dung/day at 30–40 °C.']];
+['Drip irrigation requirement','Litres/plant/day = ET₀ × K꜀ × Sₚ × Sᵣ','ET₀ reference evapotranspiration (mm/day), K꜀ crop coefficient, Sₚ plant spacing (m), Sᵣ row spacing (m).'],
+['Pump shaft power','P (kW) = 9.81 × Q × H ÷ η','Q discharge (m³/s), H total head (m), η pump efficiency (decimal).'],
+['Seed rate','kg/ha = Population ÷ (Germ % × Purity %) × TGW ÷ 10⁶','Population per hectare, germination and purity as fractions, TGW = 1000-grain weight in grams.'],
+['Effective field capacity','EFC (ha/h) = (S × W × E) ÷ 10','S speed (km/h), W working width (m), E field efficiency (decimal).'],
+['Wheel slip','Slip % = (1 − Vₐ ÷ Vₜ) × 100','Vₐ actual travel speed, Vₜ theoretical wheel speed. Optimum drawbar slip ≈ 10–15%.'],
+['Biogas from dung','~0.04 m³ gas per kg fresh cattle dung','A 2 m³ family plant needs about 50 kg dung/day at 30–40 °C.']];
 
 const dept=code=>DEPTS[String(code).replace(/[^A-Z].*$/,'')]||'Agricultural Engineering';
 const iconOf=(c)=>c.icon||ICONS[c.section]||(c.code||'').slice(0,2).toUpperCase();
@@ -24,7 +23,6 @@ const iconOf=(c)=>c.icon||ICONS[c.section]||(c.code||'').slice(0,2).toUpperCase(
 const progress=load('theciae-progress','{}');
 const stars=new Set(load('theciae-stars','[]'));
 const days=new Set(load('theciae-days','[]'));
-const earned=new Set(load('theciae-badges','[]'));
 // optional name/sem from the design's onboarding blob, if present
 const appBlob=load('theciae-app','{}');
 
@@ -37,12 +35,11 @@ function toast(msg){const t=$('#appToast');t.textContent=msg;t.hidden=false;clea
 
 function renderStreakBits(){
   const s=streakLen(),t=ticks();
-  const chip=$('#hdStreak');chip.hidden=!s;chip.textContent='🔥 '+s;
+  const chip=$('#hdStreak');chip.hidden=!s;chip.textContent=s+(s===1?' day':' days');chip.title='Days studied in a row';
   const strip=$('#streakStrip');
-  if(!s&&!t&&!earned.size){strip.hidden=true;return}
+  if(!s&&!t){strip.hidden=true;return}
   strip.hidden=false;
-  const badges=BADGES.filter(([id])=>earned.has(id)).map(([,e])=>e).join(' ');
-  strip.innerHTML=`<b>${s?'🔥 '+s+'-day streak':'Start your streak today'}</b><span>· ${t} lecture${t===1?'':'s'} done</span>${badges?`<span style="font-size:13px">${badges}</span>`:''}`;
+  strip.innerHTML=`<b>${s?`${s} ${s===1?'day':'days'} in a row`:'Start your streak today'}</b><span>· ${t} lecture${t===1?'':'s'} done</span>`;
 }
 
 function renderContinue(){
@@ -56,11 +53,11 @@ function renderContinue(){
     return;
   }
   const dn=doneCount(c),tot=c.lectures.length,pct=Math.round(dn/tot*100);
-  wrap.innerHTML=`<div class="card"><p class="card-label">CONTINUE LEARNING</p>
+  wrap.innerHTML=`<div class="card"><p class="card-label">Continue learning</p>
     <div class="cont-row"><span class="ficon">${esc(iconOf(c))}</span>
       <div style="flex:1;min-width:0"><p>${esc(c.title)}</p><p class="sub">${esc(c.code)} · ${dn}/${tot} lectures</p></div></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <a class="btn" href="index.html#course=${encodeURIComponent(c.code)}">Resume →</a></div>`;
+    <a class="btn" href="index.html#course=${encodeURIComponent(c.code)}">Resume</a></div>`;
 }
 
 function renderMineCount(){
@@ -72,7 +69,7 @@ function renderGreeting(){
   const name=appBlob.name||'';
   $('#greet').innerHTML=name?`Namaste, <em>${esc(name.split(' ')[0])}</em>`:'Welcome back';
   const sem=appBlob.sem;
-  $('#semLine').textContent=sem?`${String(sem).toUpperCase()} · B.TECH AE`:'AGRICULTURAL ENGINEERING';
+  $('#semLine').textContent=sem?`${sem}, B.Tech.`:'Agricultural engineering';
 }
 
 let fmlIdx=Math.floor(Math.random()*FORMULAS.length);

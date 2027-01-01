@@ -25,7 +25,7 @@ $('#ttPrint').onclick = () => print();
 (async () => {
   try { courses = await loadCourses(); } catch (e) { msg.innerHTML = 'The course list could not be loaded. Check your connection and <a class="cg-link" href="timetable.html">try again</a>.'; return; }
   const secs = [...new Set(courses.map(c => c.section))], of = (p) => secs.filter(s => courses.find(c => c.section === s).prog === p && !/^Skill/.test(s));
-  pick.innerHTML = '<option value="">Choose…</option>' + [['btech', 'B.Tech. syllabus'], ['mtech', 'M.Tech / ICAR-NET syllabus']].map(([p, l]) => `<optgroup label="${l}">${of(p).map(s => `<option value="${esc(s)}">${esc(short(s))}</option>`).join('')}</optgroup>`).join('');
+  pick.innerHTML = '<option value="">Choose…</option>' + [['btech', 'B.Tech. syllabus'], ['mtech', 'M.Tech. and ICAR-NET syllabus']].map(([p, l]) => `<optgroup label="${l}">${of(p).map(s => `<option value="${esc(s)}">${esc(short(s))}</option>`).join('')}</optgroup>`).join('');
   pick.disabled = false; const was = load('theciae-timetable', ''); if (secs.includes(was)) pick.value = was;
   draw(); lib = await loadLibrary().catch(() => null); draw();
 })();

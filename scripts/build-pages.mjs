@@ -155,7 +155,7 @@ ${foot}
 function sitemap() {
   const url = (page, priority, freq = 'weekly') => `<url><loc>https://theciae.com/${page}</loc><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`;
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [url('', '1.0'), url('syllabus.html', '0.9'), url('map.html', '0.8'), url('legal.html', '0.3', 'monthly'), url('links.html', '0.6', 'monthly'), url('notices.html', '0.8'), url('reels.html', '0.7'),
-    ...['classroom', 'departments', 'laboratories', 'library', 'exams', 'timetable', 'farm', 'workshop', 'technology', 'campus3d', ...courses.map(c => 'course/' + c.code)].map(p => url(p + '.html', '0.8'))].join('') + '\n</urlset>\n';
+    ...['classroom', 'departments', 'laboratories', 'robotics', 'library', 'exams', 'timetable', 'farm', 'workshop', 'technology', 'campus3d', ...courses.map(c => 'course/' + c.code)].map(p => url(p + '.html', '0.8'))].join('') + '\n</urlset>\n';
 }
 
 // everything is built in memory first, so a fault leaves the old pages as they were

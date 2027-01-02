@@ -8,14 +8,18 @@
 //   tools(s)             the same handling as buttons and sliders: { do, label, off } | { range, label, min, max, step, say(v) } | { hold, label }
 //   act: { name(s, arg, rnd) }   change the state; may return a sentence for the student
 //   tick(s, dt)          things that run by themselves; live(s) says whether anything is running
+//   wake(s)              the student comes back to a saved bench: end what was running, and say so
 //   panels(s)            instruments seen close up: [title, svg, description for screen readers]
 //   sheet(s)             [{ title, fields }]; a field is
 //        read { k, label, unit, tol, now(s), need(s), snap(s) }   checked against what the instrument shows at that moment
 //        free { k, label, unit, free: true, min, max }            the student's own count; judged only at the end
 //        calc { k, label, unit, tol, calc(own), how }             checked against the student's own readings, not the true value
+//        a calc field may also have why(x, y, own): what a wrong answer x points to, when the right one is y
 //   slips: { id: text }  what went wrong and what it did; the acts set s.slips[id]
 //   judge(s)             { pass, lines: [[ok, text]] } }
-// To add one: write the object in handson-labs.js and add its line to HANDS in college.js.
+// For things that move (robot-labs.js): bench() brings the lab's own 3D bench, quick: true repaints it at every frame, and
+//   pull: { name(s, [x, y], solid, hold) }   [data-pull="name"] follows the finger; the point is in metres on the bench, or in the units of the plain drawing; hold lasts for one pull
+// To add one: write the object in handson-labs.js or robot-labs.js and add its line to HANDS in college.js.
 import { esc, load, save } from './college.js';
 import { printRecord, fmt } from './bench.js';
 
@@ -29,15 +33,15 @@ const CSS = `
 .hn-proc{margin:0 0 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper)}.hn-proc summary{padding:13px 18px;font-weight:700;cursor:pointer}.hn-proc div{padding:0 18px 16px}.hn-proc ol{margin:8px 0 0;padding-left:22px;line-height:1.6}.hn-proc li{padding:2px 0}
 .hn-scene{border-radius:var(--r-md);overflow:hidden;background:#e9eee4;box-shadow:var(--shadow-md);touch-action:pan-y}
 .hn-scene svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
-.hn-scene [data-do],.hn-scene [data-drag]{cursor:pointer}.hn-scene [data-drag]{cursor:grab;touch-action:none}.hn-scene .held{filter:drop-shadow(0 0 5px #1e6b4e) drop-shadow(0 0 2px #1e6b4e)}
-.hn-scene.real{position:relative;cursor:grab}.hn-scene.real canvas{display:block;width:100%;height:auto}.hn-lay,.hn-lay svg{position:absolute;inset:0;width:100%;height:100%}.hn-hit{fill:transparent}.hn-scene .hn-hit[data-do]:hover,.hn-scene .hn-hit[data-drag]:hover{stroke:#dcec6a;stroke-width:2}.hn-scene .hn-hit.held{fill:rgba(220,236,106,.22);stroke:#1e6b4e;stroke-width:3;filter:none}.hn-tag{paint-order:stroke;stroke:rgba(255,254,246,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.hn-scene [data-do],.hn-scene [data-drag]{cursor:pointer}.hn-scene [data-drag],.hn-scene [data-pull]{cursor:grab;touch-action:none}.hn-scene .held{filter:drop-shadow(0 0 5px #1e6b4e) drop-shadow(0 0 2px #1e6b4e)}
+.hn-scene.real{position:relative;cursor:grab}.hn-scene.real canvas{display:block;width:100%;height:auto}.hn-lay,.hn-lay svg{position:absolute;inset:0;width:100%;height:100%}.hn-lay .hn-tags{pointer-events:none}.hn-hit{fill:transparent}.hn-scene .hn-hit[data-do]:hover,.hn-scene .hn-hit[data-drag]:hover,.hn-scene .hn-hit[data-pull]:hover{stroke:#dcec6a;stroke-width:2}.hn-scene .hn-hit.held{fill:rgba(220,236,106,.22);stroke:#1e6b4e;stroke-width:3;filter:none}.hn-tag{paint-order:stroke;stroke:rgba(255,254,246,.92);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
 .hn-view[hidden]{display:none}.hn-view:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:8px;font-size:.86rem;color:var(--muted)}
 .hn-scene text,.hn-eyes text{font-family:"DM Sans",sans-serif;font-weight:600}
 .hn-say{min-height:3.1em;margin:10px 0!important;padding:10px 14px;border-left:4px solid var(--green);background:var(--green-soft);font-weight:500}
 .hn-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:14px}
 .hn-tools{display:flex;flex-wrap:wrap;gap:8px}.hn-tools label{flex:1 1 100%;font-weight:600;font-size:.92rem}.hn-tools label span{float:right;color:var(--muted);font-weight:500}.hn-tools input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--green);touch-action:pan-y}
 .hn-fine{display:flex;gap:8px;align-items:center}.hn-fine input{flex:1;min-width:0}.hn-fine button{width:44px;padding:0}
-.hn-eyes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.hn-eyes figure{position:relative;margin:0}.hn-eyes figcaption{margin:0 0 5px;font-weight:600;font-size:.9rem}.hn-eyes svg{display:block;width:100%;height:auto;border-radius:var(--r-sm);background:#fffef6;border:1px solid #87968c}
+.hn-eyes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.hn-eyes figure{position:relative;margin:0}.hn-eyes .cg-vh{top:0}.hn-eyes figcaption{margin:0 0 5px;font-weight:600;font-size:.9rem}.hn-eyes svg{display:block;width:100%;height:auto;border-radius:var(--r-sm);background:#fffef6;border:1px solid #87968c}
 .hn-sheet{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}.hn-sheet h4{margin:20px 0 4px;font:700 .95rem "DM Sans",sans-serif}
 .hn-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 24px}
 .hn-f{padding:8px 0}.hn-f label{display:block;font-weight:600;font-size:.9rem;line-height:1.35}.hn-f small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4;font-weight:400}
@@ -57,11 +61,11 @@ export const watchPanel = s => { const t = s.watch.t, a = t % 60 * 6 * Math.PI /
 export function mountHands(el, lab) {
   if (!styled) { styled = true; const c = document.createElement('style'); c.textContent = CSS; document.head.append(c); }
   const KEY = 'theciae-hands-' + lab.id, ac = new AbortController(), on = (t, e, f, o) => t.addEventListener(e, f, { signal: ac.signal, ...o }), $ = q => el.querySelector(q);
-  let s, raf = 0, last = 0, painted = 0, hand = null, saving = 0;
+  const frame = matchMedia('(pointer:coarse)').matches ? 30 : 0; let s, raf = 0, last = 0, painted = 0, drawn = 0, hand = null, saving = 0;
   const rnd = () => gen(s.seed + (++s.n) * 7919)();
   const fresh = () => { s = { v: 1, seed: Math.random() * 1e9 | 0, n: 0, own: {}, ok: {}, miss: {}, helped: {}, snap: {}, slips: {}, watch: { on: false, t: 0 }, done: null }; lab.init(rnd, s); };
   const keep = () => { clearTimeout(saving); saving = setTimeout(() => save(KEY, s), 150); };
-  const old = load(KEY, null); if (old && old.v === 1 && old.own && old.watch && old.t) { s = old; s.watch.on = false; if (lab.wake) lab.wake(s); } else fresh();
+  const old = load(KEY, null); if (old && old.v === 1 && old.own && old.watch && old.t) { s = old; s.watch.on = false; s.msg = lab.wake?.(s) || s.msg; } else fresh();
   const fields = () => lab.sheet(s).flatMap(g => g.fields);
 
   el.innerHTML = `<div class="hands">
@@ -76,16 +80,18 @@ export function mountHands(el, lab) {
 
   // ---- the bench in 3D, once it has arrived; the plain drawing until then, or for good if the device cannot show it ----
   let stage = null, asked = 0; const FLAT = 'theciae-flat-bench', gone = () => ac.signal.aborted, isFlat = () => load(FLAT, !!navigator.connection?.saveData);
-  function view() { const flat = isFlat(), t = $('.hn-view'); t.firstChild.textContent = stage ? 'Drag an empty part of the picture to look round.' : ''; t.lastChild.textContent = flat ? 'Show the bench in 3D' : 'Show a simple drawing'; t.hidden = !flat && !stage; }
-  async function solid() { const me = ++asked; if (isFlat()) { stage?.close(); stage = null; $('.hn-scene').classList.remove('real'); view(); return look(); } view(); try { const m = await import('./handson-3d.js'); if (gone() || me !== asked) return; await document.fonts?.ready; if (gone() || me !== asked) return; stage = m.open(lab.id, lab); if (!stage) return; stage.el.addEventListener('webglcontextlost', () => { stage = null; $('.hn-scene').classList.remove('real'); drag = null; look(); view(); }, { signal: ac.signal }); const b = $('.hn-scene'); b.classList.add('real'); b.innerHTML = '<div class="hn-lay"></div>'; b.prepend(stage.el); look(); view(); } catch (e) { stage = null; $('.hn-scene').classList.remove('real'); if (!gone()) { look(); view(); } } }
+  function view() { const flat = isFlat(), t = $('.hn-view'); t.firstChild.textContent = (lab.tip ? lab.tip + ' ' : '') + (stage ? 'Drag an empty part of the picture to look round.' : ''); t.lastChild.textContent = flat ? 'Show the bench in 3D' : 'Show a simple drawing'; t.hidden = !flat && !stage && !lab.tip; }
+  async function solid() { const me = ++asked; if (isFlat()) { stage?.close(); stage = null; $('.hn-scene').classList.remove('real'); view(); return look(); } view(); try { const [m, own] = await Promise.all([import('./handson-3d.js'), lab.bench?.()]); if (gone() || me !== asked) return; await document.fonts?.ready; if (gone() || me !== asked) return; stage = m.open(lab.id, lab, own); if (!stage) return; stage.el.addEventListener('webglcontextlost', () => { stage = null; $('.hn-scene').classList.remove('real'); drag = null; look(); view(); }, { signal: ac.signal }); const b = $('.hn-scene'); b.classList.add('real'); b.innerHTML = '<div class="hn-lay"></div>'; b.prepend(stage.el); look(); view(); } catch (e) { stage = null; $('.hn-scene').classList.remove('real'); if (!gone()) { look(); view(); } } }
   on(window, 'resize', () => { if (stage && stage.size()) look(); });
 
   // ---- drawing ----
   let toolSig = '';
-  function look() {
-    if (!drag) (stage ? $('.hn-lay') : $('.hn-scene')).innerHTML = stage ? stage.draw(s) : `<svg viewBox="0 0 800 400">${lab.scene(s)}</svg>`;
+  function bench() {
+    if (pull && stage) { const t = stage.draw(s, true); $('.hn-tags').outerHTML = t.slice(t.indexOf('<svg class')); } else if (!drag) (stage ? $('.hn-lay') : $('.hn-scene')).innerHTML = stage ? stage.draw(s) : `<svg viewBox="0 0 800 400">${lab.scene(s)}</svg>`;
     if (hand) $(`.hn-scene [data-drag="${hand}"]`)?.classList.add('held');
-    const p = lab.panels(s), box = $('.hn-eyes');
+  }
+  function look() {
+    bench(); const p = lab.panels(s), box = $('.hn-eyes');
     if (box.childElementCount !== p.length) box.innerHTML = p.map(() => '<figure><figcaption></figcaption><div aria-hidden="true"></div><span class="cg-vh"></span></figure>').join('');
     p.forEach(([t, svg, d], i) => { const f = box.children[i]; if (f.firstChild.textContent !== t) f.firstChild.textContent = t; f.children[1].innerHTML = svg; if (f.lastChild.textContent !== d) f.lastChild.textContent = d; });
   }
@@ -117,22 +123,27 @@ export function mountHands(el, lab) {
     if (s.redo) { for (const k of s.redo) for (const m of ['own', 'ok', 'miss', 'helped', 'snap']) delete s[m][k]; s.redo = null; s.done = null; sheet(); } else if (lab.sheet(s).map(g => g.title).join() !== had) sheet();
     all();
   }
-  let drag = null;
+  let drag = null, pull = null;
   const under = e => document.elementFromPoint(e.clientX, e.clientY);
+  // pulling: the part keeps up with the finger, and the instruments follow a little behind
+  const where = e => { if (stage) return stage.point(e.clientX, e.clientY); const b = $('.hn-scene').getBoundingClientRect(); return [(e.clientX - b.left) * 800 / b.width, (e.clientY - b.top) * 800 / b.width]; };
+  const tug = () => { if (!pull) return; pull.due = 0; const m = lab.pull[pull.name](s, pull.at, !!stage, pull), now = performance.now(); if (now - painted > 80) { painted = now; look(); tools(); } else bench(); if (m) tell(m); };
+  const letGo = () => { if (!pull) return; const p = pull; cancelAnimationFrame(p.due); pull = null; if (p.far < 8 && p.do) return act(p.do); tell(lab.pull[p.name](s, p.at, !!stage, p)); all(); };
   on($('.hn-scene'), 'pointerdown', e => {
-    const d = e.target.closest('[data-drag]'), t = e.target.closest('[data-do]'); if (e.button) return;
-    if (d) { e.preventDefault(); drag = { name: d.dataset.drag, el: d, x: e.clientX, y: e.clientY, k: 800 / $('.hn-scene').clientWidth, far: 0 }; } else if (t) drag = { tap: t.dataset.do, x: e.clientX, y: e.clientY, far: 0, soft: true }; else if (stage) orbit = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    const d = e.target.closest('[data-drag]'), t = e.target.closest('[data-do]'), q = e.target.closest('[data-pull]'); if (e.button) return;
+    if (q) { e.preventDefault(); hand = null; try { $('.hn-scene').setPointerCapture(e.pointerId); } catch (x) {} pull = { name: q.dataset.pull, do: q.dataset.do, id: e.pointerId, due: 0, at: where(e), x: e.clientX, y: e.clientY, far: 0 }; return; }
+    if (d) { e.preventDefault(); drag = { name: d.dataset.drag, el: d, x: e.clientX, y: e.clientY, k: 800 / $('.hn-scene').clientWidth, far: 0 }; } else if (t) drag = { tap: t.dataset.do, id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, soft: true }; else if (stage) orbit = { id: e.pointerId, x: e.clientX, y: e.clientY };
     if (drag && drag.soft) { const q = drag; drag = null; tapping = q; }
   });
   let tapping = null, orbit = null;
-  on(window, 'pointermove', e => { if (orbit && e.pointerId === orbit.id) { stage.turn(e.clientX - orbit.x, e.pointerType === 'touch' ? 0 : e.clientY - orbit.y); orbit.x = e.clientX; orbit.y = e.clientY; return look(); } if (!drag) { if (tapping) tapping.far = Math.max(tapping.far, Math.hypot(e.clientX - tapping.x, e.clientY - tapping.y)); return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); if (stage) stage.drag(drag.name, dx * drag.k, dy * drag.k); drag.el.setAttribute('transform', `translate(${dx * drag.k} ${dy * drag.k})`); drag.el.style.pointerEvents = 'none'; });
+  on(window, 'pointermove', e => { if (pull) { if (e.pointerId !== pull.id) return; pull.far = Math.max(pull.far, Math.hypot(e.clientX - pull.x, e.clientY - pull.y)); if (pull.far < 8) return; pull.at = where(e); pull.due ||= requestAnimationFrame(tug); return; } if (orbit && e.pointerId === orbit.id) { stage.turn(e.clientX - orbit.x, e.pointerType === 'touch' ? 0 : e.clientY - orbit.y); orbit.x = e.clientX; orbit.y = e.clientY; return look(); } if (!drag) { if (tapping) { tapping.far = Math.max(tapping.far, Math.hypot(e.clientX - tapping.x, e.clientY - tapping.y)); if (stage && tapping.far > 12) { orbit = { id: tapping.id, x: e.clientX, y: e.clientY }; tapping = null; } } return; } const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); if (stage) stage.drag(drag.name, dx * drag.k, dy * drag.k); drag.el.setAttribute('transform', `translate(${dx * drag.k} ${dy * drag.k})`); drag.el.style.pointerEvents = 'none'; });
   on(window, 'pointerup', e => {
-    orbit = null;
+    if (pull) return e.pointerId === pull.id ? letGo() : undefined; orbit = null;
     if (tapping) { const t = tapping; tapping = null; const hit = under(e); if (hand && hit?.closest('[data-drop]')) return act(`${hand}:${hit.closest('[data-drop]').dataset.drop}`); if (t.far < 12 && hit?.closest('[data-do]')?.dataset.do === t.tap) act(t.tap); return; }
     if (drag) { const d = drag; drag = null; if (d.far < 8) { const drop = hand && hand !== d.name && d.el.closest('[data-drop]'); if (drop) return act(`${hand}:${drop.dataset.drop}`); hand = hand === d.name ? null : d.name; if (hand) tell('In your hand. Now tap where it should go.'); return look(); } const to = under(e)?.closest('.hn-scene [data-drop]'); return to ? act(`${d.name}:${to.dataset.drop}`) : look(); }
     if (hand && e.target.closest?.('.hn-scene')) { const to = under(e)?.closest('[data-drop]'); if (to) act(`${hand}:${to.dataset.drop}`); }
   });
-  on(window, 'pointercancel', () => { drag = tapping = orbit = null; look(); });
+  on(window, 'pointercancel', () => { letGo(); drag = tapping = orbit = null; look(); });
   on(el, 'click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if ('flat' in b.dataset) { save(FLAT, !isFlat()); return solid(); }
@@ -152,7 +163,7 @@ export function mountHands(el, lab) {
     const x = Number(raw); s.own[f.k] = raw; s.tip ||= {}; let bad = '';
     if (!Number.isFinite(x)) bad = 'Write a number only.';
     else if (f.free) { if (x < f.min || x > f.max) bad = `Write a number from ${f.min} to ${f.max}.`; }
-    else if (f.calc) { const y = f.calc(Object.fromEntries(Object.entries(s.own).filter(([k]) => s.ok[k]).map(([k, v]) => [k, +v]))); bad = !Number.isFinite(y) ? 'Fill in the readings it needs first.' : Math.abs(x - y) <= Math.max(Math.abs(y) * (f.tol ?? .01), f.abs || 0) ? '' : (s.miss[f.k] || 0) < 1 ? 'That does not follow from your readings. Work it through again.' : Math.abs(x) > 5 * Math.abs(y) || Math.abs(x) < Math.abs(y) / 5 ? 'Check your units.' : `Check the steps: ${f.how || 'use the readings above'}.`; }
+    else if (f.calc) { const y = f.calc(Object.fromEntries(Object.entries(s.own).filter(([k]) => s.ok[k]).map(([k, v]) => [k, +v]))); bad = !Number.isFinite(y) ? 'Fill in the readings it needs first.' : Math.abs(x - y) <= Math.max(Math.abs(y) * (f.tol ?? .01), f.abs || 0) ? '' : f.why?.(x, y, Object.fromEntries(Object.entries(s.own).map(([k, v]) => [k, +v]))) || ((s.miss[f.k] || 0) < 1 ? 'That does not follow from your readings. Work it through again.' : Math.abs(x) > 5 * Math.abs(y) || Math.abs(x) < Math.abs(y) / 5 ? 'Check your units.' : `Check the steps: ${f.how || 'use the readings above'}.`); }
     else { const n = f.need && f.need(s); bad = n || (Math.abs(x - f.now(s)) <= f.tol + 1e-9 ? '' : (s.miss[f.k] || 0) < 1 ? 'That is not what the instrument shows. Look again.' : f.hint || 'Read the instrument again, then its smallest divisions.'); }
     if (bad) { s.miss[f.k] = (s.miss[f.k] || 0) + 1; s.tip[f.k] = bad; } else { s.ok[f.k] = 1; if (f.snap) { s.snap[f.k] = f.snap(s) ?? null; } }
     keep(); sheet(!bad && enter ? f.k : null); tools(); tell(`${f.label}: ${bad || 'Correct.'}`); if (enter && bad) $(`[data-k="${f.k}"]`)?.select();
@@ -161,7 +172,7 @@ export function mountHands(el, lab) {
   // ---- time: runs only while something is running and the tab is open ----
   const running = () => s.watch.on || (lab.live && lab.live(s));
   function wake() { if (!raf && running() && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-  function loop(now) { raf = 0; const dt = Math.min(.25, (now - last) / 1000); last = now; if (s.watch.on) s.watch.t += dt; if (lab.tick) tell(lab.tick(s, dt)); if (now - painted > 45) { painted = now; look(); } if (running() && !document.hidden) raf = requestAnimationFrame(loop); else { look(); tools(); keep(); } }
+  function loop(now) { raf = 0; const dt = Math.min(.25, (now - last) / 1000); last = now; if (s.watch.on) s.watch.t += dt; if (lab.tick) tell(lab.tick(s, dt)); if (now - painted > (lab.quick ? 90 : 45)) { painted = now; look(); if (lab.quick) tools(); } else if (lab.quick && now - drawn > frame) { drawn = now; bench(); } if (running() && !document.hidden) raf = requestAnimationFrame(loop); else { look(); tools(); keep(); } }
   on(document, 'visibilitychange', wake);
 
   function record() {

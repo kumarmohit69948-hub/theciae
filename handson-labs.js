@@ -1,10 +1,6 @@
 // The hands-on practicals. handson.js explains the shape of each object. Hidden true values are in s.t and are never shown.
 import { bell, watchPanel } from './handson.js';
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), N = (v, d = 1) => Number(v).toFixed(d);
-const R = (x, y, w, h, c, o = '') => `<rect x="${N(x)}" y="${N(y)}" width="${N(Math.max(0, w))}" height="${N(Math.max(0, h))}" fill="${c}" ${o}/>`;
-const P = (d, c, o = '') => `<path d="${d}" fill="${c}" ${o}/>`, L = (d, c, w = 3, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`;
-const C = (x, y, r, c, o = '') => `<circle cx="${N(x)}" cy="${N(y)}" r="${r}" fill="${c}" ${o}/>`, T = (t, x, y, s = 20, c = '#12271e', a = 'middle') => `<text x="${N(x)}" y="${N(y)}" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`;
-const WATER = '#6fb4cc', STEEL = '#9aa7a5', INK = '#12271e', RED = '#cf5236', GREEN = '#1e6b4e';
+import { clamp, N, R, P, L, C, T, WATER, STEEL, INK, RED, GREEN } from './lab-draw.js';
 const digital = (t, big, small) => [t, `<svg viewBox="0 0 240 110"><path d="M40 22h160l14 12H26z" fill="#c9d2cf"/><rect x="18" y="34" width="204" height="66" rx="8" fill="#5b7076"/><rect x="34" y="46" width="172" height="42" rx="4" fill="#dbe8c8"/><text x="196" y="77" text-anchor="end" font-size="29" fill="${INK}">${big}</text></svg>`, small];
 const room = (floor = 330) => R(0, 0, 800, floor, '#e9eee4') + R(0, floor, 800, 70, '#cbb893') + R(0, floor, 800, 6, '#b39e76');
 

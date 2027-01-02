@@ -20,7 +20,12 @@ export const HANDS = [
   { id: 'levelling', title: 'Run a line of levels', dept: 'swce', does: 'Set up a dumpy level, centre the bubble, read the staff and close back on the bench mark.', match: /levell?ing|bench ?mark|dumpy/i },
   { id: 'seedrate', title: 'Calibrate a seed drill by hand', dept: 'fmpe', does: 'Jack up the drill, turn the wheel 50 times, weigh the seed and set the lever.', match: /seed.?drill|sowing|calibration/i },
   { id: 'moisture', title: 'Find grain moisture by oven', dept: 'pfe', does: 'Weigh, grind, dry, cool and weigh again, then work out the moisture content.', match: /moisture content|moisture (measure|determin)|equilibrium moisture/i },
+  // the robotics laboratory: these live on a page of their own, and belong to two departments
+  { id: 'arm', title: 'Pick a tomato with a robot arm', dept: 'bss', also: 'fmpe', page: 'robotics.html', does: 'Work out two joint angles, send them to the arm and pick a ripe fruit.', match: /robot|kinematics? chain|electrical actuation|harvesting systems using ai/i },
+  { id: 'rowbot', title: 'Steer a weeding robot along a row', dept: 'bss', also: 'fmpe', page: 'robotics.html', does: 'Calibrate the camera, measure how the robot weaves and tune its steering.', match: /robot|autonomous|navigation|weeders|automatic weeding/i },
+  { id: 'spot', title: 'Spray only the weeds', dept: 'fmpe', also: 'bss', page: 'robotics.html', does: 'Teach a camera to tell leaf from soil, then time the nozzles so that they hit.', match: /robot|variable.rate|machine vision|sprayer|weeds and|automatic weeding/i },
 ];
+export const handHref = h => `${h.page || 'laboratories.html'}#do=${h.id}`, handsIn = id => HANDS.filter(h => h.dept === id || h.also === id);
 const SKILL = { 1: 'fmpe', 2: 'fmpe', 3: 'fmpe', 4: 'ree', 5: 'fmpe', 6: 'fmpe', 7: 'ree', 8: 'ree', 9: 'ree', 10: 'ree', 11: 'ree', 12: 'ide', 13: 'ide', 14: 'swce', 15: 'swce', 16: 'ide', 17: 'swce', 18: 'swce', 19: 'pfe', 20: 'pfe', 21: 'pfe', 22: 'pfe', 23: 'pfe', 24: 'pfe' };
 export const deptOf = code => {
   const sec = code.match(/^SEC(\d+)$/), p = code.match(/^[A-Z]+/);

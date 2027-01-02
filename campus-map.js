@@ -1,6 +1,6 @@
 // The campus front: move around the map, search it, walk to a building, go inside, pick a floor, a room and a lecture.
 // The address bar holds where the visitor is: #at=fmpe  #at=fmpe&floor=2  #at=fmpe&floor=2&room=FMPE5.2&l=4  #at=library&from=gate  #map
-import { $, $$, esc, load, save, DEPTS, HANDS, dept, loadCourses, loadLibrary, readHref, classHref } from './college.js';
+import { $, $$, esc, load, save, DEPTS, HANDS, handHref, handsIn, dept, loadCourses, loadLibrary, readHref, classHref } from './college.js';
 import { WORLD, PLACES, CATS, place, doorOf, walk } from './campus-data.js';
 import { campusSvg } from './campus-draw.js';
 
@@ -139,7 +139,7 @@ function roomCard(p, s) {
   const ns = notesOf(c), done = load('theciae-progress', {})[c.code] || {}, nx = nextLec(c), whole = ns.filter(n => n.lec == null || !c.lectures.some(l => l.n === n.lec)), code = encodeURIComponent(c.code), word = c.prog === 'mtech' ? 'Topic' : 'Lecture';
   const read = (n, i = 0) => { const h = readHref(n); return `<a class="cm-text" href="${esc(h)}"${h.startsWith('view') ? '' : ' target="_blank" rel="noopener"'} aria-label="Read ${esc(n.title)}">Read${i ? ' ' + (i + 1) : ''}</a>`; };
   const row = l => { const n = ns.filter(x => x.lec === l.n); return `<li class="${n.length ? 'lit' : ''}${String(l.n) === s.l ? ' pick' : ''}" data-l="${l.n}"><span class="cm-n">${l.n}</span><div><p>${esc(l.t)}</p>${n.length ? `<span class="cm-lacts">${n.slice(0, 4).map((x, i) => read(x, i)).join('')}<a class="cm-text" href="${classHref(c.code, l.n)}" aria-label="${word} ${l.n} in the 3D classroom">3D classroom</a>${done[l.n] ? '<i>Done</i>' : ''}</span>` : `<span class="cm-lacts"><i>Topic only</i></span>`}</div></li>`; };
-  const practice = [...HANDS.filter(h => c.lectures.some(l => h.match.test(l.t)) && h.dept === c.dept).map(h => [`laboratories.html#do=${h.id}`, h.title]), ...(labs || []).filter(l => dept(c.dept).labs.includes(l.id) && c.lectures.some(x => l.match.test(x.t))).map(l => [`laboratories.html#lab=${l.id}`, l.title])].slice(0, 4);
+  const practice = [...handsIn(c.dept).filter(h => c.lectures.some(l => h.match.test(l.t))).map(h => [handHref(h), h.title]), ...(labs || []).filter(l => dept(c.dept).labs.includes(l.id) && c.lectures.some(x => l.match.test(x.t))).map(l => [`laboratories.html#lab=${l.id}`, l.title])].slice(0, 4);
   const also = [lib.quiz[c.code] && [`exams.html?course=${code}`, 'Practice paper'], (lib.flash[c.code] || lib.quiz[c.code]) && [`reels.html?course=${code}`, 'Revision cards'], [`library.html?course=${code}`, 'In the library'], [`course/${code}.html`, 'Syllabus page']].filter(Boolean);
   card.innerHTML = `${close('Leave the room')}<p class="cm-kind">${esc(c.code)} · ${esc(wing(c))}</p><h2 tabindex="-1">${esc(c.title)}</h2>
     <p class="cm-count">${ns.length ? `<b>${many(ns.length, 'note')} ready.</b>` : libFailed ? 'The notes list did not load.' : '<b>No notes yet.</b> You can read the topics, and send notes if you have them.'}</p>
@@ -156,14 +156,14 @@ const roomLink = (href, title, sub, on, extra = '') => `<li><a class="cm-room ${
 const corridor = (name, rooms) => rooms.length ? `<section><ul class="cm-rooms">${rooms.join('')}</ul><h3 class="cm-corr">${esc(name)}</h3></section>` : '';
 const courseRoom = (c, floor, at) => { const n = notesOf(c).length; return roomLink(hashOf({ at, floor, room: c.code }), c.title, `${c.code} · ${n ? many(n, 'note') + ' ready' : 'Syllabus only'}`, n, `data-room="${esc(c.code)}"${S.room === c.code ? ' aria-current="true"' : ''}`); };
 const moreFor = k => { const m = new Map(); for (const d of DEPTS) for (const [h, t] of d.more) if (h.startsWith(k)) m.set(h, t); return [...m]; };
-const handRoom = h => roomLink(`laboratories.html#do=${h.id}`, h.title, 'Do it yourself', true), labRoom = l => roomLink(`laboratories.html#lab=${l.id}`, l.title, 'Explore with sliders', true);
+const handRoom = h => roomLink(handHref(h), h.title, 'Do it yourself', true), labRoom = l => roomLink(`laboratories.html#lab=${l.id}`, l.title, 'Explore with sliders', true);
 function plans(p) { // [corridor name, rooms] for one floor
   const d = p.cat === 'dept' && dept(p.id), f = S.floor;
   if (d && f !== 'g') { const list = courses.filter(c => c.dept === d.id && floorOf(c) === f), by = new Map(); for (const c of list) { const w = wing(c); if (!by.has(w)) by.set(w, []); by.get(w).push(c); } return [...by].map(([w, cs]) => [w, cs.sort((a, b) => !notesOf(a).length - !notesOf(b).length).map(c => courseRoom(c, f, p.id))]); }
-  if (d) return [['Laboratories', [...HANDS.filter(h => h.dept === d.id).map(handRoom), ...d.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]], ['Field, workshop and technology', d.more.map(([h, t]) => roomLink(h, t, h.startsWith('farm') ? 'On the farm' : h.startsWith('workshop') ? 'In the workshop' : 'Technology centre', true))],
+  if (d) return [['Laboratories', [...handsIn(d.id).map(handRoom), ...d.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]], ['Field, workshop and technology', d.more.map(([h, t]) => roomLink(h, t, h.startsWith('farm') ? 'On the farm' : h.startsWith('workshop') ? 'In the workshop' : 'Technology centre', true))],
     ['Services', [roomLink(`library.html?view=books&dept=${d.id}`, 'Books', 'Free to read', true), roomLink(`library.html?dept=${d.id}`, 'Notes', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id)) ? 'PDF notes' : 'No notes yet', lib.notes.some(n => courses.some(c => c.code === n.code && c.dept === d.id))), roomLink('exams.html', 'Practice papers', 'Timed, with review', true)]]];
   if (p.id === 'classroom') return DEPTS.map(x => [x.name, courses.filter(c => c.dept === x.id && notesOf(c).length).map(c => courseRoom(c, 'g', 'classroom'))]);
-  if (p.id === 'laboratories') return DEPTS.map(x => [x.name, [...HANDS.filter(h => h.dept === x.id).map(handRoom), ...x.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]]);
+  if (p.id === 'laboratories') return [['Robotics laboratory', HANDS.filter(h => h.page).map(handRoom)], ...DEPTS.map(x => [x.name, [...HANDS.filter(h => h.dept === x.id && !h.page).map(handRoom), ...x.labs.map(id => labs.find(l => l.id === id)).filter(Boolean).map(labRoom)]])];
   if (p.id === 'library') return [['Books', DEPTS.map(x => roomLink(`library.html?view=books&dept=${x.id}`, x.short, 'Free books', true))], ['Reading hall', [roomLink('library.html?view=desk', 'Saved', 'Your saved books and notes', true), roomLink('library.html', 'Notes', `${lib.notes.length || 'PDF'} notes to read`, true), roomLink('reels.html', 'Revision cards', 'Short cards to swipe', true)]]];
   if (p.id === 'exams') return [['Exam halls', [roomLink('exams.html', 'Practice papers', 'Timed, with review', true), roomLink('index.html#quizzes', 'Quick quiz corner', 'Five questions each', true)]]];
   if (p.id === 'timetable') return [['Clock tower', [roomLink('timetable.html', 'My timetable', 'A suggested week', true)]]];
@@ -207,7 +207,8 @@ async function buildIndex() {
   await need(); if (index) return; index = [];
   const add = (kind, title, sub, to, extra, rank) => index.push({ kind, title, sub, to, w: words(title), x: words(extra), rank });
   for (const p of PLACES) add('Building', p.name, p.cat === 'dept' ? 'Department' : 'On campus', { at: p.id }, p.words + ' ' + p.short, 0);
-  for (const h of HANDS) add('Practical', h.title, 'Do it yourself', `laboratories.html#do=${h.id}`, h.does + ' lab', 1);
+  for (const h of HANDS) add('Practical', h.title, h.page ? 'Robotics laboratory' : 'Do it yourself', handHref(h), h.does + (h.page ? ' lab robot robotics automation' : ' lab'), 1);
+  add('Practical', 'Robotics laboratory', 'Three robots to set up', 'robotics.html', 'lab robot automation farm', 0);
   for (const l of labs) add('Practical', l.title, 'Laboratory', `laboratories.html#lab=${l.id}`, l.does + ' lab', 2);
   for (const [h, t] of new Map(DEPTS.flatMap(d => d.more))) add('Practical', t, h.startsWith('farm') ? 'Farm' : h.startsWith('work') ? 'Workshop' : 'Technology centre', h, 'lab', 2);
   for (const c of courses) {

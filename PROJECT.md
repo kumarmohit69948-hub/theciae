@@ -36,6 +36,7 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
 | Departments (6) | `departments.html` | Built. Processing & Food and Renewable Energy still have **no notes or question banks** |
 | Classrooms | `classroom.html` | Built |
 | Laboratories | `laboratories.html`, `handson.js`, `handson-labs.js`, `handson-3d.js`, `bench.js`, `classroom-labs.js` | Built, 4 hands-on practicals and 9 to explore with sliders. Pump test and sieve analysis would be the next hands-on ones |
+| Robotics laboratory | `robotics.html`, `robotics.js`, `robot-labs.js`, `robot-3d.js` | Built, 3 robots to set up: a tomato-picking arm, a row-following weeder, a spot sprayer |
 | Library | `library.html`, `books.js`, `books.json` | Built: notes, free books, saved |
 | Practice papers | `exams.html` | Built. Options are always shuffled: the right answer is B in 64% of the banks |
 | Timetable | `timetable.html` | Built (suggested study plan from the syllabus) |
@@ -64,10 +65,15 @@ footer and the homepage say so. Never write admission, enrol, certificate, facul
   The true values stay hidden. Readings are checked against the instrument, calculations against the student's own readings.
   `handson-3d.js` draws the four benches in 3D under see-through touch areas with the same `data-do`, `data-drag` and `data-drop` names.
   Each practical's `scene()` drawing must stay: it shows first, and stays for devices without 3D, data saver, or "Show a simple drawing".
+- **Robotics laboratory:** three more practicals on the same bench, on a page of their own: `robotics.html#do=arm`, `#do=rowbot`, `#do=spot`. In `HANDS` they carry
+  `page: 'robotics.html'` and a second department (`also`); always make their links with `handHref(h)`, and a department's list with `handsIn(id)`.
+  `robot-labs.js` holds the work and the physics, `robot-3d.js` the three benches, `lab-draw.js` the small drawing helpers, `lab-lectures.js` the list of lectures a practical supports.
+  The numbers of the robots are made up for teaching and each practical says so; the formulas and methods have their sources under the procedure. No real robot, maker or logo is shown.
 - **Book stacks:** `books.json` lists free books and lecture courses on their publishers' sites. Link only: never copy a book, a cover
   or a figure here, and add a title only after opening its page and reading its licence. Many are non-commercial (NC), so ads must not
   sit on copied text. Recheck the links twice a year and change the `checked` date. There are no due dates and no "copies left".
 - `scripts/apply-menu.py` holds the one menu and footer. Run it, then `node scripts/build-pages.mjs`, after changing either.
+  The builder lists every file it finds in `courses/`, also notes that are not uploaded yet. Do not commit built pages that link to such a note.
 - Elective files sit one folder deeper (`Semester 8/Electives/CODE - Title/`); every path reader must allow for it.
 
 ## Key files
@@ -111,7 +117,8 @@ Every `assets/pic-*.webp`, `story-*.webp`, `campus-*.webp` and `share.jpg` is ou
 1. Run `python -m http.server 8637` in the repo, and `python scripts/pictures/receive.py FOLDER` in a second window.
 2. For the map: open `localhost:8637/campus3d.html?test`, then in the console `C = await import('./scripts/pictures/campus.js'); await C.enter(); await C.aerial('campus', { k: 2, hour: 15 })`. `await C.walk()` takes `pic-walk` (map page, start page of the walk): 1440 px wide, quality 58.
 3. For the other pages: open `localhost:8637/index.html?test`, wait for the scene, then `P = await import('./scripts/pictures/shots.js'); await P.take('fmpe')`. `shots.js` holds the camera and light of every picture.
-4. Turn them into WebP, 1280 px wide (1600 for `campus`, `evening`, `field`, `wide`): `ffmpeg -i in.png -vf scale=1280:-2 -quality 76 pic-fmpe.webp`.
+4. For the robots: open `localhost:8637/404.html`, then `P = await import('./scripts/pictures/robots.js'); await P.take('robotics')`, and `row`, `arm`, `spot` the same way (800 px wide, quality 78).
+5. Turn them into WebP, 1280 px wide (1600 for `campus`, `evening`, `field`, `wide`): `ffmpeg -i in.png -vf scale=1280:-2 -quality 76 pic-fmpe.webp`.
 
 ## What runs by itself (GitHub Actions, no AI)
 - **Rebuild pages** (`rebuild.yml`): when notes or the syllabus change on `main`, it runs the page builder and commits the result.

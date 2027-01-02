@@ -4,7 +4,7 @@ It rewrites the menu, footer and share tags of the pages in PAGES, and saves the
 build-pages.mjs, which must be run afterwards to update syllabus.html and course/*.html."""
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'map.html', 'departments.html', 'laboratories.html', 'library.html', 'exams.html', 'timetable.html', 'farm.html', 'workshop.html', 'technology.html', 'links.html', 'notices.html', 'legal.html']
+PAGES = ['index.html', 'map.html', 'departments.html', 'laboratories.html', 'robotics.html', 'library.html', 'exams.html', 'timetable.html', 'farm.html', 'workshop.html', 'technology.html', 'links.html', 'notices.html', 'legal.html']
 TAGS_ONLY = ['classroom.html', 'campus3d.html', 'reels.html', 'app.html']  # full-screen pages with their own menu
 NAV=[('index.html#resources','Notes'),('laboratories.html','Labs'),('exams.html','Practice papers'),('map.html','Campus'),('notices.html','Jobs')]
 NOTE='theciae is a free, independent study website, not a college or university. It is not recognised by or connected with UGC, AICTE, ICAR, ASRB or NTA, and gives no degree or other qualification.'
@@ -13,7 +13,7 @@ col=lambda t,l:f'<nav class="footer-col" aria-label="{t}"><h4>{t}</h4>'+''.join(
 FOOT=f'''<footer class="site-footer">
       <div class="footer-grid footer-campus">
         {col('Study',[('index.html#resources','Notes'),('syllabus.html','Syllabus'),('departments.html','Departments'),('library.html','Library'),('classroom.html','3D classroom'),('timetable.html','Timetable')])}
-        {col('Practise',[('laboratories.html','Laboratories'),('exams.html','Practice papers'),('index.html#quizzes','Quick quizzes'),('reels.html','Revision cards'),('index.html#tools','Calculators'),('farm.html','Farm practicals'),('workshop.html','Workshop practicals'),('technology.html','Farm technology')])}
+        {col('Practise',[('laboratories.html','Laboratories'),('robotics.html','Robotics laboratory'),('exams.html','Practice papers'),('index.html#quizzes','Quick quizzes'),('reels.html','Revision cards'),('index.html#tools','Calculators'),('farm.html','Farm practicals'),('workshop.html','Workshop practicals'),('technology.html','Farm technology')])}
         {col('More',[('map.html','Campus map'),('campus3d.html','Walk the campus in 3D'),('notices.html','Jobs and fellowships'),('links.html','Useful links'),('index.html#about','About theciae'),('mailto:theciaenotes@gmail.com?subject=Notes%20for%20theciae','Send us your notes')])}
         <div class="footer-col"><h4>Which syllabus</h4><p class="footer-fine">B.Tech. courses follow the ICAR Sixth Deans’ Committee syllabus. FMPE and ASPE units follow ICAR-NET. SWCE, IDE and REE units are M.Tech. courses.</p></div>
       </div>
